@@ -1,24 +1,39 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Pranava Upparlapalli | Bioinformatics Scientist Portfolio</title>
 
-  <link rel="icon" href="icons/favicon.png" type="image/png">
-  
-  <meta name="description" content="The portfolio of Pranava Upparlapalli, a Bioinformatics Scientist (M.S.) specializing in NGS data analysis, RNA-Seq, GWAS, TWAS, and building scalable computational biology pipelines with Python and R.">
-  <meta name="keywords" content="Pranava Upparlapalli, Bioinformatics, Computational Biology, NGS, RNA-Seq, DNA-Seq, GWAS, TWAS, Pipeline Development, Data Science, Python, R, Nextflow">
-  <meta name="author" content="Pranava Upparlapalli">
+  <!-- Favicon + Social preview -->
+  <link rel="icon" href="icons/favicon.png" type="image/png"/>
+  <link rel="canonical" href="https://bit-2310.github.io/"/>
 
-  <meta property="og:title" content="Pranava Upparlapalli | Bioinformatics Scientist Portfolio">
-  <meta property="og:description" content="Solving biological problems with data-driven pipelines and AI.">
-  <meta property="og:image" content="icons/favicon.png">
-  
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;700&display=swap" rel="stylesheet">
+  <!-- SEO -->
+  <meta name="description" content="Portfolio of Pranava Upparlapalli — Bioinformatics Scientist specializing in NGS data analysis, RNA-Seq, GWAS/TWAS, and scalable pipelines in Python & R."/>
+  <meta name="keywords" content="Pranava Upparlapalli, Bioinformatics, Computational Biology, NGS, RNA-Seq, DNA-Seq, GWAS, TWAS, Pipeline Development, Python, R, Nextflow, Docker, AWS"/>
+  <meta name="author" content="Pranava Upparlapalli"/>
+  <meta name="robots" content="index,follow"/>
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content="Pranava Upparlapalli | Bioinformatics Scientist Portfolio"/>
+  <meta property="og:description" content="Solving biological problems with data-driven pipelines and AI."/>
+  <meta property="og:url" content="https://bit-2310.github.io/"/>
+  <meta property="og:image" content="icons/favicon.png"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Pranava Upparlapalli | Bioinformatics Scientist Portfolio"/>
+  <meta name="twitter:description" content="NGS pipelines, RNA-Seq, GWAS/TWAS, reproducible workflow engineering."/>
+  <meta name="twitter:image" content="icons/favicon.png"/>
+
+  <!-- Fonts & libs -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;700&display=swap" rel="stylesheet"/>
   <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.11.1/tsparticles.bundle.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12" defer></script>
 
+  <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-EK911H0RT5"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -27,639 +42,214 @@
     gtag('config', 'G-EK911H0RT5');
   </script>
 
+  <!-- Theme bootstrap -->
   <script>
-    (function() {
+    (function () {
       const theme = localStorage.getItem('theme');
       const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      if (theme === 'dark' || (!theme && prefersDark)) {
-        document.documentElement.classList.add('dark');
-      }
+      if (theme === 'dark' || (!theme && prefersDark)) document.documentElement.classList.add('dark');
     })();
   </script>
-  
+
+  <!-- Schema.org -->
   <script type="application/ld+json">
   {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Pranava Upparlapalli",
-    "jobTitle": "Bioinformatics Scientist",
-    "url": "YOUR_WEBSITE_URL",
-    "sameAs": [
-      "https://linkedin.com/in/pranava-u",
-      "https://github.com/Bit-2310"
+    "@context":"https://schema.org",
+    "@type":"Person",
+    "name":"Pranava Upparlapalli",
+    "jobTitle":"Bioinformatics Scientist",
+    "url":"https://bit-2310.github.io/",
+    "sameAs":["https://github.com/Bit-2310"],
+    "alumniOf":[
+      {"@type":"CollegeOrUniversity","name":"University of Texas at Dallas"},
+      {"@type":"CollegeOrUniversity","name":"Bharati Vidyapeeth University"},
+      {"@type":"CollegeOrUniversity","name":"Sri Venkateswara University"}
     ],
-    "alumniOf": [
-      {
-        "@type": "CollegeOrUniversity",
-        "name": "University of Texas at Dallas"
-      },
-      {
-        "@type": "CollegeOrUniversity",
-        "name": "Bharati Vidyapeeth University"
-      },
-      {
-        "@type": "CollegeOrUniversity",
-        "name": "Sri Venkateswara University"
-      }
-    ],
-    "knowsAbout": ["Bioinformatics", "Computational Biology", "Next-Generation Sequencing", "RNA-Seq", "GWAS", "TWAS", "Python", "R", "Nextflow"]
+    "knowsAbout":["Bioinformatics","Computational Biology","Next-Generation Sequencing","RNA-Seq","GWAS","TWAS","Python","R","Nextflow"]
   }
   </script>
 
   <style>
-    /* CSS Custom Properties (Variables) */
-    :root {
-      --primary-font: 'Poppins', sans-serif;
-      --bg-light: #f5f7fa;
-      --text-light: #2C3E50;
-      --subtext-light: #566573;
-      --bg-dark: #0f0f11;
-      --text-dark: #f0f0f0; /* Brighter white for dark mode text */
-      --subtext-dark: #b0bdc9;
-      --accent-color: #5DADE2;
-      --accent-glow: rgba(93, 173, 226, 0.4);
-      --primary-color: #1A5276;
-      --secondary-color: #117A8B;
-      --card-bg-light: #ffffff;
-      --card-bg-dark: rgba(30, 31, 35, 0.7);
-      --card-bg-dark-hover: rgba(45, 46, 52, 0.7);
-      --shadow-light: rgba(0, 0, 0, 0.08);
-      --shadow-dark: rgba(0, 0, 0, 0.3);
-      --border-light: rgba(0,0,0,0.1);
-      --border-dark: rgba(255,255,255,0.1);
-    }
+    :root{
+      --primary-font:'Poppins',sans-serif;
+      --bg-light:#f5f7fa; --text-light:#2C3E50; --subtext-light:#566573;
+      --bg-dark:#0f0f11; --text-dark:#f0f0f0; --subtext-dark:#b0bdc9;
+      --accent-color:#5DADE2; --accent-glow:rgba(93,173,226,.4);
+      --primary-color:#1A5276; --secondary-color:#117A8B;
+      --card-bg-light:#fff; --card-bg-dark:rgba(30,31,35,.7); --card-bg-dark-hover:rgba(45,46,52,.7);
+      --shadow-light:rgba(0,0,0,.08); --shadow-dark:rgba(0,0,0,.3);
+      --border-light:rgba(0,0,0,.1); --border-dark:rgba(255,255,255,.1);
 
-    /* Base Styles */
-    html {
-      scroll-behavior: smooth;
+      --projects-list-height:520px; /* shorter middle column as requested */
     }
+    html{scroll-behavior:smooth}
+    :where(section[id]){scroll-margin-top:96px}
+    body{margin:0;padding:0;font-family:var(--primary-font);background:var(--bg-light);color:var(--text-light);overflow-x:hidden;transition:background .3s,color .3s}
+    html.dark body{background:var(--bg-dark);color:var(--text-dark)}
+    #tsparticles{position:fixed;inset:0;z-index:-1}
 
-    body {
-      margin: 0;
-      padding: 0;
-      font-family: var(--primary-font);
-      background-color: var(--bg-light);
-      color: var(--text-light);
-      overflow-x: hidden;
-      transition: background 0.3s ease, color 0.3s ease;
-    }
+    /* NAV */
+    nav{position:fixed;top:1.2rem;left:50%;transform:translateX(-50%);padding:.5rem 1.2rem;background:rgba(255,255,255,.1);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:50px;box-shadow:0 8px 24px var(--shadow-light);z-index:1000;display:flex;align-items:center;border:1px solid rgba(255,255,255,.15);max-width:calc(100% - 2rem)}
+    .nav-container{display:flex;align-items:center;gap:1.2rem}
+    .nav-links{display:flex;align-items:center;gap:.8rem}
+    .nav-links a,#portfolio-toggle{display:inline-block;padding:.45rem 1rem;background:var(--primary-color);color:#fff;border-radius:32px;font-size:.85rem;font-weight:600;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:all .3s;border:1.5px solid var(--accent-color);cursor:pointer}
+    .nav-links a:hover,#portfolio-toggle:hover{background:var(--accent-color);color:var(--bg-dark);box-shadow:0 6px 20px rgba(93,173,226,.6);transform:scale(1.06)}
+    #theme-toggle{margin-left:.5rem;font-size:1.2rem;border-radius:50%;width:2.5rem;height:2.5rem;display:flex;align-items:center;justify-content:center}
 
-    /* Dark Mode */
-    html.dark body {
-      background-color: var(--bg-dark);
-      color: var(--text-dark);
-    }
+    .portfolio-dropdown{position:relative}
+    .portfolio-menu{visibility:hidden;opacity:0;position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%) translateY(-10px);background:rgba(255,255,255,.75);border:1px solid rgba(0,191,255,.4);border-radius:22px;padding:1rem .9rem;box-shadow:0 12px 28px rgba(0,191,255,.15);backdrop-filter:blur(14px);z-index:1001;width:250px;display:flex;flex-direction:column;gap:.65rem;transition:all .3s;pointer-events:none}
+    .portfolio-menu.show{visibility:visible;opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
+    .portfolio-menu a{background:rgba(255,255,255,.4);color:#003b66;font-weight:500;padding:.65rem 1.2rem;border-radius:40px;text-align:center;text-decoration:none;border:1px solid transparent}
+    .portfolio-menu a:hover{background:#00bfff;color:#fff;font-weight:600}
 
-    /* Particle Background */
-    #tsparticles {
-      position: fixed;
-      width: 100%;
-      height: 100%;
-      z-index: -1;
-      top: 0;
-      left: 0;
-    }
+    /* HERO */
+    .hero{min-height:100vh;padding:2rem;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+    .hero img{border-radius:20px;width:180px;height:180px;object-fit:cover;margin-bottom:.2rem}
+    .hero h1{font-size:3.5rem;margin:.2rem 0;font-weight:700;color:var(--primary-color)}
+    .hero p{font-size:1.3rem;margin-bottom:2rem;max-width:700px}
+    .typed-text{font-size:1.3rem;color:var(--accent-color);margin:0 0 1rem 0;font-weight:600;display:block;min-height:2em}
+    .contact-buttons{display:flex;flex-direction:column;gap:1.2rem;margin-top:1rem}
+    .button-row{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem}
+    .btn-icon{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.75rem;border-radius:40px;background:rgba(93,173,226,.1);color:var(--primary-color);font-weight:600;text-decoration:none;border:.5px solid rgba(93,173,226,.3);backdrop-filter:blur(10px);box-shadow:0 4px 8px rgba(93,173,226,.25);transition:.3s}
+    .btn-icon:hover{background:rgba(93,173,226,.25);box-shadow:0 6px 16px rgba(93,173,226,.4);transform:translateY(-2px)}
+    .btn-icon img{width:20px;height:20px}
 
-    /* Navigation */
-    nav {
-      position: fixed;
-      top: 1.2rem;
-      left: 50%;
-      transform: translateX(-50%);
-      padding: 0.5rem 1.2rem;
-      background: rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-radius: 50px;
-      box-shadow: 0 8px 24px var(--shadow-light);
-      z-index: 1000;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      max-width: calc(100% - 2rem);
-    }
+    /* SECTIONS */
+    .section{padding:5rem 2rem;text-align:center}
+    .section h2{font-size:3rem;margin-bottom:3rem;color:var(--secondary-color);position:relative}
+    .section h2::after{content:"";width:80px;height:4px;background:var(--secondary-color);position:absolute;bottom:-15px;left:50%;transform:translateX(-50%);border-radius:10px}
+    .section-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:2rem;max-width:1200px;margin:2rem auto 0}
 
-    .nav-container {
-      display: flex;
-      align-items: center;
-      gap: 1.2rem;
-    }
+    /* CARDS */
+    .card{background:var(--card-bg-light);padding:1.6rem;border-radius:16px;border:1px solid rgba(0,0,0,.08);box-shadow:0 4px 12px var(--shadow-light);text-align:left;transition:transform .3s,box-shadow .3s,background .3s;color:var(--text-light);display:flex;flex-direction:column}
+    .card:hover{transform:translateY(-8px);box-shadow:0 12px 24px rgba(0,0,0,.12),0 0 20px var(--accent-glow)}
+    .card h3{font-size:1.25rem;color:var(--secondary-color);margin:0 0 .5rem 0}
+    .card p,.card li{line-height:1.6;color:var(--text-light)}
+    .card ul{padding-left:20px;margin-top:.5rem;flex-grow:1}
+    .work-block .place,.education-block .sub{color:var(--subtext-light);margin-bottom:.8rem;font-size:.9rem;font-weight:600}
 
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 0.8rem;
-    }
+    /* EXPERTISE */
+    .expertise-block{text-align:center}
+    .expertise-block img{width:80px;height:auto;margin:0 auto 1rem auto;display:block}
 
-    .nav-links a, #portfolio-toggle {
-      display: inline-block;
-      padding: 0.45rem 1rem;
-      background: var(--primary-color);
-      color: #ffffff;
-      border-radius: 32px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      text-decoration: none;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
-      transition: all 0.3s ease;
-      border: 1.5px solid var(--accent-color);
-      cursor: pointer;
-    }
+    /* ===== PROJECTS LAYOUT (3 columns) ===== */
+    .projects-grid{max-width:1400px;margin:2rem auto 0;display:grid;grid-template-columns:1.3fr .9fr .9fr;gap:2rem;align-items:start}
 
-    .nav-links a:hover, #portfolio-toggle:hover {
-      background: var(--accent-color);
-      color: var(--bg-dark);
-      box-shadow: 0 6px 20px rgba(93, 173, 226, 0.6);
-      transform: scale(1.06);
+    /* Showcase – compact */
+    .project-showcase{
+      position:relative; display:flex; flex-direction:column;
+      background: radial-gradient(1200px 600px at 12% -10%, rgba(93,173,226,.10), transparent 60%), var(--card-bg-light);
+      border-radius:16px;border:1px solid var(--border-light);box-shadow:0 8px 28px var(--shadow-light);overflow:hidden;transition:box-shadow .25s,transform .25s,opacity .2s;
     }
+    html.dark .project-showcase{
+      background: radial-gradient(1200px 600px at 12% -10%, rgba(93,173,226,.14), transparent 60%), var(--card-bg-dark);
+      border-color:var(--border-dark);box-shadow:0 8px 28px var(--shadow-dark);
+    }
+    .project-showcase.fade{opacity:.35}
+    .project-showcase-header{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;padding:1.1rem 1.4rem;border-bottom:1px solid var(--border-light)}
+    html.dark .project-showcase-header{border-bottom-color:var(--border-dark)}
+    #showcase-title{margin:0;font-size:clamp(1.35rem,1.02rem + 1vw,1.8rem);line-height:1.25;letter-spacing:-.02em}
+    .project-links{display:flex;gap:.6rem;flex-wrap:wrap}
+    .project-link{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem .9rem;border-radius:999px;background:linear-gradient(180deg,var(--accent-color),#4a9fd6);color:#fff;text-decoration:none;font-weight:600;font-size:.85rem;border:1px solid rgba(255,255,255,.18);box-shadow:0 8px 18px rgba(93,173,226,.35);transition:transform .2s,box-shadow .2s}
+    .project-link:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(93,173,226,.45)}
+    .project-link svg{width:16px;height:16px;display:block}
+    .project-showcase-body{padding:1.1rem 1.4rem 1.4rem;max-width:900px;margin-inline:auto;text-align:left}
+    #showcase-description{font-size:clamp(1rem,.95rem + .25vw,1.15rem);line-height:1.8;margin:.8rem 0 1rem;color:var(--subtext-light)}
+    html.dark #showcase-description{color:var(--subtext-dark)}
+    .project-tech{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.4rem}
+    .tech-tag{padding:.28rem .6rem;border-radius:999px;font-size:.82rem;font-weight:600;border:1px solid rgba(93,173,226,.28);background:linear-gradient(180deg,rgba(93,173,226,.12),rgba(93,173,226,.06));color:var(--primary-color)}
+    html.dark .tech-tag{background:rgba(93,173,226,.18);border-color:rgba(93,173,226,.35);color:var(--text-dark)}
 
-    /* Theme Toggle Button */
-    #theme-toggle {
-      margin-left: 0.5rem;
-      padding: 0; /* Remove padding for flex centering */
-      font-size: 1.2rem; /* Slightly larger emoji */
-      border-radius: 50%;
-      width: 2.5rem;
-      height: 2.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+    /* All Projects (shorter card with internal scroll) */
+    .projects-list{height:var(--projects-list-height);background:var(--card-bg-light);border-radius:16px;border:1px solid var(--border-light);box-shadow:0 4px 12px var(--shadow-light);padding:1.2rem;position:relative;display:flex;flex-direction:column}
+    html.dark .projects-list{background:var(--card-bg-dark);border-color:var(--border-dark)}
+    .projects-list h4{margin:0 0 .8rem 0;color:var(--secondary-color);font-size:1.05rem}
+    .projects-scroll-container{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none;scroll-behavior:smooth}
+    .projects-scroll-container::-webkit-scrollbar{display:none}
+    .project-navigation{position:absolute;right:.5rem;bottom:.6rem;display:flex;flex-direction:column;gap:.45rem;z-index:10}
+    .nav-arrow{width:30px;height:30px;background:rgba(93,173,226,.8);color:#fff;border:none;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.8rem;transition:all .3s;opacity:.7}
+    .nav-arrow:hover{background:var(--primary-color);opacity:1;transform:scale(1.1)}
+    .nav-arrow:disabled{opacity:.3;cursor:not-allowed;background:rgba(93,173,226,.3)}
+    .project-item{padding:.9rem;border-radius:12px;margin-bottom:.6rem;cursor:pointer;transition:all .25s;border:1px solid transparent}
+    .project-item:hover{background:rgba(93,173,226,.05);border-color:rgba(93,173,226,.2)}
+    .project-item.active{background:rgba(93,173,226,.1);border-color:var(--accent-color)}
+    .project-item h5{margin:0 0 .45rem 0;font-size:.95rem;color:var(--primary-color)}
+    .project-item p{margin:0;font-size:.85rem;color:var(--subtext-light);line-height:1.35}
+    html.dark .project-item p{color:var(--subtext-dark)}
 
-    /* Hero Section */
-    .hero {
-      min-height: 100vh;
-      padding: 2rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-    }
+    /* Right column: contributions + activity stacked via flex */
+    .social-column{display:flex;flex-direction:column;gap:1.2rem}
 
-    .hero img {
-      border-radius: 20px;
-      width: 180px;
-      height: auto;
-      object-fit: cover;
-      margin-bottom: 0.2rem;
+    /* Compact GitHub contributions card (no big title) */
+    .gh-card.compact{
+      padding:.75rem; border-radius:16px;
+      background:var(--card-bg-light);
+      border:1px solid var(--border-light);
+      box-shadow:0 8px 24px var(--shadow-light);
     }
+    html.dark .gh-card.compact{
+      background:var(--card-bg-dark);
+      border-color:var(--border-dark);
+      box-shadow:0 8px 24px var(--shadow-dark);
+    }
+    .gh-grid-wrap{
+      position:relative; overflow:hidden; border-radius:12px;
+      border:1px solid var(--border-light);
+      background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,0));
+    }
+    html.dark .gh-grid-wrap{ border-color:var(--border-dark); }
+    .gh-grid{ display:block; width:100%; height:auto; image-rendering:-webkit-optimize-contrast; filter:saturate(110%); }
+    /* shimmer while loading */
+    .gh-grid-wrap::before{
+      content:""; position:absolute; inset:0;
+      background:linear-gradient(90deg, transparent, rgba(93,173,226,.10), transparent);
+      transform:translateX(-100%); animation:ghShimmer 1.6s infinite;
+      pointer-events:none;
+    }
+    .gh-grid-wrap[data-ready="1"]::before{ display:none; }
+    @keyframes ghShimmer{ to{ transform:translateX(100%);} }
 
-    .hero h1 {
-      font-size: 3.5rem;
-      margin: 0.2rem 0;
-      font-weight: 700;
-      color: var(--primary-color);
-    }
+    .activity-card h3{margin:.2rem 0 1rem 0;color:var(--secondary-color)}
+    .activity-list{list-style:none;padding:0;margin:0;display:grid;gap:.6rem}
+    .activity-item{font-size:.9rem;line-height:1.4;color:var(--subtext-light)}
+    .activity-item strong{color:var(--primary-color)}
+    html.dark .activity-item{color:var(--subtext-dark)}
+    html.dark .activity-item strong{color:var(--text-dark)}
 
-    .hero p {
-      font-size: 1.3rem;
-      margin-bottom: 2rem;
-      max-width: 700px;
-    }
+    /* SKILLS (condensed) */
+    .featured-skills-grid{display:flex;flex-wrap:wrap;gap:2.5rem;justify-content:center;align-items:center;margin-bottom:3rem;padding:1.5rem;max-width:900px;margin-inline:auto}
+    .featured-skills-grid .skill-item img{width:64px;height:auto;transition:transform .3s}
+    .featured-skills-grid .skill-item img:hover{transform:scale(1.15)}
+    #skills .section-container{max-width:1200px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+    .skill-group{text-align:left}
+    .skill-group h3{text-align:center}
+    .skill-group ul{list-style:disc;padding-left:20px}
+    .skill-group li{margin-bottom:.4rem;font-size:1rem;font-weight:500}
+    .skills-summary{max-width:900px;margin:8px auto 28px;padding:12px 18px;text-align:center;color:var(--subtext-light);line-height:1.6;font-size:clamp(.98rem,.92rem + .3vw,1.06rem);background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,0));border:1px solid var(--border-light);border-radius:14px;box-shadow:0 0 32px -14px var(--accent-glow) inset}
+    .skills-summary::before{content:"";display:block;width:76px;height:3px;margin:0 auto 12px;background:linear-gradient(90deg,transparent,var(--accent-color),transparent);border-radius:2px;opacity:.9}
 
-    .typed-text {
-      font-size: 1.3rem;
-      color: var(--accent-color);
-      margin: 0 0 1rem 0;
-      font-weight: 600;
-      display: block;
-      min-height: 2em; /* Prevents layout shift */
-    }
+    /* DARK tweaks */
+    html.dark .card{background:var(--card-bg-dark);border-color:var(--border-dark);box-shadow:0 6px 20px var(--shadow-dark);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+    html.dark nav{background:rgba(30,30,30,.7);border-color:var(--border-dark);box-shadow:0 10px 30px var(--shadow-dark)}
+    html.dark .btn-icon{color:var(--text-dark)}
+    html.dark .card h3{color:var(--accent-color)}
+    html.dark .card p,html.dark .card li,html.dark .work-block .place,html.dark .education-block .sub{color:var(--text-dark)}
 
-    /* Buttons */
-    .contact-buttons {
-      display: flex;
-      flex-direction: column;
-      gap: 1.2rem;
-      margin-top: 1rem;
+    /* RESPONSIVE */
+    @media (max-width:1180px){
+      .projects-grid{grid-template-columns:1fr}
+      .social-column{order:3}
+      .projects-list{order:2}
+      .project-showcase{order:1}
     }
-
-    .button-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 1rem;
-    }
-
-    .btn-icon {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.75rem 1.75rem;
-      border-radius: 40px;
-      background: rgba(93, 173, 226, 0.1);
-      color: var(--primary-color);
-      font-weight: 600;
-      text-decoration: none;
-      border: 0.5px solid rgba(93, 173, 226, 0.3);
-      backdrop-filter: blur(10px);
-      box-shadow: 0 4px 8px rgba(93, 173, 226, 0.25);
-      transition: 0.3s ease;
-    }
-
-    .btn-icon:hover {
-      background: rgba(93, 173, 226, 0.25);
-      box-shadow: 0 6px 16px rgba(93, 173, 226, 0.4);
-      transform: translateY(-2px);
-    }
-
-    .btn-icon img {
-      width: 20px;
-      height: 20px;
-    }
-
-    /* Portfolio Dropdown */
-    .portfolio-dropdown {
-      position: relative;
-    }
-
-    .portfolio-menu {
-      visibility: hidden;
-      opacity: 0;
-      position: absolute;
-      top: calc(100% + 10px);
-      left: 50%;
-      transform: translateX(-50%) translateY(-10px);
-      background: rgba(255, 255, 255, 0.75);
-      border: 1px solid rgba(0, 191, 255, 0.4);
-      border-radius: 22px;
-      padding: 1rem 0.9rem;
-      box-shadow: 0 12px 28px rgba(0, 191, 255, 0.15);
-      backdrop-filter: blur(14px);
-      z-index: 1001;
-      width: 250px;
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-      transition: all 0.3s ease;
-      pointer-events: none;
-    }
-
-    .portfolio-menu.show {
-      visibility: visible;
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-      pointer-events: auto;
-    }
-
-    .portfolio-menu a {
-      background: rgba(255, 255, 255, 0.4);
-      color: #003b66;
-      font-weight: 500;
-      padding: 0.65rem 1.2rem;
-      border-radius: 40px;
-      text-align: center;
-      text-decoration: none;
-      transition: all 0.2s ease;
-      border: 1px solid transparent;
-    }
-
-    .portfolio-menu a:hover {
-      background: #00bfff;
-      color: #ffffff;
-      font-weight: 600;
-    }
-
-    /* Sections */
-    .section {
-      padding: 5rem 2rem;
-      text-align: center;
-    }
-
-    .section h1 {
-      font-size: 3rem;
-      margin-bottom: 3rem;
-      color: var(--secondary-color);
-      position: relative;
-    }
-
-    .section h1::after {
-      content: "";
-      width: 80px;
-      height: 4px;
-      background: var(--secondary-color);
-      position: absolute;
-      bottom: -15px;
-      left: 50%;
-      transform: translateX(-50%);
-      border-radius: 10px;
-    }
-
-    /* Containers */
-    .section-container {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 2rem;
-      max-width: 1200px;
-      margin: 2rem auto 0;
-    }
-    
-    .projects-container {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 2rem;
-      max-width: 1200px;
-      width: 100%;
-      margin: 2rem auto 0;
-    }
-
-    /* Card Styles */
-    .card {
-      background: var(--card-bg-light);
-      padding: 1.8rem;
-      border-radius: 16px;
-      border: 1px solid rgba(0, 0, 0, 0.08);
-      box-shadow: 0 4px 12px var(--shadow-light);
-      text-align: left;
-      transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
-      color: var(--text-light);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12), 0 0 20px var(--accent-glow);
-    }
-    
-    .card h3 {
-      font-size: 1.25rem;
-      color: var(--secondary-color);
-      margin-top: 0;
-      margin-bottom: 0.5rem;
-    }
-    
-    .card p, .card li {
-      line-height: 1.6;
-      color: var(--text-light); /* Base color for paragraphs */
-    }
-
-    .card ul {
-        padding-left: 20px;
-        margin-top: 0.5rem;
-        flex-grow: 1; /* Allows list to take up space */
-    }
-
-    /* Subtext styling */
-    .work-block .place, .education-block .sub {
-      color: var(--subtext-light);
-      margin-bottom: 0.8rem;
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
-
-    .expertise-block {
-      text-align: center;
-    }
-    
-    .expertise-block img {
-      width: 80px;
-      max-width: 90px;
-      height: auto;
-      margin: 0 auto 1rem auto;
-      display: block;
-    }
-
-    /* Project Card Specifics */
-    .project-card, .project-card-static {
-      text-decoration: none;
-      color: inherit;
-      position: relative;
-    }
-    /* Fix for icon overlap */
-    .project-card h3, .project-card-static h3 {
-        padding-right: 30px; 
-    }
-    .project-card .tools, .project-card-static .tools {
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--primary-color);
-      margin-top: 1.5rem;
-      padding-top: 1rem;
-      border-top: 1px solid rgba(0,0,0,0.05);
-    }
-    
-    .gh-icon, .study-icon {
-      position: absolute;
-      top: 1.2rem;
-      right: 1.2rem;
-      width: 24px;
-      height: 24px;
-      opacity: 0.6;
-      transition: transform 0.3s ease, opacity 0.3s ease;
-    }
-    .project-card:hover .gh-icon, .project-card-static:hover .study-icon {
-      transform: scale(1.2);
-      opacity: 1;
-    }
-
-    /* Skills Section */
-    .featured-skills-grid {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 2.5rem;
-        justify-content: center;
-        align-items: center;
-        margin-bottom: 3rem;
-        padding: 1.5rem;
-        max-width: 900px;
-        margin-inline: auto;
-    }
-    .featured-skills-grid .skill-item img {
-        width: 64px;
-        height: auto;
-        transition: transform 0.3s ease;
-    }
-    .featured-skills-grid .skill-item img:hover {
-        transform: scale(1.15);
-    }
-    #skills .section-container {
-        max-width: 1000px;
-        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    }
-    .skill-group {
-        text-align: left;
-    }
-    .skill-group h3 {
-        text-align: center;
-    }
-    .skill-group ul {
-      list-style-type: disc;
-      padding-left: 20px;
-    }
-    .skill-group li {
-      margin-bottom: 0.4rem;
-      font-size: 1rem;
-      font-weight: 500;
-    }
-
-    .skills-summary{
-  max-width: 900px;
-  margin: 8px auto 28px;
-  padding: 12px 18px;
-  text-align: center;
-  color: var(--subtext-light);
-  line-height: 1.6;
-  font-size: clamp(0.98rem, 0.92rem + 0.3vw, 1.06rem);
-  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0));
-  border: 1px solid var(--border-light);
-  border-radius: 14px;
-  box-shadow: 0 0 32px -14px var(--accent-glow) inset;
-}
-.skills-summary::before{
-  content:"";
-  display:block;
-  width:76px;
-  height:3px;
-  margin:0 auto 12px;
-  background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
-  border-radius:2px;
-  opacity:.9;
-}
-
-/* Dark mode */
-html.dark .skills-summary{
-  color: var(--subtext-dark);
-  border-color: var(--border-dark);
-  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0));
-  box-shadow: 0 0 36px -14px var(--accent-glow) inset;
-}   
-    /* Education Card Specifics */
-    .education-block .courses {
-        margin-top: 1rem;
-        padding-top: 1rem;
-        border-top: 1px solid rgba(0,0,0,0.05);
-    }
-    .education-block .courses strong {
-        font-weight: 600;
-    }
-    .education-block .courses li {
-        margin-bottom: 0.5rem;
-    }
-    
-    /* Contact Form Styles */
-    #contact-form {
-        display: flex;
-        flex-direction: column;
-        gap: 1.5rem;
-        max-width: 700px;
-        margin: 2rem auto 0;
-        text-align: left;
-    }
-    #contact-form input, #contact-form textarea {
-        font-family: var(--primary-font);
-        font-size: 1rem;
-        padding: 1rem;
-        border-radius: 8px;
-        border: 1px solid var(--border-light);
-        background-color: var(--bg-light);
-        color: var(--text-light);
-        transition: border-color 0.3s ease, box-shadow 0.3s ease;
-    }
-    #contact-form input:focus, #contact-form textarea:focus {
-        outline: none;
-        border-color: var(--accent-color);
-        box-shadow: 0 0 8px var(--accent-glow);
-    }
-    #contact-form textarea {
-        resize: vertical;
-        min-height: 150px;
-    }
-    #contact-form button {
-        font-family: var(--primary-font);
-        font-size: 1rem;
-        font-weight: 600;
-        padding: 1rem;
-        border-radius: 8px;
-        border: none;
-        background-color: var(--primary-color);
-        color: white;
-        cursor: pointer;
-        transition: background-color 0.3s ease, transform 0.3s ease;
-    }
-    #contact-form button:hover {
-        background-color: var(--accent-color);
-        transform: translateY(-2px);
-    }
-
-
-    /* Dark Mode Styles */
-    html.dark .card {
-      background: var(--card-bg-dark);
-      border-color: var(--border-dark);
-      box-shadow: 0 6px 20px var(--shadow-dark);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-    }
-    html.dark .card:hover {
-      background: var(--card-bg-dark-hover);
-      box-shadow: 0 12px 24px var(--shadow-dark), 0 0 20px var(--accent-glow);
-    }
-    html.dark nav, html.dark .portfolio-menu {
-      background: rgba(30, 30, 30, 0.7);
-      border-color: var(--border-dark);
-      box-shadow: 0 10px 30px var(--shadow-dark);
-    }
-    html.dark .btn-icon { color: var(--text-dark); }
-    html.dark .card h3 { color: var(--accent-color); }
-    
-    /* Brighter dark mode text */
-    html.dark .card p,
-    html.dark .card li,
-    html.dark .work-block .place, 
-    html.dark .education-block .sub {
-      color: var(--text-dark);
-    }
-    
-    /* Make "Relevant Coursework" pop */
-    html.dark .education-block .courses {
-        border-top-color: var(--border-dark);
-    }
-    html.dark .education-block .courses strong {
-      color: var(--accent-color);
-    }
-
-    html.dark .project-card .tools, html.dark .project-card-static .tools { 
-        color: #aad3ff; 
-        border-top-color: var(--border-dark);
-    }
-    html.dark .gh-icon, html.dark .study-icon { 
-        filter: brightness(0) invert(1); 
-    }
-    html.dark .featured-skills-grid {
-        border-color: var(--border-dark);
-    }
-    html.dark #contact-form input, html.dark #contact-form textarea {
-        background-color: #1e1f23;
-        border-color: var(--border-dark);
-        color: var(--text-dark);
-    }
-
-    /* Mobile Responsive Styles */
-    @media (max-width: 768px) {
-      nav {
-        bottom: 1rem;
-        top: auto;
-        width: calc(100% - 2rem);
-        max-width: max-content;
-      }
-      .nav-links a, #portfolio-toggle {
-        padding: 0.35rem 0.75rem;
-        font-size: 0.7rem;
-      }
-      .hero h1 { font-size: 2.5rem; }
-      .hero p, .typed-text { font-size: 1rem; }
-      .section { padding: 4rem 1rem; }
-      .section h1 { font-size: 2.2rem; }
-      .section-container, .projects-container { grid-template-columns: 1fr; }
-      
-      /* FIX for mobile dropdown menu */
-      .portfolio-menu {
-        top: auto;
-        bottom: calc(100% + 12px);
-      }
+    @media (max-width:768px){
+      nav{bottom:1rem;top:auto;width:calc(100% - 2rem);max-width:max-content}
+      .nav-links a,#portfolio-toggle{padding:.35rem .75rem;font-size:.7rem}
+      .hero h1{font-size:2.5rem}
+      .hero p,.typed-text{font-size:1rem}
+      .section{padding:4rem 1rem}
+      .section h2{font-size:2.2rem}
+      .section-container{grid-template-columns:1fr}
     }
   </style>
 </head>
@@ -688,275 +278,283 @@ html.dark .skills-summary{
   </nav>
 
   <main>
+    <!-- About -->
     <section class="hero" id="about">
-      <img src="icons/profile.png" alt="Profile picture of Pranava Upparlapalli">
+      <img src="icons/profile.png" alt="Profile picture of Pranava Upparlapalli" width="180" height="180" loading="lazy"/>
       <h1>Pranava Upparlapalli</h1>
       <span id="typed" class="typed-text"></span>
-      <p>I design scalable pipelines and analytical frameworks that transform complex genomic and transcriptomic data into actionable insights. Skilled in Python, R, Nextflow, Docker, and AWS, I build reproducible solutions that accelerate discovery and translational research across RNA-Seq, GWAS/TWAS, and variant analysis.</p>
-      <blockquote>"Turning data into impact across genomics and computational biology."</blockquote>
+      <p>I design scalable pipelines and analytical frameworks that turn complex genomic and transcriptomic data into actionable insights. Skilled in Python, R, Nextflow, Docker, and AWS across RNA-Seq, GWAS/TWAS, and variant analysis.</p>
+      <blockquote>Turning data into impact across genomics and computational biology.</blockquote>
+
       <div class="contact-buttons">
         <div class="button-row">
           <a href="mailto:pxu.bioinfo@gmail.com" class="btn-icon">
-            <img src="icons/email.png" alt="Email Icon"> Email
+            <img src="icons/email.png" alt="" width="20" height="20" loading="lazy"/> Email
           </a>
-          <a href="https://linkedin.com/in/pranava-u" target="_blank" class="btn-icon" aria-label="LinkedIn Profile of Pranava Upparlapalli">
-            <img src="icons/linkedin.png" alt="LinkedIn Icon"> LinkedIn
+
+          <!-- LinkedIn button -->
+          <a href="https://linkedin.com/in/pranava-u" target="_blank" rel="noopener noreferrer"
+            class="btn-icon" aria-label="LinkedIn Profile">
+            <img src="icons/linkedin.png" alt="" width="20" height="20" loading="lazy"/> LinkedIn
           </a>
-          <a href="https://github.com/Bit-2310" target="_blank" class="btn-icon" aria-label="GitHub Profile of Pranava Upparlapalli">
-            <img src="icons/github.png" alt="GitHub Icon"> GitHub
+
+          <a href="https://github.com/Bit-2310" target="_blank" rel="noopener noreferrer"
+            class="btn-icon" aria-label="GitHub Profile">
+            <img src="icons/github.png" alt="" width="20" height="20" loading="lazy"/> GitHub
           </a>
         </div>
+
         <div class="button-row">
-          <a class="btn-icon" href="assets/Bioinformatics Industrial Resume.pdf" download>
-            <img src="icons/resume.png" alt="Resume Icon"> Download Resume
+          <a class="btn-icon" href="assets/Pranava_Upparlapalli_Resume.pdf" download>
+            <img src="icons/resume.png" alt="" width="20" height="20" loading="lazy"/> Download Resume
           </a>
         </div>
       </div>
     </section>
 
+    <!-- Expertise -->
     <section class="section" id="expertise">
-      <h1>Areas of Expertise</h1>
+      <h2>Areas of Expertise</h2>
       <div class="section-container">
-          <div class="card expertise-block">
-            <img src="icons/NGS.png" alt="NGS Icon"/>
-            <h3>Next-Generation Sequencing (NGS) Data Processing</h3>
-            <p>Develop end-to-end pipelines for RNA-Seq, DNA-Seq, and targeted sequencing to transform raw reads into high-confidence, interpretable biological data.</p>
-          </div>
-          <div class="card expertise-block">
-            <img src="icons/G.png" alt="Genomics Icon"/>
-            <h3>Genomic Data Analysis and Interpretation</h3>
-            <p>Analyze large-scale genomic datasets to interpret gene regulation, assess variant effects, and uncover clinically meaningful trait associations.</p>
-          </div>
-          <div class="card expertise-block">
-            <img src="icons/DS.png" alt="Data Science Icon"/>
-            <h3>Bioinformatics and Statistical Data Analysis</h3>
-            <p>Apply rigorous statistical methods and bioinformatics tools to generate accurate, reproducible insights from complex omics datasets.</p>
-          </div>
-          <div class="card expertise-block">
-            <img src="icons/ML.png" alt="Machine Learning Icon"/>
-            <h3>Machine Learning Applications in Computational Biology</h3>
-            <p>Design and deploy ML models for classification, prediction, and dimensionality reduction, adapted to the intricacies of biological data.</p>
-          </div>
-          <div class="card expertise-block">
-            <img src="icons/chromosome.png" alt="GWAS-TWAS Icon"/>
-            <h3>GWAS and TWAS Pipeline Development</h3>
-            <p>Build integrative workflows combining genotype, expression, and chromatin interaction data for trait-gene mapping.</p>
-          </div>
-          <div class="card expertise-block">
-            <img src="icons/pipeline.png" alt="Pipeline Automation Icon"/>
-            <h3>Workflow Automation and Scalable Pipeline Design</h3>
-            <p>Develop modular, version-controlled pipelines using Snakemake, Nextflow, and shell scripting to automate and scale bioinformatics workflows.</p>
-          </div>
+        <div class="card expertise-block">
+          <img src="icons/NGS.png" alt="NGS" width="80" height="80" loading="lazy"/>
+          <h3>Next-Generation Sequencing (NGS) Data Processing</h3>
+          <p>End-to-end pipelines for RNA-Seq, DNA-Seq, and targeted sequencing from raw reads to high-confidence results.</p>
+        </div>
+        <div class="card expertise-block">
+          <img src="icons/G.png" alt="Genomics" width="80" height="80" loading="lazy"/>
+          <h3>Genomic Data Analysis and Interpretation</h3>
+          <p>Large-scale analyses to interpret regulation, assess variant effects, and uncover trait associations.</p>
+        </div>
+        <div class="card expertise-block">
+          <img src="icons/DS.png" alt="Data Science" width="80" height="80" loading="lazy"/>
+          <h3>Bioinformatics & Statistical Data Analysis</h3>
+          <p>Rigorous methods and tools to generate accurate, reproducible insights from complex omics datasets.</p>
+        </div>
+        <div class="card expertise-block">
+          <img src="icons/ML.png" alt="Machine Learning" width="80" height="80" loading="lazy"/>
+          <h3>Machine Learning in Computational Biology</h3>
+          <p>Models for classification, prediction, and dimensionality reduction tailored to biological data.</p>
+        </div>
+        <div class="card expertise-block">
+          <img src="icons/chromosome.png" alt="GWAS-TWAS" width="80" height="80" loading="lazy"/>
+          <h3>GWAS and TWAS Pipeline Development</h3>
+          <p>Integrative workflows combining genotype, expression, and chromatin interaction data.</p>
+        </div>
+        <div class="card expertise-block">
+          <img src="icons/pipeline.png" alt="Pipelines" width="80" height="80" loading="lazy"/>
+          <h3>Workflow Automation & Scalable Pipeline Design</h3>
+          <p>Modular pipelines in Snakemake/Nextflow with version control and CI-friendly structure.</p>
+        </div>
       </div>
     </section>
 
+    <!-- Work -->
     <section class="section" id="work">
-      <h1>Work Experience</h1>
+      <h2>Work Experience</h2>
       <div class="section-container">
         <div class="card work-block">
           <h3>Graduate Researcher – TWAS & Genomic Modeling</h3>
-          <p class="place">Dr. Xuan’s Lab, University of Texas at Dallas (Jan 2024 – Present)</p>
+          <p class="place">Dr. Xuan's Lab, University of Texas at Dallas (Jan 2024 – Present)</p>
           <ul>
-            <li>Tested a GWAS-based machine learning algorithm based on PrediXcan using genomic data to accurately predict gene expression in different tissues.</li>
-            <li>Analyzed the role of trans SNPs using HI-C data, to decipher the relationship between genotype and phenotype using SNP variants.</li>
-            <li>Created pipelines and provided efficient data analysis using Bash scripting and HPC computing.</li>
+            <li>Tested a GWAS-based ML algorithm (PrediXcan-style) to predict gene expression across tissues.</li>
+            <li>Analyzed trans-SNP roles using Hi-C to link genotype to phenotype via long-range regulation.</li>
+            <li>Built Bash/HPC pipelines for reproducible analysis and efficient job orchestration.</li>
           </ul>
         </div>
         <div class="card work-block">
           <h3>Undergraduate Researcher – Biochemical Assay Development</h3>
           <p class="place">Sree Vidyanikethan Degree College, Tirupati (Aug 2020 – Mar 2021)</p>
           <ul>
-            <li>Researched and characterized the antioxidant properties of Biancaea sappan, employing advanced biochemical assays for compound analysis.</li>
-            <li>Designed and executed lab experiments that increased compound yield efficiency by 15%.</li>
-            <li>Optimized growth conditions by formulating specialized media and conducting antibacterial assays.</li>
+            <li>Characterized antioxidant properties of <i>Biancaea sappan</i> via biochemical assays.</li>
+            <li>Increased compound yield by ~15% through experimental optimization.</li>
+            <li>Formulated specialized media and conducted antibacterial assays.</li>
           </ul>
         </div>
       </div>
     </section>
-    
+
+    <!-- Projects -->
     <section class="section" id="projects">
-      <h1>Projects</h1>
-      <div class="projects-container">
-        <a class="card project-card" href="https://bit-2310.github.io/SeqMorph/" target="_blank">
-          <h3>SeqMorph: Sequence Mutation Simulator</h3>
-          <p>Engineered a versatile bioinformatics tool in Python to simulate diverse mutations in DNA, RNA, and protein sequences.</p>
-          <div class="tools">Python · Biopython · Pandas</div>
-          <img class="gh-icon" src="icons/github.png" alt="GitHub">
-        </a>
-        <a class="card project-card" href="https://bit-2310.github.io/cancer-rna-seq-analysis/" target="_blank">
-          <h3>Cancer RNA-Seq Expression Analysis</h3>
-          <p>Built a complete R-based pipeline to perform QC, normalization, and differential expression analysis using DESeq2 across five major cancer types.</p>
-          <div class="tools">R · DESeq2 · ggplot2 · pheatmap</div>
-          <img class="gh-icon" src="icons/github.png" alt="GitHub">
-        </a>
-        <div class="card project-card-static">
-          <h3>Nociception Study using Secondary Metabolites</h3>
-          <p>Studied nociceptive effects of gut microbiota–derived secondary metabolites, linking microbial activity to pain signaling pathways.</p>
-          <div class="tools">AntiSMASH · PCR · Microbial techniques</div>
-          <img class="study-icon" src="icons/study.png" alt="Publication or study icon">
+      <h2>Projects</h2>
+
+      <div class="projects-grid">
+        <!-- Showcase (compact) -->
+        <div class="project-showcase" id="project-showcase">
+          <div class="project-showcase-header">
+            <h3 id="showcase-title">SeqMorph: Sequence Mutation Simulator</h3>
+            <div class="project-links" id="showcase-links"></div>
+          </div>
+          <div class="project-showcase-body">
+            <p id="showcase-description">Versatile Python tool to simulate point mutations, indels, and complex rearrangements in DNA/RNA/protein sequences.</p>
+            <div class="project-tech" id="showcase-tech"></div>
+          </div>
         </div>
-        <a class="card project-card" href="https://github.com/Bit-2310/yeast-stress" target="_blank">
-          <h3>Yeast Stress RNA-Seq Pipeline</h3>
-          <p>Designed a reproducible RNA-Seq analysis pipeline using Nextflow and Docker, incorporating Fastp, HISAT2, and SAMtools.</p>
-          <div class="tools">Nextflow · DESeq2 · Docker · MultiQC</div>
-          <img class="gh-icon" src="icons/github.png" alt="GitHub">
-        </a>
-        <a class="card project-card" href="https://github.com/Bit-2310/Gleason_Classifier" target="_blank">
-          <h3>Gleason Score Classification (DL)</h3>
-          <p>Designed a deep learning pipeline using ResNet-50 for prostate cancer classification, achieving 90% classification accuracy.</p>
-          <div class="tools">TensorFlow · Keras · Python</div>
-          <img class="gh-icon" src="icons/github.png" alt="GitHub">
-        </a>
-        <a class="card project-card" href="https://github.com/Bit-2310/yeast-stress" target="_blank">
-          <h3>DDSEQ2 RNA-Seq Analysis</h3>
-          <p>Differential gene expression pipeline in R using DESeq2 with custom visualization outputs.</p>
-          <div class="tools">R · DESeq2 · ggplot2</div>
-          <img class="gh-icon" src="icons/github.png" alt="GitHub">
-        </a>
+
+        <!-- All Projects (shorter) -->
+        <div class="projects-list">
+          <h4>All Projects</h4>
+          <div class="project-navigation">
+            <button class="nav-arrow" id="scroll-up" aria-label="Scroll up">↑</button>
+            <button class="nav-arrow" id="scroll-down" aria-label="Scroll down">↓</button>
+          </div>
+          <div class="projects-scroll-container">
+            <div class="project-item active" data-project="seqmorph">
+              <h5>SeqMorph: Sequence Mutation Simulator</h5>
+              <p>Python tool for simulating DNA, RNA, and protein mutations</p>
+            </div>
+            <div class="project-item" data-project="cores">
+              <h5>Compact On-Demand Rapid Encoding of Sequences</h5>
+              <p>Fast, compact encodings for downstream ML/analytics</p>
+            </div>
+            <div class="project-item" data-project="cancer-rnaseq">
+              <h5>Cancer RNA-Seq Expression Analysis</h5>
+              <p>R pipeline for differential expression across cancer types</p>
+            </div>
+            <div class="project-item" data-project="nociception">
+              <h5>Nociception Study using Secondary Metabolites</h5>
+              <p>AntiSMASH BGC prediction; microbial characterization</p>
+            </div>
+            <div class="project-item" data-project="yeast-stress">
+              <h5>Yeast Stress RNA-Seq Pipeline</h5>
+              <p>Reproducible Nextflow/Docker RNA-Seq workflow</p>
+            </div>
+            <div class="project-item" data-project="gleason">
+              <h5>Gleason Score Classification (Deep Learning)</h5>
+              <p>ResNet-50 based prostate cancer classification</p>
+            </div>
+            <div class="project-item" data-project="deseq2">
+              <h5>DESeq2 RNA-Seq Analysis</h5>
+              <p>DE pipeline with custom visualizations</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right column: GitHub cards stacked -->
+        <div class="social-column">
+          <!-- Compact, frameless contributions grid (clickable) -->
+          <div class="card gh-card compact" aria-label="GitHub contributions calendar">
+            <div class="gh-grid-wrap" id="gh-grid-wrap">
+              <a href="https://github.com/Bit-2310" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub profile">
+                <img
+                  class="gh-grid"
+                  src="https://ghchart.rshah.org/5DADE2/Bit-2310"
+                  alt="GitHub contribution grid for Bit-2310"
+                  referrerpolicy="no-referrer"
+                  loading="lazy"
+                  decoding="async"
+                  onload="this.parentElement.parentElement.setAttribute('data-ready','1')"
+                  onerror="this.onerror=null; this.src='https://img.shields.io/badge/GitHub-View%20profile-5DADE2?logo=github';"
+                />
+              </a>
+            </div>
+          </div>
+
+          <div class="card activity-card">
+            <h3>Recent GitHub Activity</h3>
+            <ul class="activity-list" id="gh-activity">
+              <li class="activity-item">Loading recent activity…</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
-<section class="section" id="skills">
-  <h2>Skills & Proficiencies</h2>
+    <!-- Skills -->
+    <section class="section" id="skills">
+      <h2>Skills & Proficiencies</h2>
+      <p class="skills-summary">
+        Focused on reproducible NGS analysis (RNA-Seq, scRNA-Seq, variant calling), ML for biological data, and production-grade pipelines in Nextflow/Snakemake, Docker, and AWS.
+      </p>
 
-  <!-- Summary line -->
-  <p class="skills-summary">
-    Skilled in RNA-Seq data analysis, Python, R, and reproducible workflows using Nextflow, Docker, and AWS. 
-    Experienced in GWAS, TWAS, Hi-C integration, and applying machine learning (PyTorch, TensorFlow) to 
-    genomic datasets with a focus on scalability and high-performance computing.
-  </p>
+      <div class="featured-skills-grid">
+        <div class="skill-item"><img src="https://img.icons8.com/color/64/python.png" alt="Python" width="64" height="64" loading="lazy"/></div>
+        <div class="skill-item"><img src="https://upload.wikimedia.org/wikipedia/commons/1/1b/R_logo.svg" alt="R" width="64" height="64" loading="lazy"/></div>
+        <div class="skill-item"><img src="https://avatars.githubusercontent.com/u/6698688?s=200&v=4" alt="Nextflow" width="64" height="64" loading="lazy"/></div>
+        <div class="skill-item"><img src="https://img.icons8.com/color/64/docker.png" alt="Docker" width="64" height="64" loading="lazy"/></div>
+        <div class="skill-item"><img src="https://git-scm.com/images/logos/downloads/Git-Icon-1788C.png" alt="Git" width="64" height="64" loading="lazy"/></div>
+        <div class="skill-item"><img src="https://avatars.githubusercontent.com/u/33450111?s=200&v=4" alt="Snakemake" width="64" height="64" loading="lazy"/></div>
+      </div>
 
-  <!-- Featured icons -->
-  <div class="featured-skills-grid">
-    <div class="skill-item"><img src="https://img.icons8.com/color/64/python.png" alt="Python"></div>
-    <div class="skill-item"><img src="https://upload.wikimedia.org/wikipedia/commons/1/1b/R_logo.svg" alt="R"></div>
-    <div class="skill-item"><img src="https://avatars.githubusercontent.com/u/6698688?s=200&v=4" alt="Nextflow"></div>
-    <div class="skill-item"><img src="https://img.icons8.com/color/64/docker.png" alt="Docker"></div>
-    <div class="skill-item"><img src="https://git-scm.com/images/logos/downloads/Git-Icon-1788C.png" alt="Git"></div>
-    <div class="skill-item"><img src="https://avatars.githubusercontent.com/u/33450111?s=200&v=4" alt="Snakemake"></div>
-  </div>
-
-  <!-- Skill cards -->
-  <div class="section-container" id="skills-container">
-    
-    <div class="card skill-group">
-      <h3>Programming & Databases</h3>
-      <ul>
-        <li>Python, R, Bash/Shell, SQL</li>
-        <li>Pandas, NumPy</li>
-      </ul>
-    </div>
-
-    <div class="card skill-group">
-      <h3>Machine Learning</h3>
-      <ul>
-        <li>Scikit-learn, PyTorch, TensorFlow</li>
-        <li>Deep Learning (CNNs, ResNet)</li>
-        <li>Model Evaluation & Data Augmentation</li>
-      </ul>
-    </div>
-
-    <div class="card skill-group">
-      <h3>Workflow & Cloud</h3>
-      <ul>
-        <li>Nextflow, Snakemake, Docker, Conda, Git</li>
-        <li>Slurm, HPC</li>
-        <li>AWS (S3, EC2)</li>
-      </ul>
-    </div>
-
-    <div class="card skill-group">
-      <h3>Genomics & Analysis</h3>
-      <ul>
-        <li>RNA-Seq, scRNA-Seq (Seurat, Scanpy), ChIP-Seq</li>
-        <li>Variant Calling (GATK), Hi-C</li>
-        <li>GWAS, TWAS, eQTL, DESeq2, edgeR, GSEA</li>
-      </ul>
-    </div>
-
-    <div class="card skill-group">
-      <h3>Reproducibility & Governance</h3>
-      <ul>
-        <li>Version Control (Git)</li>
-        <li>Reproducible Research Practices</li>
-        <li>Good Documentation Practice (GDP)</li>
-        <li>Evaluation Metrics & Risk-Based Assessment</li>
-      </ul>
-    </div>
-  </div>
-</section>
-    
-    <section class="section" id="education">
-        <h1>Education</h1>
-        <div class="section-container">
-            <div class="card education-block">
-                <h3>MS: Bioinformatics and Computational Biology</h3>
-                <p class="sub">University of Texas at Dallas (UTD) — Expected May 2025</p>
-                <div class="courses">
-                  <strong>Relevant Coursework:</strong>
-                  <ul>
-                    <li>Applied Bioinformatics</li>
-                    <li>Statistics in Bioinformatics</li>
-                    <li>Molecular Biology</li>
-                    <li>Algorithms & Data Structures</li>
-                    <li>Medical Image Analysis</li>
-                  </ul>
-                </div>
-              </div>
-              <div class="card education-block">
-                <h3>Advanced Diploma: Bioinformatics</h3>
-                <p class="sub">Bharati Vidyapeeth University (BVDU) — 2022</p>
-                <div class="courses">
-                    <strong>Relevant Coursework:</strong>
-                    <ul>
-                      <li>Biological Informatics</li>
-                      <li>Biostatistics</li>
-                      <li>Data Mining & ML</li>
-                      <li>Molecular Modeling</li>
-                      <li>R & Data Analytics</li>
-                    </ul>
-                </div>
-              </div>
-              <div class="card education-block">
-                <h3>BSc: Microbiology, Biochemistry, Chemistry</h3>
-                <p class="sub">Sri Venkateswara University (SVU) — 2020</p>
-                <div class="courses">
-                    <strong>Relevant Coursework:</strong>
-                    <ul>
-                      <li>Microbial Physiology</li>
-                      <li>Medical Microbiology</li>
-                      <li>Immunology</li>
-                      <li>Biomolecules</li>
-                      <li>Biotechnology</li>
-                    </ul>
-                </div>
-              </div>
+      <div class="section-container">
+        <div class="card skill-group">
+          <h3>Genomics & Analysis</h3>
+          <ul><li>NGS, RNA-Seq, scRNA-Seq (Seurat/Scanpy), Variant Calling, Hi-C, TWAS, eQTL</li></ul>
         </div>
+        <div class="card skill-group">
+          <h3>Programming & Databases</h3>
+          <ul><li>Python, R, Bash/Shell, SQL</li><li>Pandas, NumPy</li></ul>
+        </div>
+        <div class="card skill-group">
+          <h3>Workflow & Cloud</h3>
+          <ul><li>Nextflow, Snakemake, Docker, Conda, Git</li><li>Slurm, HPC; AWS (S3, EC2)</li></ul>
+        </div>
+        <div class="card skill-group">
+          <h3>Machine Learning</h3>
+          <ul><li>Scikit-learn, PyTorch; Deep Learning (CNNs, ResNet)</li></ul>
+        </div>
+        <div class="card skill-group">
+          <h3>Data Resources & Visualization</h3>
+          <ul><li>GEO, dbSNP, UCSC Genome Browser, Ensembl, KEGG, IGV</li></ul>
+        </div>
+        <div class="card skill-group">
+          <h3>Documentation & Governance</h3>
+          <ul><li>Version Control, Reproducibility, GDP, Evaluation Metrics</li></ul>
+        </div>
+        <div class="card skill-group">
+          <h3>Wet-Lab Techniques</h3>
+          <ul><li>PCR/qPCR, CRISPR, Gel Electrophoresis, HPLC, Mass Spectrometry, NGS Library Prep</li></ul>
+        </div>
+      </div>
     </section>
 
+    <!-- Education -->
+    <section class="section" id="education">
+      <h2>Education</h2>
+      <div class="section-container">
+        <div class="card education-block">
+          <h3>MS: Bioinformatics and Computational Biology</h3>
+          <p class="sub">University of Texas at Dallas (UTD) — Expected May 2025</p>
+          <div class="courses"><strong>Relevant Coursework:</strong>
+            <ul><li>Applied Bioinformatics</li><li>Statistics in Bioinformatics</li><li>Molecular Biology</li><li>Algorithms & Data Structures</li><li>Medical Image Analysis</li></ul>
+          </div>
+        </div>
+        <div class="card education-block">
+          <h3>Advanced Diploma: Bioinformatics</h3>
+          <p class="sub">Bharati Vidyapeeth University (BVDU) — 2022</p>
+          <div class="courses"><strong>Relevant Coursework:</strong>
+            <ul><li>Biological Informatics</li><li>Biostatistics</li><li>Data Mining & ML</li><li>Molecular Modeling</li><li>R & Data Analytics</li></ul>
+          </div>
+        </div>
+        <div class="card education-block">
+          <h3>BSc: Microbiology, Biochemistry, Chemistry</h3>
+          <p class="sub">Sri Venkateswara University (SVU) — 2020</p>
+          <div class="courses"><strong>Relevant Coursework:</strong>
+            <ul><li>Microbial Physiology</li><li>Medical Microbiology</li><li>Immunology</li><li>Biomolecules</li><li>Biotechnology</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
     <section class="section" id="contact">
-      <h1>Contact Me</h1>
-      <p>Have a question or want to work together? Feel free to reach out!</p>
-      <form id="contact-form" action="https://formspree.io/f/xwpqrvjv" method="POST">
-        <input type="text" name="name" placeholder="Your Name" required>
-        <input type="email" name="email" placeholder="Your Email" required>
-        <textarea name="message" placeholder="Your Message" required></textarea>
-        <button type="submit">Send Message</button>
+      <h2>Contact Me</h2>
+      <p>Have a question or want to work together? I’ll get back to you soon.</p>
+      <form id="contact-form" action="https://formspree.io/f/xwpqrvjv" method="POST" style="max-width:700px;margin:2rem auto 0;text-align:left;display:flex;flex-direction:column;gap:1.2rem;">
+        <input type="text" name="name" placeholder="Your Name" required style="padding:1rem;border-radius:8px;border:1px solid var(--border-light);background:var(--bg-light);color:var(--text-light);"/>
+        <input type="email" name="email" placeholder="Your Email" required style="padding:1rem;border-radius:8px;border:1px solid var(--border-light);background:var(--bg-light);color:var(--text-light);"/>
+        <textarea name="message" placeholder="Your Message" required style="min-height:150px;padding:1rem;border-radius:8px;border:1px solid var(--border-light);background:var(--bg-light);color:var(--text-light);"></textarea>
+        <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off"/>
+        <button type="submit" style="padding:1rem;border-radius:8px;border:none;background:var(--primary-color);color:#fff;font-weight:600;cursor:pointer;">Send Message</button>
       </form>
     </section>
-
   </main>
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      // Theme Toggle Logic
+      /* Theme toggle */
       const toggleBtn = document.getElementById('theme-toggle');
-      if(document.documentElement.classList.contains('dark')) {
-        toggleBtn.textContent = '☀️';
-      } else {
-        toggleBtn.textContent = '🌙';
-      }
-
+      toggleBtn.textContent = document.documentElement.classList.contains('dark') ? '☀️' : '🌙';
       toggleBtn.addEventListener('click', () => {
         document.documentElement.classList.toggle('dark');
         const isDark = document.documentElement.classList.contains('dark');
@@ -964,9 +562,9 @@ html.dark .skills-summary{
         toggleBtn.textContent = isDark ? '☀️' : '🌙';
       });
 
-      // Typed.js Initialization
+      /* Typed */
       new Typed("#typed", {
-        strings: [
+        strings:[
           "Building robust NGS pipelines",
           "Making sense of complex RNA-Seq data",
           "Connecting genes to traits with TWAS & GWAS",
@@ -976,70 +574,215 @@ html.dark .skills-summary{
           "Translating data into biological insight",
           "Bridging computation and discovery"
         ],
-        typeSpeed: 70,
-        backSpeed: 50,
-        backDelay: 2000,
-        loop: true,
-        smartBackspace: true,
-        showCursor: false
+        typeSpeed:70, backSpeed:50, backDelay:2000, loop:true, smartBackspace:true, showCursor:false
       });
-      
-      // Portfolio Dropdown Logic
-      const portfolioDropdown = document.querySelector('.portfolio-dropdown');
+
+      /* Particles */
+      tsParticles.load("tsparticles", {
+        fpsLimit:60,
+        interactivity:{events:{onHover:{enable:true,mode:"repulse"},resize:true},modes:{repulse:{distance:60,duration:.3}}},
+        particles:{
+          number:{density:{enable:true,area:1200},value:35},
+          color:{value:"#5DADE2"}, shape:{type:"circle"}, opacity:{value:.35},
+          size:{value:{min:1,max:8}},
+          move:{enable:true,speed:.75,direction:"none",random:true,straight:false,outModes:{default:"bounce"}},
+          links:{enable:true,color:"#5DADE2",distance:150,opacity:.45,width:.8}
+        }, detectRetina:true
+      });
+
+      /* Dropdown */
       const toggleButton = document.getElementById('portfolio-toggle');
       const dropdownMenu = document.getElementById('portfolio-menu');
-
       toggleButton.addEventListener('click', (e) => {
         e.stopPropagation();
-        const isExpanded = dropdownMenu.classList.toggle('show');
-        toggleButton.setAttribute('aria-expanded', isExpanded);
+        const isOpen = dropdownMenu.classList.toggle('show');
+        toggleButton.setAttribute('aria-expanded', String(isOpen));
       });
-
       document.addEventListener('click', () => {
         if (dropdownMenu.classList.contains('show')) {
-          dropdownMenu.classList.remove('show');
-          toggleButton.setAttribute('aria-expanded', 'false');
+          dropdownMenu.classList.remove('show'); toggleButton.setAttribute('aria-expanded','false');
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && dropdownMenu.classList.contains('show')) {
+          dropdownMenu.classList.remove('show'); toggleButton.setAttribute('aria-expanded','false'); toggleButton.focus();
         }
       });
 
-      portfolioDropdown.addEventListener('focusout', (e) => {
-        if (!portfolioDropdown.contains(e.relatedTarget)) {
-            dropdownMenu.classList.remove('show');
-            toggleButton.setAttribute('aria-expanded', 'false');
+      /* Projects data */
+      const projectData = {
+        seqmorph:{ title:"SeqMorph: Sequence Mutation Simulator",
+          description:"Versatile Python tool to simulate point mutations, indels, and complex rearrangements in DNA/RNA/protein sequences.",
+          tech:["Python","Biopython","Pandas","Web Interface"],
+          links:[{text:"Live Demo",url:"https://bit-2310.github.io/SeqMorph/",icon:"🔗"},{text:"GitHub",url:"https://github.com/Bit-2310/SeqMorph",icon:"github"}]
+        },
+        cores:{ title:"Compact On-Demand Rapid Encoding of Sequences",
+          description:"Lightweight library for compact, fast encodings of biological sequences for downstream ML/analytics.",
+          tech:["Python","NumPy","Bit-packing","FASTA/FASTQ"],
+          links:[{text:"GitHub",url:"https://github.com/Bit-2310/compact-on-demand-rapid-encoding-of-sequences",icon:"github"}]
+        },
+        "cancer-rnaseq":{ title:"Cancer RNA-Seq Expression Analysis",
+          description:"R-based pipeline for QC, normalization, DE analysis, enrichment, and survival analysis across TCGA cohorts.",
+          tech:["R","DESeq2","ggplot2","pheatmap","TCGA","Survival"],
+          links:[{text:"GitHub",url:"https://bit-2310.github.io/cancer-rna-seq-analysis/",icon:"github"}]
+        },
+        nociception:{ title:"Nociception Study using Secondary Metabolites",
+          description:"Study highlights: • Gut microbiota-derived metabolites • AntiSMASH BGC prediction • Microbial characterization for pain pathway insights.",
+          tech:["AntiSMASH","PCR","Microbial techniques","Biochemical assays"],
+          links:[]
+        },
+        "yeast-stress":{ title:"Yeast Stress RNA-Seq Pipeline",
+          description:"Nextflow + Docker workflow with Fastp, HISAT2, MultiQC; DE with edgeR; optimized for HPC.",
+          tech:["Nextflow","Docker","HISAT2","Fastp","MultiQC","edgeR"],
+          links:[{text:"GitHub",url:"https://github.com/Bit-2310/yeast-stress",icon:"github"}]
+        },
+        gleason:{ title:"Gleason Score Classification (Deep Learning)",
+          description:"ResNet-50 pipeline with augmentation and transfer learning for prostate cancer grading.",
+          tech:["TensorFlow","Keras","ResNet-50","OpenCV","Python"],
+          links:[{text:"GitHub",url:"https://github.com/Bit-2310/Gleason_Classifier",icon:"github"}]
+        },
+        deseq2:{ title:"DESeq2 RNA-Seq Analysis",
+          description:"Reusable DESeq2 pipeline with MA/volcano/heatmaps and enrichment, supporting batch runs.",
+          tech:["R","DESeq2","ggplot2","ComplexHeatmap"],
+          links:[{text:"GitHub",url:"https://github.com/Bit-2310/yeast-stress",icon:"github"}]
         }
+      };
+
+      const githubSVG = `<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15 .46.55 .38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>`;
+      const iconHTML = (icon)=>icon==='github'?githubSVG:`<span aria-hidden="true">${icon}</span>`;
+
+      const showcase = document.getElementById('project-showcase');
+      const showcaseTitle = document.getElementById('showcase-title');
+      const showcaseDescription = document.getElementById('showcase-description');
+      const showcaseTech = document.getElementById('showcase-tech');
+      const showcaseLinks = document.getElementById('showcase-links');
+      const projectItems = Array.from(document.querySelectorAll('.project-item'));
+      const scrollContainer = document.querySelector('.projects-scroll-container');
+      const scrollUpBtn = document.getElementById('scroll-up');
+      const scrollDownBtn = document.getElementById('scroll-down');
+
+      function updateProject(key){
+        const p = projectData[key]; if(!p) return;
+        showcase.classList.add('fade');
+        setTimeout(()=> {
+          showcaseTitle.textContent = p.title;
+          showcaseDescription.textContent = p.description;
+          showcaseTech.innerHTML = p.tech.map(t=>`<span class="tech-tag">${t}</span>`).join('');
+          const links = (p.links||[]).filter(l=>l.url && l.url !== '#');
+          showcaseLinks.innerHTML = links.map(l=>`<a class="project-link" href="${l.url}" target="_blank" rel="noopener">${iconHTML(l.icon)} ${l.text}</a>`).join('');
+          showcaseLinks.style.display = links.length ? 'flex' : 'none';
+          showcase.classList.remove('fade');
+        }, 120);
+      }
+
+      // Click selection
+      let currentProjectIndex = 0;
+      projectItems.forEach((item, idx) => {
+        item.addEventListener('click', (e) => {
+          e.preventDefault();
+          projectItems.forEach(p=>p.classList.remove('active'));
+          item.classList.add('active');
+          currentProjectIndex = idx;
+          updateProject(item.dataset.project);
+          item.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
       });
-      
-      // Particle BG
-      tsParticles.load("tsparticles", {
-        fpsLimit: 60,
-        interactivity: {
-          events: { onHover: { enable: true, mode: "repulse" }, resize: true },
-          modes: { repulse: { distance: 60, duration: 0.3 } }
-        },
-        particles: {
-          number: { density: { enable: true, area: 1200 }, value: 35 },
-          color: { value: "#5DADE2" },
-          shape: { type: "circle" },
-          opacity: { value: 0.35 },
-          size: { value: { min: 1, max: 8 } },
-          move: {
-            enable: true,
-            speed: 0.75,
-            direction: "none",
-            random: true,
-            straight: false,
-            outModes: { default: "bounce" }
-          },
-          links: {
-            enable: true,
-            color: "#5DADE2",
-            distance: 150,
-            opacity: 0.45,
-            width: 0.8
+
+      // Scroll buttons for list
+      function updateScrollButtons(){
+        const { scrollTop, scrollHeight, clientHeight } = scrollContainer;
+        scrollUpBtn.disabled = scrollTop <= 5;
+        scrollDownBtn.disabled = scrollTop >= scrollHeight - clientHeight - 5;
+      }
+      scrollUpBtn.addEventListener('click',(e)=>{ e.preventDefault(); scrollContainer.scrollBy({top:-120,behavior:'smooth'}); setTimeout(updateScrollButtons,250); });
+      scrollDownBtn.addEventListener('click',(e)=>{ e.preventDefault(); scrollContainer.scrollBy({top:120,behavior:'smooth'}); setTimeout(updateScrollButtons,250); });
+      scrollContainer.addEventListener('scroll', updateScrollButtons);
+      updateScrollButtons();
+
+      // Autorotate only when Projects is visible
+      const projectsSection = document.getElementById('projects');
+      let rotateTimer = null;
+      function startRotation(){
+        if (rotateTimer) return;
+        rotateTimer = setInterval(()=>{
+          currentProjectIndex = (currentProjectIndex + 1) % projectItems.length;
+          projectItems.forEach(p=>p.classList.remove('active'));
+          const next = projectItems[currentProjectIndex];
+          next.classList.add('active');
+          updateProject(next.dataset.project);
+        }, 8000);
+      }
+      function stopRotation(){ if(rotateTimer){ clearInterval(rotateTimer); rotateTimer = null; } }
+      const io = new IntersectionObserver((entries)=>{
+        entries.forEach(entry => { entry.isIntersecting ? startRotation() : stopRotation(); });
+      }, { threshold: 0.5 });
+      io.observe(projectsSection);
+
+      // Init with first project
+      if (projectItems.length) updateProject(projectItems[0].dataset.project);
+
+      /* Sidebar: GitHub Activity (with localStorage cache + fallback) */
+      const ghList = document.getElementById('gh-activity');
+      const CACHE_KEY = 'gh_activity_cache_v1';
+      const CACHE_TTL_MS = 6 * 60 * 60 * 1000; // 6 hours
+
+      const relTime = (iso)=>{
+        const s=Math.floor((Date.now()-new Date(iso).getTime())/1000);
+        const t=(n,u)=>`${n} ${u}${n>1?'s':''} ago`;
+        if(s<60) return t(s,'sec'); const m=Math.floor(s/60); if(m<60) return t(m,'min');
+        const h=Math.floor(m/60); if(h<24) return t(h,'hour'); const d=Math.floor(h/24); if(d<30) return t(d,'day');
+        const mo=Math.floor(d/30); if(mo<12) return t(mo,'month'); const y=Math.floor(mo/12); return t(y,'year');
+      };
+
+      function renderActivity(events){
+        const items = (events||[]).slice(0,6).map(ev=>{
+          const repo = ev.repo?.name || '';
+          if(ev.type==='PushEvent'){
+            const c=ev.payload?.commits?.length||1;
+            return `<li class="activity-item">Pushed <strong>${c}</strong> commit${c>1?'s':''} to <strong>${repo}</strong> • ${relTime(ev.created_at)}</li>`;
           }
-        },
-        detectRetina: true
-      });
+          if(ev.type==='PullRequestEvent'){
+            const pr=ev.payload?.pull_request; const action=ev.payload?.action||'updated'; const title=pr?.title||'pull request';
+            return `<li class="activity-item">${action[0].toUpperCase()+action.slice(1)} PR “<strong>${title}</strong>” in <strong>${repo}</strong> • ${relTime(ev.created_at)}</li>`;
+          }
+          if(ev.type==='CreateEvent'){
+            const refType=ev.payload?.ref_type||'item'; const ref = ev.payload?.ref ? `:${ev.payload.ref}` : '';
+            return `<li class="activity-item">Created <strong>${refType}${ref}</strong> in <strong>${repo}</strong> • ${relTime(ev.created_at)}</li>`;
+          }
+          return `<li class="activity-item">${ev.type} in <strong>${repo}</strong> • ${relTime(ev.created_at)}</li>`;
+        });
+        return items.join('') || '<li class="activity-item">No recent public activity.</li>';
+      }
+
+      function getCache(){
+        try{
+          const raw = localStorage.getItem(CACHE_KEY);
+          if(!raw) return null;
+          const {t,d} = JSON.parse(raw);
+          if(Date.now() - t < CACHE_TTL_MS) return d;
+        }catch(_){}
+        return null;
+      }
+      function setCache(data){
+        try{ localStorage.setItem(CACHE_KEY, JSON.stringify({t:Date.now(), d:data})) }catch(_){}
+      }
+
+      const cached = getCache();
+      if(cached) ghList.innerHTML = renderActivity(cached);
+
+      fetch('https://api.github.com/users/Bit-2310/events/public')
+        .then(r=>r.ok ? r.json() : Promise.reject(r.status))
+        .then(events=>{
+          if(Array.isArray(events)){
+            setCache(events);
+            ghList.innerHTML = renderActivity(events);
+          }else{
+            if(!cached) ghList.innerHTML = '<li class="activity-item">Couldn’t load activity right now.</li>';
+          }
+        })
+        .catch(()=>{
+          if(!cached) ghList.innerHTML = '<li class="activity-item">Couldn’t load activity right now.</li>';
+        });
     });
   </script>
 </body>
