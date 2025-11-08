@@ -293,6 +293,64 @@
     .project-item p{margin:0;font-size:.85rem;color:var(--subtext-light);line-height:1.35}
     html.dark .project-item p{color:var(--subtext-dark)}
 
+    .project-tabs {
+  display:flex; flex-wrap:wrap; justify-content:center; gap:.8rem; margin-bottom:2rem;
+}
+.tab-btn {
+  padding:.6rem 1.4rem;
+  border-radius:30px;
+  background:var(--card-bg-light);
+  border:1px solid var(--border-light);
+  color:var(--primary-color);
+  font-weight:600;
+  cursor:pointer;
+  box-shadow:0 4px 12px var(--shadow-light);
+  transition:all .3s;
+}
+.tab-btn:hover {background:rgba(93,173,226,.1);}
+.tab-btn.active {
+  background:var(--accent-color);
+  color:#fff;
+  border-color:var(--accent-color);
+  box-shadow:0 6px 20px var(--accent-glow);
+}
+html.dark .tab-btn {background:var(--card-bg-dark);border-color:var(--border-dark);color:var(--text-dark);}
+html.dark .tab-btn.active {background:var(--accent-color);color:#fff;}
+
+.tab-content {display:none;opacity:0;transform:translateY(10px);transition:opacity .4s, transform .4s;}
+.tab-content.active {display:grid;opacity:1;transform:translateY(0);}
+.tab-content {grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.6rem;max-width:1200px;margin:0 auto;}
+
+.project-card {
+  background:var(--card-bg-light);
+  border-radius:16px;
+  border:1px solid var(--border-light);
+  box-shadow:0 8px 24px var(--shadow-light);
+  overflow:hidden;
+  transition:transform .25s, box-shadow .25s;
+}
+html.dark .project-card {background:var(--card-bg-dark);border-color:var(--border-dark);box-shadow:0 8px 24px var(--shadow-dark);}
+.project-card:hover {transform:translateY(-6px);box-shadow:0 10px 30px var(--accent-glow);}
+.project-card img {width:100%;height:200px;object-fit:cover;}
+.project-card h3 {margin:1rem;color:var(--secondary-color);}
+.project-card p {margin:0 1rem 1rem;color:var(--subtext-light);}
+html.dark .project-card p {color:var(--subtext-dark);}
+.project-tags {display:flex;flex-wrap:wrap;gap:.4rem;margin:0 1rem 1rem;}
+.project-tags span {
+  font-size:.8rem;font-weight:600;
+  padding:.25rem .6rem;
+  border-radius:20px;
+  background:rgba(93,173,226,.12);
+  color:var(--primary-color);
+}
+html.dark .project-tags span{background:rgba(93,173,226,.18);color:var(--text-dark);}
+.project-link {
+  display:inline-block;margin:0 1rem 1.2rem;
+  font-weight:600;font-size:.9rem;
+  color:var(--accent-color);text-decoration:none;
+}
+.project-link:hover{text-decoration:underline;}
+
     /* Right column: contributions + activity stacked via flex */
     .social-column{display:flex;flex-direction:column;gap:1.2rem}
 
@@ -582,91 +640,129 @@ html.dark .contact-card ::placeholder{ color: #95a6b8; }
       </div>
     </section>
 
-<!-- Projects -->
 <section class="section" id="projects">
-  <h2>Projects</h2>
+  <h2>Projects & Pipelines</h2>
 
-  <div class="projects-grid">
-    <!-- Showcase (compact) -->
-    <div class="project-showcase" id="project-showcase">
-      <div class="project-showcase-header">
-        <h3 id="showcase-title">SeqMorph: Sequence Mutation Simulator</h3>
-        <div class="project-links" id="showcase-links"></div>
-      </div>
-      <div class="project-showcase-body">
-        <p id="showcase-description">Python tool that simulates realistic mutations in DNA, RNA, and proteins to pressure-test pipelines and study how sequence changes affect results. Includes audit-ready logs and export for downstream review.</p>
-        <div class="project-tech" id="showcase-tech"></div>
-      </div>
+  <!-- Tabs -->
+  <div class="project-tabs">
+    <button class="tab-btn active" data-tab="genomics">Computational Genomics</button>
+    <button class="tab-btn" data-tab="ml">Machine Learning & AI</button>
+    <button class="tab-btn" data-tab="pipelines">Pipeline Engineering</button>
+    <button class="tab-btn" data-tab="research">Experimental Research</button>
+  </div>
+
+  <!-- ========== GENOMICS ========== -->
+  <div class="tab-content active" id="genomics">
+    <div class="project-card">
+      <img src="images/crc-tme.jpg" alt="CRC-TME project" loading="lazy">
+      <h3>CRC-TME: Colorectal Tumor Microenvironment</h3>
+      <p>Integrated scRNA-seq and bulk RNA-seq data to model tumor microenvironment composition using Scanpy, Seurat, and MuSiC.</p>
+      <div class="project-tags"><span>Scanpy</span><span>Seurat</span><span>MuSiC</span></div>
+      <a href="https://github.com/Bit-2310/colorectal-rnaseq-pipeline" target="_blank" class="project-link">GitHub →</a>
     </div>
 
-    <!-- All Projects (shorter) -->
-    <div class="projects-list">
-      <h4>All Projects</h4>
-      <div class="project-navigation">
-        <button class="nav-arrow" id="scroll-up" aria-label="Scroll up">↑</button>
-        <button class="nav-arrow" id="scroll-down" aria-label="Scroll down">↓</button>
-      </div>
-      <div class="projects-scroll-container">
-        <div class="project-item active" data-project="seqmorph">
-          <h5>SeqMorph: Sequence Mutation Simulator</h5>
-          <p>Generates mutation scenarios that help teams validate pipelines and training data</p>
-        </div>
-        <div class="project-item" data-project="cores">
-          <h5>Compact On-Demand Rapid Encoding of Sequences</h5>
-          <p>Lightweight encodings that cut file size and speed up downstream modeling</p>
-        </div>
-        <div class="project-item" data-project="cancer-rnaseq">
-          <h5>Cancer RNA-Seq Expression Analysis</h5>
-          <p>R workflow that turns raw reads into clear differential expression and survival insights</p>
-        </div>
-        <div class="project-item" data-project="nociception">
-          <h5>Nociception Study using Secondary Metabolites</h5>
-          <p>Natural product screen with genome mining and microbial assays to explore pain pathways</p>
-        </div>
-        <div class="project-item" data-project="yeast-stress">
-          <h5>Yeast Stress RNA-Seq Pipeline</h5>
-          <p>Containerized workflow that reduces setup time and produces standard, reproducible reports</p>
-        </div>
-        <div class="project-item" data-project="gleason">
-          <h5>Gleason Score Classification (Deep Learning)</h5>
-          <p>Image model for prostate histology that reaches 90 percent accuracy and supports annotation</p>
-        </div>
-        <div class="project-item" data-project="deseq2">
-          <h5>DESeq2 RNA-Seq Analysis</h5>
-          <p>Reusable differential expression pipeline with visual reports for quick review</p>
-        </div>
-      </div>
+    <div class="project-card">
+      <img src="images/cancer-rnaseq.jpg" alt="Cancer RNA-Seq" loading="lazy">
+      <h3>Cancer RNA-Seq Expression Analysis</h3>
+      <p>R workflow for QC, normalization, DESeq2 differential analysis, and survival modeling across TCGA cohorts.</p>
+      <div class="project-tags"><span>R</span><span>DESeq2</span><span>TCGA</span><span>Survival</span></div>
+      <a href="https://bit-2310.github.io/cancer-rna-seq-analysis/" target="_blank" class="project-link">GitHub →</a>
     </div>
 
-    <!-- Right column: GitHub cards stacked -->
-    <div class="social-column">
-      <!-- Compact, frameless contributions grid (clickable) -->
-      <div class="card gh-card compact" aria-label="GitHub contributions calendar">
-        <div class="gh-grid-wrap" id="gh-grid-wrap">
-          <a href="https://github.com/Bit-2310" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub profile">
-            <img
-              class="gh-grid"
-              src="https://ghchart.rshah.org/5DADE2/Bit-2310"
-              alt="GitHub contribution grid for Bit-2310"
-              referrerpolicy="no-referrer"
-              loading="lazy"
-              decoding="async"
-              onload="this.parentElement.parentElement.setAttribute('data-ready','1')"
-              onerror="this.onerror=null; this.src='https://img.shields.io/badge/GitHub-View%20profile-5DADE2?logo=github';"
-            />
-          </a>
-        </div>
-      </div>
+    <div class="project-card">
+      <img src="images/deseq2.jpg" alt="DESeq2 reusable pipeline" loading="lazy">
+      <h3>Reusable DESeq2 RNA-Seq Pipeline</h3>
+      <p>Modular R pipeline template with standardized QC reports, MA/volcano plots, and batch integration support.</p>
+      <div class="project-tags"><span>R</span><span>DESeq2</span><span>ggplot2</span></div>
+      <a href="https://github.com/Bit-2310/yeast-stress" target="_blank" class="project-link">GitHub →</a>
+    </div>
+  </div>
 
-      <div class="card activity-card">
-        <h3>Recent GitHub Activity</h3>
-        <ul class="activity-list" id="gh-activity">
-          <li class="activity-item">Loading recent activity…</li>
-        </ul>
-      </div>
+  <!-- ========== ML ========== -->
+  <div class="tab-content" id="ml">
+    <div class="project-card">
+      <img src="images/gleason.jpg" alt="Gleason classifier" loading="lazy">
+      <h3>Gleason Score Classification (Deep Learning)</h3>
+      <p>ResNet-50 model achieving 90% accuracy in prostate histopathology classification, with Grad-CAM interpretability.</p>
+      <div class="project-tags"><span>TensorFlow</span><span>Keras</span><span>ResNet-50</span><span>OpenCV</span></div>
+      <a href="https://github.com/Bit-2310/Gleason_Classifier" target="_blank" class="project-link">GitHub →</a>
+    </div>
+
+    <div class="project-card">
+      <img src="images/tinyvariant.jpg" alt="TinyVariant pathogenicity model" loading="lazy">
+      <h3>TinyVariant: Recursive Variant Classifier</h3>
+      <p>Lightweight neural model inspired by Samsung’s TRM for predicting variant pathogenicity on ClinVar data.</p>
+      <div class="project-tags"><span>PyTorch</span><span>ClinVar</span><span>ML</span></div>
+      <a href="https://github.com/Bit-2310/TinyVariant" target="_blank" class="project-link">GitHub →</a>
+    </div>
+
+    <div class="project-card">
+      <img src="images/genesight.jpg" alt="GeneSight Alzheimer’s Model" loading="lazy">
+      <h3>GeneSight-AD: Alzheimer’s Expression Model</h3>
+      <p>Cross-dataset training pipeline with Grad-CAM interpretability for understanding transcriptomic predictors of Alzheimer’s disease.</p>
+      <div class="project-tags"><span>Python</span><span>MLP</span><span>Grad-CAM</span><span>GEO</span></div>
+    </div>
+  </div>
+
+  <!-- ========== PIPELINES ========== -->
+  <div class="tab-content" id="pipelines">
+    <div class="project-card">
+      <img src="images/seqmorph.jpg" alt="SeqMorph" loading="lazy">
+      <h3>SeqMorph: Mutation Simulation Framework</h3>
+      <p>Python library for generating realistic nucleotide and protein mutations to test bioinformatics pipelines.</p>
+      <div class="project-tags"><span>Python</span><span>Biopython</span><span>API</span></div>
+      <a href="https://github.com/Bit-2310/SeqMorph" target="_blank" class="project-link">GitHub →</a>
+    </div>
+
+    <div class="project-card">
+      <img src="images/cores.jpg" alt="CORE-seq encoding" loading="lazy">
+      <h3>CORE-seq: Compact On-Demand Rapid Encoding</h3>
+      <p>Encoding library that reduces sequence storage size and accelerates I/O for machine learning applications.</p>
+      <div class="project-tags"><span>Python</span><span>Bit-packing</span><span>FASTA</span></div>
+      <a href="https://github.com/Bit-2310/compact-on-demand-rapid-encoding-of-sequences" target="_blank" class="project-link">GitHub →</a>
+    </div>
+
+    <div class="project-card">
+      <img src="images/yeast-stress.jpg" alt="Yeast RNA-Seq pipeline" loading="lazy">
+      <h3>Yeast Stress RNA-Seq Pipeline</h3>
+      <p>Nextflow + Docker workflow automating alignment, QC, and DE analysis for yeast stress datasets on HPC clusters.</p>
+      <div class="project-tags"><span>Nextflow</span><span>Docker</span><span>HISAT2</span><span>edgeR</span></div>
+      <a href="https://github.com/Bit-2310/yeast-stress" target="_blank" class="project-link">GitHub →</a>
+    </div>
+  </div>
+
+  <!-- ========== RESEARCH ========== -->
+  <div class="tab-content" id="research">
+    <div class="project-card">
+      <img src="images/nociception.jpg" alt="Nociception research" loading="lazy">
+      <h3>Nociception Study using Secondary Metabolites</h3>
+      <p>Explored microbial metabolites via AntiSMASH predictions and assays to identify pain-pathway modulators.</p>
+      <div class="project-tags"><span>AntiSMASH</span><span>PCR</span><span>Microbial Assays</span></div>
+    </div>
+
+    <div class="project-card">
+      <img src="images/antimicrobial.jpg" alt="Antimicrobial research" loading="lazy">
+      <h3>Antimicrobial Compound Research (Biancaea sappan)</h3>
+      <p>Bench-based antioxidant and antibacterial screening optimized for reproducibility and validation.</p>
+      <div class="project-tags"><span>Microbiology</span><span>Biochemistry</span><span>Assay Optimization</span></div>
     </div>
   </div>
 </section>
+
+<script>
+/* Project Tabs Interaction */
+const tabButtons = document.querySelectorAll('.tab-btn');
+const tabContents = document.querySelectorAll('.tab-content');
+tabButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = btn.dataset.tab;
+    tabButtons.forEach(b => b.classList.remove('active'));
+    tabContents.forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(target).classList.add('active');
+  });
+});
+</script>
 
 
     <!-- Skills -->
@@ -799,19 +895,6 @@ html.dark .contact-card ::placeholder{ color: #95a6b8; }
         typeSpeed:70, backSpeed:40, backDelay:3000, loop:true, smartBackspace:true, showCursor:false
       });
 
-      /* Particles */
-      tsParticles.load("tsparticles", {
-        fpsLimit:60,
-        interactivity:{events:{onHover:{enable:true,mode:"repulse"},resize:true},modes:{repulse:{distance:60,duration:.3}}},
-        particles:{
-          number:{density:{enable:true,area:1200},value:45},
-          color:{value:"#5DADE2"}, shape:{type:"circle"}, opacity:{value:.35},
-          size:{value:{min:1,max:8}},
-          move:{enable:true,speed:.75,direction:"none",random:true,straight:false,outModes:{default:"bounce"}},
-          links:{enable:true,color:"#5DADE2",distance:150,opacity:.50,width:.8}
-        }, detectRetina:true
-      });
-
       /* Dropdown */
       const toggleButton = document.getElementById('portfolio-toggle');
       const dropdownMenu = document.getElementById('portfolio-menu');
@@ -830,6 +913,58 @@ html.dark .contact-card ::placeholder{ color: #95a6b8; }
           dropdownMenu.classList.remove('show'); toggleButton.setAttribute('aria-expanded','false'); toggleButton.focus();
         }
       });
+
+      /* Project Tabs */
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabContents = document.querySelectorAll('.tab-content');
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        tabButtons.forEach(b => b.classList.remove('active'));
+        tabContents.forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(target).classList.add('active');
+      });
+    });
+
+
+      /* Particles – optimized for performance, keeps subtle linking lines */
+      tsParticles.load("tsparticles", {
+        fpsLimit: 50,
+        interactivity: {
+          events: {
+            onHover: { enable: true, mode: "attract"}, // no repulsion
+            resize: true
+          }
+        },
+        particles: {
+          number: {
+            value: 35,
+            density: { enable: true, area: 1000 }
+          },
+          color: { value: "#5DADE2" },
+          shape: { type: "circle" },
+          opacity: { value: 0.25 },
+          size: { value: { min: 1, max: 5 } },
+          move: {
+            enable: true,
+            speed: 0.35,
+            direction: "none",
+            random: true,
+            straight: false,
+            outModes: { default: "bounce" }
+          },
+          links: {
+            enable: true,
+            distance: 120,
+            color: "#5DADE2",
+            opacity: 0.35,
+            width: 0.7
+          }
+        },
+        detectRetina: true
+      });
+
 
       /* Projects data */
       const projectData = {
