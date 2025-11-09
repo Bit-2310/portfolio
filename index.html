@@ -388,6 +388,33 @@
       padding-left: 1rem;
       margin-top: 1.5rem;
     }
+/* Download Resume button inside About Me */
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.8rem;       /* space from blockquote */
+  padding: 0.9rem 1.4rem;
+  border-radius: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent-color), #4aa3d8);
+  border: none;
+  box-shadow: 0 10px 22px rgba(93,173,226,0.35);
+  transition: all 0.25s ease;
+}
+
+.hero-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(93,173,226,0.45);
+}
+
+.hero-btn img {
+  width: 18px;
+  height: 18px;
+}
 
     /* ===== Profile Card (Hero Left) ===== */
     .profile-card {
@@ -490,8 +517,6 @@ html.dark .profile-card {
   border-color: transparent;
   box-shadow: 0 10px 22px rgba(93,173,226,.35);
 }
-
-
 
 .pc-btn-full:hover {
   box-shadow: 0 14px 28px rgba(93,173,226,.45);
@@ -1154,6 +1179,11 @@ html.dark .contact-sub {
           <h2 class="about-header">About Me</h2>
           <p>I am a bioinformatics scientist with an MS in Bioinformatics and Computational Biology. I build pipelines and models that turn large datasets into clear results, from predicting gene expression using genetic data to classifying cancer samples. I focus on statistical rigor and reproducible engineering so research teams can trust the findings and reuse them across studies. My work bridges high-performance computing with biological discovery, ensuring analyses scale to new datasets and questions. I am motivated by collaboration and see my role as enabling scientific decisions that are guided by evidence rather than uncertainty.</p>
           <blockquote>Turning complex biological data into results that guide decisions.</blockquote>
+          <a href="assets/Pranava_Upparlapalli_Resume.pdf" 
+            class="hero-btn" 
+            download>
+            <img src="assets/icons/resume.png" alt="" /> Download Resume
+          </a>
         </div>
       </div>
     </section>
