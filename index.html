@@ -5,35 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Pranava Upparlapalli | Bioinformatics Scientist Portfolio</title>
 
-  <!-- Favicon + Social preview -->
-  <link rel="icon" href="icons/favicon.png" type="image/png"/>
+  <link rel="icon" href="assets/icons/favicon.png" type="image/png"/>
   <link rel="canonical" href="https://bit-2310.github.io/"/>
 
-  <!-- SEO -->
-  <meta name="description" content="Portfolio of Pranava Upparlapalli — Bioinformatics Scientist specializing in NGS data analysis, RNA-Seq, GWAS/TWAS, and scalable pipelines in Python & R."/>
+  <meta name="description" content="Portfolio of Pranava Upparlapalli — Bioinformatics Scientist specializing in NGS data analysis, RNA-Seq, GWAS/TWAS, and scalable pipelines in Python &amp; R."/>
   <meta name="keywords" content="Pranava Upparlapalli, Bioinformatics, Computational Biology, NGS, RNA-Seq, DNA-Seq, GWAS, TWAS, Pipeline Development, Python, R, Nextflow, Docker, AWS"/>
   <meta name="author" content="Pranava Upparlapalli"/>
   <meta name="robots" content="index,follow"/>
 
-  <!-- Open Graph / Twitter -->
   <meta property="og:type" content="website"/>
   <meta property="og:title" content="Pranava Upparlapalli | Bioinformatics Scientist Portfolio"/>
   <meta property="og:description" content="Solving biological problems with data-driven pipelines and AI."/>
   <meta property="og:url" content="https://bit-2310.github.io/"/>
-  <meta property="og:image" content="icons/favicon.png"/>
+  <meta property="og:image" content="assets/icons/favicon.png"/>
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:title" content="Pranava Upparlapalli | Bioinformatics Scientist Portfolio"/>
   <meta name="twitter:description" content="NGS pipelines, RNA-Seq, GWAS/TWAS, reproducible workflow engineering."/>
-  <meta name="twitter:image" content="icons/favicon.png"/>
+  <meta name="twitter:image" content="assets/icons/favicon.png"/>
 
-  <!-- Fonts & libs -->
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;700&amp;display=swap" rel="stylesheet"/>
   <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.11.1/tsparticles.bundle.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12" defer></script>
 
-  <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-EK911H0RT5"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -42,16 +37,16 @@
     gtag('config', 'G-EK911H0RT5');
   </script>
 
-  <!-- Theme bootstrap -->
   <script>
     (function () {
       const theme = localStorage.getItem('theme');
       const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      if (theme === 'dark' || (!theme && prefersDark)) document.documentElement.classList.add('dark');
+      if (theme === 'dark' || (!theme && prefersDark)) {
+        document.documentElement.classList.add('dark');
+      }
     })();
   </script>
 
-  <!-- Schema.org -->
   <script type="application/ld+json">
   {
     "@context":"https://schema.org",
@@ -69,148 +64,280 @@
   }
   </script>
 
-  <style>
-    :root{
-      --primary-font:'Poppins',sans-serif;
-      --bg-light:#f5f7fa; --text-light:#2C3E50; --subtext-light:#566573;
-      --bg-dark:#0f0f11; --text-dark:#f0f0f0; --subtext-dark:#b0bdc9;
-      --accent-color:#5DADE2; --accent-glow:rgba(93,173,226,.4);
-      --primary-color:#1A5276; --secondary-color:#117A8B;
-      --card-bg-light:#fff; --card-bg-dark:rgba(30,31,35,.7); --card-bg-dark-hover:rgba(45,46,52,.7);
-      --shadow-light:rgba(0,0,0,.08); --shadow-dark:rgba(0,0,0,.3);
-      --border-light:rgba(0,0,0,.1); --border-dark:rgba(255,255,255,.1);
-
-      --projects-list-height:520px; /* shorter middle column as requested */
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "itemListElement": [
+        {
+          "@type": "CreativeWork",
+          "name": "CRC‑TME: Tumor Microenvironment Integration",
+          "description": "Single‑cell and bulk RNA integration to characterize cell–cell interactions in colorectal tumors.",
+          "url": "https://github.com/Bit-2310/CRC-TME"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Cancer RNA‑Seq Expression Analysis",
+          "description": "Reproducible R workflow for QC, normalization and differential expression across TCGA cohorts.",
+          "url": "https://github.com/Bit-2310/cancer-rna-seq-analysis"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Gleason Score Classification (Deep Learning)",
+          "description": "ResNet‑50 classifier achieving 90% accuracy in grading prostate histology with Grad‑CAM interpretability.",
+          "url": "https://github.com/Bit-2310/Gleason_Classifier"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "TinyVariant: Recursive Variant Classifier",
+          "description": "Transformer‑based pathogenicity predictor inspired by Samsung TRM, trained on curated ClinVar data.",
+          "url": "https://github.com/Bit-2310/TinyVariant"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "SeqMorph: Mutation Simulation Framework",
+          "description": "Python framework that generates synthetic nucleotide and protein mutations to benchmark alignment and prediction models.",
+          "url": "https://github.com/Bit-2310/SeqMorph"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "CORE‑seq: Compact Encoding Library",
+          "description": "Library encoding sequences in a compressed format to accelerate downstream machine‑learning preprocessing and analysis.",
+          "url": "https://github.com/Bit-2310/CORE-seq"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Nociception Study using Secondary Metabolites",
+          "description": "Explores microbial metabolites and their role in nociceptor signalling through in silico screening and biochemical assays.",
+          "url": "https://bit-2310.github.io/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Antimicrobial Compound Research",
+          "description": "Bench‑based evaluation of Biancaea sappan extracts for antioxidant and antibacterial properties.",
+          "url": "https://bit-2310.github.io/"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "AWS Educate: Cloud Computing 101",
+          "description": "Completed foundational training on cloud computing infrastructure, services, deployment models and best practices.",
+          "url": "https://aws.amazon.com/training/",
+          "educationalLevel": "certificate",
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "AWS Educate",
+            "url": "https://aws.amazon.com/education/awseducate/"
+          }
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Hello Nextflow Certificate",
+          "description": "Certificate of completion for passing the Hello Nextflow test at the conclusion of the Nextflow training week (September 2025).",
+          "url": "https://seqera.io/",
+          "educationalLevel": "certificate",
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "Seqera",
+            "url": "https://seqera.io/"
+          }
+        }
+      ]
     }
-    html{scroll-behavior:smooth}
-    :where(section[id]){scroll-margin-top:96px}
-    body{margin:0;padding:0;font-family:var(--primary-font);background:var(--bg-light);color:var(--text-light);overflow-x:hidden;transition:background .3s,color .3s}
-    html.dark body{background:var(--bg-dark);color:var(--text-dark)}
-    #tsparticles{position:fixed;inset:0;z-index:-1}
+    </script>
+
+  <style>
+    :root {
+      --primary-font: 'Poppins', sans-serif;
+      --bg-light: #f5f7fa;
+      --text-light: #2C3E50;
+      --subtext-light: #566573;
+      --bg-dark: #0f0f11;
+      --text-dark: #f0f0f0;
+      --subtext-dark: #b0bdc9;
+      --accent-color: #5DADE2;
+      --accent-glow: rgba(93,173,226,.4);
+      --primary-color: #1A5276;
+      --secondary-color: #117A8B;
+      --card-bg-light: #fff;
+      --card-bg-dark: rgba(30,31,35,.7);
+      --shadow-light: rgba(0,0,0,.08);
+      --shadow-dark: rgba(0,0,0,.3);
+      --border-light: rgba(0,0,0,.1);
+      --border-dark: rgba(255,255,255,.1);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    :where(section[id]) {
+      scroll-margin-top: 96px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--primary-font);
+      background: var(--bg-light);
+      color: var(--text-light);
+      overflow-x: hidden;
+      transition: background .3s, color .3s;
+    }
+
+    html.dark body {
+      background: var(--bg-dark);
+      color: var(--text-dark);
+    }
+
+    #tsparticles {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+    }
 
     /* NAV */
-    nav{position:fixed;top:1.2rem;left:50%;transform:translateX(-50%);padding:.5rem 1.2rem;background:rgba(255,255,255,.1);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:50px;box-shadow:0 8px 24px var(--shadow-light);z-index:1000;display:flex;align-items:center;border:1px solid rgba(255,255,255,.15);max-width:calc(100% - 2rem)}
-    .nav-container{display:flex;align-items:center;gap:1.2rem}
-    .nav-links{display:flex;align-items:center;gap:.8rem}
-    .nav-links a,#portfolio-toggle{display:inline-block;padding:.45rem 1rem;background:var(--primary-color);color:#fff;border-radius:32px;font-size:.85rem;font-weight:600;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:all .3s;border:1.5px solid var(--accent-color);cursor:pointer}
-    .nav-links a:hover,#portfolio-toggle:hover{background:var(--accent-color);color:var(--bg-dark);box-shadow:0 6px 20px rgba(93,173,226,.6);transform:scale(1.06)}
-    #theme-toggle{margin-left:.5rem;font-size:1.2rem;border-radius:50%;width:2.5rem;height:2.5rem;display:flex;align-items:center;justify-content:center}
-
-    .portfolio-dropdown{position:relative}
-    .portfolio-menu{visibility:hidden;opacity:0;position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%) translateY(-10px);background:rgba(255,255,255,.75);border:1px solid rgba(0,191,255,.4);border-radius:22px;padding:1rem .9rem;box-shadow:0 12px 28px rgba(0,191,255,.15);backdrop-filter:blur(14px);z-index:1001;width:250px;display:flex;flex-direction:column;gap:.65rem;transition:all .3s;pointer-events:none}
-    .portfolio-menu.show{visibility:visible;opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
-    .portfolio-menu a{background:rgba(255,255,255,.4);color:#003b66;font-weight:500;padding:.65rem 1.2rem;border-radius:40px;text-align:center;text-decoration:none;border:1px solid transparent}
-    .portfolio-menu a:hover{background:#00bfff;color:#fff;font-weight:600}
-
-    /* HERO */
-    /* HERO split layout */
-    .hero {
-      min-height: 100vh;
-      padding: 4rem 2rem;
-      max-width: 1200px;
-      margin: 0 auto;
+    nav {
+      position: fixed;
+      top: 1.2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: .5rem 1.2rem;
+      background: rgba(255,255,255,.1);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 50px;
+      box-shadow: 0 8px 24px var(--shadow-light);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      border: 1px solid rgba(255,255,255,.15);
+      max-width: calc(100% - 2rem);
     }
 
-    /* HERO container (no grid here) */
-.hero{
-  min-height:100vh;
-  padding:6rem 2rem 2rem;
-  max-width:1200px;
-  margin:0 auto;
-}
+    html.dark nav {
+      background: rgba(30,30,30,.7);
+      border-color: var(--border-dark);
+      box-shadow: 0 10px 30px var(--shadow-dark);
+    }
 
-/* Make the inner wrapper the grid */
-.hero-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:2rem;
-  align-items:center;
-  text-align:left;
-}
+    .nav-container {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
 
-  /* Responsive */
-  @media (max-width:900px){
-    .hero-grid{ grid-template-columns:1fr; text-align:center; }
-    .hero-left{ align-items:center; }
-    .hero-left .button-row{ justify-content:center; }
-    .hero-right{ text-align:center; }
-    .hero-right blockquote{ margin-top:1rem; }
-  }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+    }
 
+    .nav-links a,
+    #portfolio-toggle {
+      display: inline-block;
+      padding: .45rem 1rem;
+      background: var(--primary-color);
+      color: #fff;
+      border-radius: 32px;
+      font-size: .85rem;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(0,0,0,.25);
+      transition: all .3s;
+      border: 1.5px solid var(--accent-color);
+      cursor: pointer;
+    }
 
+    .nav-links a:hover,
+    #portfolio-toggle:hover {
+      background: var(--accent-color);
+      color: var(--bg-dark);
+      box-shadow: 0 6px 20px rgba(93,173,226,.6);
+      transform: scale(1.06);
+    }
 
-    /* Left column (pic + name + typed + contact) */
-    .hero-left {
+    #theme-toggle {
+      margin-left: .5rem;
+      font-size: 1.2rem;
+      border-radius: 50%;
+      width: 2.5rem;
+      height: 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .portfolio-dropdown {
+      position: relative;
+    }
+
+    .portfolio-menu {
+      visibility: hidden;
+      opacity: 0;
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      background: rgba(255,255,255,.75);
+      border: 1px solid rgba(0,191,255,.4);
+      border-radius: 22px;
+      padding: 1rem .9rem;
+      box-shadow: 0 12px 28px rgba(0,191,255,.15);
+      backdrop-filter: blur(14px);
+      z-index: 1001;
+      width: 250px;
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
-      gap: 1rem;
+      gap: .65rem;
+      transition: all .3s;
+      pointer-events: none;
     }
 
-    .hero-left img {
-      border-radius: 20px;
-      width: 180px;
-      height: 180px;
-      object-fit: cover;
+    .portfolio-menu.show {
+      visibility: visible;
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
     }
 
-    .hero-left h1 {
-      font-size: 3rem;
-      margin: .4rem 0;
-      font-weight: 700;
-      color: var(--primary-color);
+    .portfolio-menu a {
+      background: rgba(255,255,255,.4);
+      color: #003b66;
+      font-weight: 500;
+      padding: .65rem 1.2rem;
+      border-radius: 40px;
+      text-align: center;
+      text-decoration: none;
+      border: 1px solid transparent;
     }
 
-    .hero-left .typed-text {
-      font-size: 1.3rem;
-      color: var(--accent-color);
-      margin: .5rem 0;
+    .portfolio-menu a:hover {
+      background: #00bfff;
+      color: #fff;
       font-weight: 600;
-      min-height: 2em;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      padding: 9rem 2rem 0.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      /* START OF CHANGE 1: Increase margin top to clear fixed nav */
+      margin-top: 5rem;
+      /* END OF CHANGE 1 */
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      align-items: center;
       text-align: left;
     }
 
-    .hero-left .contact-buttons {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      margin-top: 1rem;
-    }
-
-    .hero-left .button-row {
-      justify-content: flex-start;
-      gap: 1rem;
-    }
-
-    /* Right column (summary + blockquote) */
-    .hero-right p {
-      font-size: 1.15rem;
-      line-height: 1.7;
-      margin-bottom: 1.5rem;
-      color: var(--subtext-light);
-    }
-    .hero-right .about-header {
-  font-size: 1.8rem;
-  margin-bottom: 1rem;
-  color: var(--secondary-color);
-}
-
-
-    html.dark .hero-right p { color: var(--subtext-dark); }
-
-    .hero-right blockquote {
-      margin: 0;
-      padding: 1rem 1.2rem;
-      border-left: 4px solid var(--accent-color);
-      background: linear-gradient(180deg, rgba(93,173,226,.08), transparent);
-      border-radius: 8px;
-      font-size: 1.05rem;
-      color: inherit;
-    }
-
-    /* Responsive fallback */
     @media (max-width: 900px) {
-      .hero {
+      .hero-grid {
         grid-template-columns: 1fr;
         text-align: center;
       }
@@ -220,299 +347,757 @@
       .hero-left .button-row {
         justify-content: center;
       }
-      .hero-right { text-align: center; }
-      .hero-right blockquote { margin-top: 1rem; }
+      .hero-right {
+        text-align: center;
+      }
+      .hero-right blockquote {
+        margin-top: 1rem;
+      }
     }
-    .typed-text{font-size:1.3rem;color:var(--accent-color);margin:0 0 1rem 0;font-weight:600;display:block;min-height:2em}
-    .contact-buttons{display:flex;flex-direction:column;gap:1.2rem;margin-top:1rem}
-    .button-row{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem}
-    .btn-icon{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.75rem;border-radius:40px;background:rgba(93,173,226,.1);color:var(--primary-color);font-weight:600;text-decoration:none;border:.5px solid rgba(93,173,226,.3);backdrop-filter:blur(10px);box-shadow:0 4px 8px rgba(93,173,226,.25);transition:.3s}
-    .btn-icon:hover{background:rgba(93,173,226,.25);box-shadow:0 6px 16px rgba(93,173,226,.4);transform:translateY(-2px)}
-    .btn-icon img{width:20px;height:20px}
-
-    /* SECTIONS */
-    .section{padding:5rem 2rem;text-align:center}
-    .section h2{font-size:3rem;margin-bottom:3rem;color:var(--secondary-color);position:relative}
-    .section h2::after{content:"";width:80px;height:4px;background:var(--secondary-color);position:absolute;bottom:-15px;left:50%;transform:translateX(-50%);border-radius:10px}
-    .section-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:2rem;max-width:1200px;margin:2rem auto 0}
-
-    /* CARDS */
-    .card{background:var(--card-bg-light);padding:1.6rem;border-radius:16px;border:1px solid rgba(0,0,0,.08);box-shadow:0 4px 12px var(--shadow-light);text-align:left;transition:transform .3s,box-shadow .3s,background .3s;color:var(--text-light);display:flex;flex-direction:column}
-    .card:hover{transform:translateY(-8px);box-shadow:0 12px 24px rgba(0,0,0,.12),0 0 20px var(--accent-glow)}
-    .card h3{font-size:1.25rem;color:var(--secondary-color);margin:0 0 .5rem 0}
-    .card p,.card li{line-height:1.6;color:var(--text-light)}
-    .card ul{padding-left:20px;margin-top:.5rem;flex-grow:1}
-    .work-block .place,.education-block .sub{color:var(--subtext-light);margin-bottom:.8rem;font-size:.9rem;font-weight:600}
-
-    /* EXPERTISE */
-    .expertise-block{text-align:center}
-    .expertise-block img{width:80px;height:auto;margin:0 auto 1rem auto;display:block}
-
-    /* ===== PROJECTS LAYOUT (3 columns) ===== */
-    .projects-grid{max-width:1400px;margin:2rem auto 0;display:grid;grid-template-columns:1.3fr .9fr .9fr;gap:2rem;align-items:start}
-
-    /* Showcase – compact */
-    .project-showcase{
-      position:relative; display:flex; flex-direction:column;
-      background: radial-gradient(1200px 600px at 12% -10%, rgba(93,173,226,.10), transparent 60%), var(--card-bg-light);
-      border-radius:16px;border:1px solid var(--border-light);box-shadow:0 8px 28px var(--shadow-light);overflow:hidden;transition:box-shadow .25s,transform .25s,opacity .2s;
+        /* === ABOUT ME STYLING === */
+    .hero-right {
+      padding: 1.5rem 2rem;
+      background: rgba(20, 25, 30, 0.5);
+      border-radius: 18px;
+      border: 1px solid rgba(93,173,226,.2);
+      box-shadow: 0 10px 28px rgba(0,0,0,.25);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      max-width: 680px;
     }
-    html.dark .project-showcase{
-      background: radial-gradient(1200px 600px at 12% -10%, rgba(93,173,226,.14), transparent 60%), var(--card-bg-dark);
-      border-color:var(--border-dark);box-shadow:0 8px 28px var(--shadow-dark);
+
+    .hero-right h2, 
+    .hero-right h3 {
+      font-size: 1.8rem;
+      color: var(--accent-color);
+      margin-bottom: 1rem;
     }
-    .project-showcase.fade{opacity:.35}
-    .project-showcase-header{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;padding:1.1rem 1.4rem;border-bottom:1px solid var(--border-light)}
-    html.dark .project-showcase-header{border-bottom-color:var(--border-dark)}
-    #showcase-title{margin:0;font-size:clamp(1.35rem,1.02rem + 1vw,1.8rem);line-height:1.25;letter-spacing:-.02em}
-    .project-links{display:flex;gap:.6rem;flex-wrap:wrap}
-    .project-link{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem .9rem;border-radius:999px;background:linear-gradient(180deg,var(--accent-color),#4a9fd6);color:#fff;text-decoration:none;font-weight:600;font-size:.85rem;border:1px solid rgba(255,255,255,.18);box-shadow:0 8px 18px rgba(93,173,226,.35);transition:transform .2s,box-shadow .2s}
-    .project-link:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(93,173,226,.45)}
-    .project-link svg{width:16px;height:16px;display:block}
-    .project-showcase-body{padding:1.1rem 1.4rem 1.4rem;max-width:900px;margin-inline:auto;text-align:left}
-    #showcase-description{font-size:clamp(1rem,.95rem + .25vw,1.15rem);line-height:1.8;margin:.8rem 0 1rem;color:var(--subtext-light)}
-    html.dark #showcase-description{color:var(--subtext-dark)}
-    .project-tech{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.4rem}
-    .tech-tag{padding:.28rem .6rem;border-radius:999px;font-size:.82rem;font-weight:600;border:1px solid rgba(93,173,226,.28);background:linear-gradient(180deg,rgba(93,173,226,.12),rgba(93,173,226,.06));color:var(--primary-color)}
-    html.dark .tech-tag{background:rgba(93,173,226,.18);border-color:rgba(93,173,226,.35);color:var(--text-dark)}
 
-    /* All Projects (shorter card with internal scroll) */
-    .projects-list{height:var(--projects-list-height);background:var(--card-bg-light);border-radius:16px;border:1px solid var(--border-light);box-shadow:0 4px 12px var(--shadow-light);padding:1.2rem;position:relative;display:flex;flex-direction:column}
-    html.dark .projects-list{background:var(--card-bg-dark);border-color:var(--border-dark)}
-    .projects-list h4{margin:0 0 .8rem 0;color:var(--secondary-color);font-size:1.05rem}
-    .projects-scroll-container{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none;scroll-behavior:smooth}
-    .projects-scroll-container::-webkit-scrollbar{display:none}
-    .project-navigation{position:absolute;right:.5rem;bottom:.6rem;display:flex;flex-direction:column;gap:.45rem;z-index:10}
-    .nav-arrow{width:30px;height:30px;background:rgba(93,173,226,.8);color:#fff;border:none;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.8rem;transition:all .3s;opacity:.7}
-    .nav-arrow:hover{background:var(--primary-color);opacity:1;transform:scale(1.1)}
-    .nav-arrow:disabled{opacity:.3;cursor:not-allowed;background:rgba(93,173,226,.3)}
-    .project-item{padding:.9rem;border-radius:12px;margin-bottom:.6rem;cursor:pointer;transition:all .25s;border:1px solid transparent}
-    .project-item:hover{background:rgba(93,173,226,.05);border-color:rgba(93,173,226,.2)}
-    .project-item.active{background:rgba(93,173,226,.1);border-color:var(--accent-color)}
-    .project-item h5{margin:0 0 .45rem 0;font-size:.95rem;color:var(--primary-color)}
-    .project-item p{margin:0;font-size:.85rem;color:var(--subtext-light);line-height:1.35}
-    html.dark .project-item p{color:var(--subtext-dark)}
+    .hero-right p {
+      color: var(--subtext-dark);
+      line-height: 1.7;
+      margin-bottom: 1rem;
+      font-size: 1.05rem;
+    }
 
-    .project-tabs {
-  display:flex; flex-wrap:wrap; justify-content:center; gap:.8rem; margin-bottom:2rem;
+    .hero-right blockquote {
+      font-style: italic;
+      font-weight: 500;
+      color: var(--accent-color);
+      border-left: 4px solid var(--accent-color);
+      padding-left: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    /* ===== Profile Card (Hero Left) ===== */
+    .profile-card {
+  width: 360px;
+  max-width: 100%;
+  border-radius: 22px;
+  padding: 2rem 1.8rem; /* more breathing space inside */
+  background: linear-gradient(145deg, rgba(22,34,42,.9), rgba(58,96,115,.65));
+  border: 1px solid rgba(93,173,226,.25);
+  box-shadow: 0 12px 28px rgba(0,0,0,.35);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 1.2rem; /* consistent spacing between elements */
 }
-.tab-btn {
-  padding:.6rem 1.4rem;
-  border-radius:30px;
-  background:var(--card-bg-light);
-  border:1px solid var(--border-light);
-  color:var(--primary-color);
-  font-weight:600;
-  cursor:pointer;
-  box-shadow:0 4px 12px var(--shadow-light);
-  transition:all .3s;
+
+html.dark .profile-card {
+  background: linear-gradient(145deg, rgba(18,20,24,.9), rgba(28,36,44,.7));
 }
-.tab-btn:hover {background:rgba(93,173,226,.1);}
-.tab-btn.active {
-  background:var(--accent-color);
-  color:#fff;
-  border-color:var(--accent-color);
-  box-shadow:0 6px 20px var(--accent-glow);
-}
-html.dark .tab-btn {background:var(--card-bg-dark);border-color:var(--border-dark);color:var(--text-dark);}
-html.dark .tab-btn.active {background:var(--accent-color);color:#fff;}
 
-.tab-content {display:none;opacity:0;transform:translateY(10px);transition:opacity .4s, transform .4s;}
-.tab-content.active {display:grid;opacity:1;transform:translateY(0);}
-.tab-content {grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.6rem;max-width:1200px;margin:0 auto;}
-
-.project-card {
-  background:var(--card-bg-light);
-  border-radius:16px;
-  border:1px solid var(--border-light);
-  box-shadow:0 8px 24px var(--shadow-light);
-  overflow:hidden;
-  transition:transform .25s, box-shadow .25s;
-}
-html.dark .project-card {background:var(--card-bg-dark);border-color:var(--border-dark);box-shadow:0 8px 24px var(--shadow-dark);}
-.project-card:hover {transform:translateY(-6px);box-shadow:0 10px 30px var(--accent-glow);}
-.project-card img {width:100%;height:200px;object-fit:cover;}
-.project-card h3 {margin:1rem;color:var(--secondary-color);}
-.project-card p {margin:0 1rem 1rem;color:var(--subtext-light);}
-html.dark .project-card p {color:var(--subtext-dark);}
-.project-tags {display:flex;flex-wrap:wrap;gap:.4rem;margin:0 1rem 1rem;}
-.project-tags span {
-  font-size:.8rem;font-weight:600;
-  padding:.25rem .6rem;
-  border-radius:20px;
-  background:rgba(93,173,226,.12);
-  color:var(--primary-color);
-}
-html.dark .project-tags span{background:rgba(93,173,226,.18);color:var(--text-dark);}
-.project-link {
-  display:inline-block;margin:0 1rem 1.2rem;
-  font-weight:600;font-size:.9rem;
-  color:var(--accent-color);text-decoration:none;
-}
-.project-link:hover{text-decoration:underline;}
-
-    /* Right column: contributions + activity stacked via flex */
-    .social-column{display:flex;flex-direction:column;gap:1.2rem}
-
-    /* Compact GitHub contributions card (no big title) */
-    .gh-card.compact{
-      padding:.75rem; border-radius:16px;
-      background:var(--card-bg-light);
-      border:1px solid var(--border-light);
-      box-shadow:0 8px 24px var(--shadow-light);
-    }
-    html.dark .gh-card.compact{
-      background:var(--card-bg-dark);
-      border-color:var(--border-dark);
-      box-shadow:0 8px 24px var(--shadow-dark);
-    }
-    .gh-grid-wrap{
-      position:relative; overflow:hidden; border-radius:12px;
-      border:1px solid var(--border-light);
-      background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,0));
-    }
-    html.dark .gh-grid-wrap{ border-color:var(--border-dark); }
-    .gh-grid{ display:block; width:100%; height:auto; image-rendering:-webkit-optimize-contrast; filter:saturate(110%); }
-    /* shimmer while loading */
-    .gh-grid-wrap::before{
-      content:""; position:absolute; inset:0;
-      background:linear-gradient(90deg, transparent, rgba(93,173,226,.10), transparent);
-      transform:translateX(-100%); animation:ghShimmer 1.6s infinite;
-      pointer-events:none;
-    }
-    .gh-grid-wrap[data-ready="1"]::before{ display:none; }
-    @keyframes ghShimmer{ to{ transform:translateX(100%);} }
-
-    .activity-card h3{margin:.2rem 0 1rem 0;color:var(--secondary-color)}
-    .activity-list{list-style:none;padding:0;margin:0;display:grid;gap:.6rem}
-    .activity-item{font-size:.9rem;line-height:1.4;color:var(--subtext-light)}
-    .activity-item strong{color:var(--primary-color)}
-    html.dark .activity-item{color:var(--subtext-dark)}
-    html.dark .activity-item strong{color:var(--text-dark)}
-
-    /* SKILLS (condensed) */
-    .featured-skills-grid{display:flex;flex-wrap:wrap;gap:2.5rem;justify-content:center;align-items:center;margin-bottom:3rem;padding:1.5rem;max-width:900px;margin-inline:auto}
-    .featured-skills-grid .skill-item img{width:64px;height:auto;transition:transform .3s}
-    .featured-skills-grid .skill-item img:hover{transform:scale(1.15)}
-    #skills .section-container{max-width:1200px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
-    .skill-group{text-align:left}
-    .skill-group h3{text-align:center}
-    .skill-group ul{list-style:disc;padding-left:20px}
-    .skill-group li{margin-bottom:.4rem;font-size:1rem;font-weight:500}
-    .skills-summary{max-width:900px;margin:8px auto 28px;padding:12px 18px;text-align:center;color:var(--subtext-light);line-height:1.6;font-size:clamp(.98rem,.92rem + .3vw,1.06rem);background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,0));border:1px solid var(--border-light);border-radius:14px;box-shadow:0 0 32px -14px var(--accent-glow) inset}
-    .skills-summary::before{content:"";display:block;width:76px;height:3px;margin:0 auto 12px;background:linear-gradient(90deg,transparent,var(--accent-color),transparent);border-radius:2px;opacity:.9}
-
-    /* DARK tweaks */
-    html.dark .card{background:var(--card-bg-dark);border-color:var(--border-dark);box-shadow:0 6px 20px var(--shadow-dark);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-    html.dark nav{background:rgba(30,30,30,.7);border-color:var(--border-dark);box-shadow:0 10px 30px var(--shadow-dark)}
-    html.dark .btn-icon{color:var(--text-dark)}
-    html.dark .card h3{color:var(--accent-color)}
-    html.dark .card p,html.dark .card li,html.dark .work-block .place,html.dark .education-block .sub{color:var(--text-dark)}
-
-    /* RESPONSIVE */
-    @media (max-width:1180px){
-      .projects-grid{grid-template-columns:1fr}
-      .social-column{order:3}
-      .projects-list{order:2}
-      .project-showcase{order:1}
-    }
-    @media (max-width:768px){
-      nav{bottom:1rem;top:auto;width:calc(100% - 2rem);max-width:max-content}
-      .nav-links a,#portfolio-toggle{padding:.35rem .75rem;font-size:.7rem}
-      .hero h1{font-size:2.5rem}
-      .hero p,.typed-text{font-size:1rem}
-      .section{padding:4rem 1rem}
-      .section h2{font-size:2.2rem}
-      .section-container{grid-template-columns:1fr}
-    }
-
-    /* Contact – theme-matched glass card */
-.contact-sub{
-  max-width: 720px; margin: 0 auto 1.6rem; color: var(--subtext-light);
-}
-html.dark .contact-sub{ color: var(--subtext-dark); }
-
-.contact-card{
-  max-width: 760px; margin: 2rem auto 0;
-  display: grid; gap: 1rem;
-  padding: 1.4rem;
+/* Avatar */
+.pc-avatar {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
   border-radius: 16px;
-  background: var(--card-bg-light);
-  border: 1px solid var(--border-light);
-  box-shadow: 0 12px 28px var(--shadow-light), 0 0 24px -12px var(--accent-glow) inset;
-  backdrop-filter: blur(10px);
-}
-html.dark .contact-card{
-  background: var(--card-bg-dark);
-  border-color: var(--border-dark);
-  box-shadow: 0 12px 28px var(--shadow-dark), 0 0 24px -12px var(--accent-glow) inset;
+  display: block;
+  margin: 0 auto 1rem;
+  border: 2px solid rgba(93,173,226,.45);
+  box-shadow: 0 0 24px rgba(93,173,226,.25);
 }
 
-.field{ display: grid; gap: .45rem; }
-.label{
-  font-weight: 600; font-size: .95rem; color: var(--secondary-color);
+/* Name */
+.pc-name {
+  font-size: 2.2rem;
+  line-height: 1.1;
+  margin: 0 0 .3rem;
+  color: var(--primary-color);
+  text-align: left;
 }
 
-.contact-card input[type="text"],
-.contact-card input[type="email"],
-.contact-card textarea{
+/* Typed text — fixed height to prevent shifting */
+.pc-typed {
+  display: flex;
+  align-items: center;
+  height: 2.4em; /* consistent height during typing */
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--accent-color);
+  text-align: left;
+  margin-bottom: 1.2rem;
+  overflow: hidden;
+}
+
+/* Actions (LinkedIn, GitHub) */
+.pc-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .8rem;
+  margin-bottom: .8rem;
   width: 100%;
-  padding: 0.95rem 1rem;
-  border-radius: 12px;
-  border: 1px solid var(--border-light);
-  background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,0));
-  color: var(--text-light);
-  outline: none;
-  transition: border .2s, box-shadow .2s, background .2s;
 }
-html.dark .contact-card input[type="text"],
-html.dark .contact-card input[type="email"],
-html.dark .contact-card textarea{
-  border-color: var(--border-dark);
+
+/* Buttons */
+.pc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  padding: .7rem 1rem;
+  border-radius: 14px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: .95rem;
+  color: #fff;
+  background: rgba(93,173,226,.15);
+  border: 1px solid rgba(93,173,226,.35);
+  transition: transform .15s ease, box-shadow .2s ease, background .2s ease;
+}
+
+.pc-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(93,173,226,.28);
+  box-shadow: 0 8px 18px rgba(93,173,226,.35);
+}
+
+.pc-btn img {
+  width: 18px;
+  height: 18px;
+}
+
+/* Full-width button (Email) */
+.pc-btn-full {
+  width: 100%;
+  justify-content: center;
+  align-self: center;  /* centers it horizontally inside card */
+  background: linear-gradient(135deg, var(--accent-color), #4aa3d8);
+  border-color: transparent;
+  box-shadow: 0 10px 22px rgba(93,173,226,.35);
+}
+
+
+
+.pc-btn-full:hover {
+  box-shadow: 0 14px 28px rgba(93,173,226,.45);
+}
+
+
+    /* Spacing tweak so card aligns with hero-right nicely */
+    .hero-left{ align-items: flex-start; }
+    @media (max-width: 900px){
+      .profile-card{ margin: 0 auto; }
+      .pc-name{ text-align: center; }
+      .pc-typed{ text-align: center; }
+    }
+    /* ===== Icon Button ===== */
+    .btn-icon {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .75rem 1.75rem;
+      border-radius: 40px;
+      background: rgba(93,173,226,.1);
+      color: var(--primary-color);
+      font-weight: 600;
+      text-decoration: none;
+      border: .5px solid rgba(93,173,226,.3);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 8px rgba(93,173,226,.25);
+      transition: .3s;
+    }
+
+    .btn-icon:hover {
+      background: rgba(93,173,226,.25);
+      box-shadow: 0 6px 16px rgba(93,173,226,.4);
+      transform: translateY(-2px);
+    }
+
+    .btn-icon img {
+      width: 20px;
+      height: 20px;
+    }
+
+    .theme-icon {
+  width: 22px;
+  height: 22px;
+  stroke-width: 2.2;
+  color: var(--accent-color);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  position: absolute;
+}
+
+html.dark .sun-icon {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+html.dark .moon-icon {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+html:not(.dark) .sun-icon {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+html:not(.dark) .moon-icon {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+    /* Section layout */
+    .section {
+      /* START OF CHANGE 2: Increase top padding for better vertical rhythm */
+      padding: 6rem 2rem 4rem; 
+      /* END OF CHANGE 2 */
+      text-align: center;
+    }
+
+    .section h2 {
+      font-size: 3rem;
+      margin-bottom: 3rem;
+      color: var(--secondary-color);
+      position: relative;
+    }
+
+    .section h2::after {
+      content: "";
+      width: 80px;
+      height: 4px;
+      background: var(--secondary-color);
+      position: absolute;
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 10px;
+    }
+
+    .section-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(320px,1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 2rem auto 0;
+    }
+
+    /* Card styling */
+    .card {
+      background: var(--card-bg-light);
+      padding: 1.6rem;
+      border-radius: 16px;
+      border: 1px solid rgba(0,0,0,.08);
+      box-shadow: 0 4px 12px var(--shadow-light);
+      text-align: left;
+      transition: transform .3s, box-shadow .3s, background .3s;
+      color: var(--text-light);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 24px rgba(0,0,0,.12), 0 0 20px var(--accent-glow);
+    }
+
+    html.dark .card {
+      background: var(--card-bg-dark);
+      border-color: var(--border-dark);
+      box-shadow: 0 6px 20px var(--shadow-dark);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      color: var(--secondary-color);
+      margin: 0 0 .5rem 0;
+    }
+
+    html.dark .card h3 {
+      color: var(--accent-color);
+    }
+
+    .card p,
+    .card li {
+      line-height: 1.6;
+      color: var(--text-light);
+    }
+
+    html.dark .card p,
+    html.dark .card li {
+      color: var(--text-dark);
+    }
+
+    .card ul {
+      padding-left: 20px;
+      margin-top: .5rem;
+      flex-grow: 1;
+    }
+
+    .work-block .place,
+    .education-block .sub {
+      color: var(--subtext-light);
+      margin-bottom: .8rem;
+      font-size: .9rem;
+      font-weight: 600;
+    }
+
+    html.dark .work-block .place,
+    html.dark .education-block .sub {
+      color: var(--subtext-dark);
+    }
+
+    /* Expertise block */
+    .expertise-block {
+      text-align: center;
+    }
+
+    .expertise-block img {
+      width: 80px;
+      height: auto;
+      margin: 0 auto 1rem auto;
+      display: block;
+    }
+
+    /* Projects grid and cards */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 2rem auto 0;
+      align-items: stretch;
+    }
+
+    .project-card {
+      background: var(--card-bg-light);
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      box-shadow: 0 6px 18px var(--shadow-light);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform .3s ease, box-shadow .3s ease;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+
+    html.dark .project-card {
+      background: var(--card-bg-dark);
+      border-color: var(--border-dark);
+      box-shadow: 0 6px 20px var(--shadow-dark);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .project-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 28px var(--accent-glow);
+    }
+
+    .project-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-bottom: 1px solid var(--border-light);
+      filter: brightness(0.96) contrast(1.05) saturate(1.1);
+      transition: filter .3s ease;
+    }
+
+    html.dark .project-card img {
+      border-bottom-color: var(--border-dark);
+      filter: brightness(0.9) contrast(1.1) saturate(1.2);
+    }
+
+    .project-card:hover img {
+      filter: brightness(1) contrast(1.15) saturate(1.3);
+    }
+
+    .project-card h3 {
+      margin: 1rem 1.2rem .6rem;
+      color: var(--accent-color);
+      font-size: 1.15rem;
+      line-height: 1.35;
+    }
+
+    .project-card p {
+      margin: 0 1.2rem 1.2rem;
+      color: var(--subtext-light);
+      line-height: 1.55;
+    }
+
+    html.dark .project-card p {
+      color: var(--subtext-dark);
+    }
+
+    .project-link {
+      margin: auto 1.2rem 1.2rem;
+      align-self: flex-start;
+      display: inline-block;
+      padding: .6rem 1.4rem;
+      border-radius: 30px;
+      background: linear-gradient(180deg, var(--accent-color), #4a9fd6);
+      color: #fff;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all .3s;
+    }
+
+    .project-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px var(--accent-glow);
+    }
+
+    /* Skills */
+    .featured-skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 3rem;
+      padding: 1.5rem;
+      max-width: 900px;
+      margin-inline: auto;
+    }
+
+    .featured-skills-grid .skill-item img {
+      width: 64px;
+      height: auto;
+      transition: transform .3s;
+    }
+
+    .featured-skills-grid .skill-item img:hover {
+      transform: scale(1.15);
+    }
+
+    /* Contact section */
+    .contact-sub {
+      max-width: 720px;
+      margin: 0 auto 1.6rem;
+      color: var(--subtext-light);
+    }
+
+    html.dark .contact-sub {
+      color: var(--subtext-dark);
+    }
+
+    .contact-btn {
+      margin-top: .4rem;
+      padding: 1rem;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      background: linear-gradient(180deg, var(--primary-color), #184a63);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(0,0,0,.25), 0 0 24px rgba(93,173,226,.25);
+      transition: transform .15s, box-shadow .2s, filter .2s;
+    }
+
+    .contact-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(0,0,0,.3), 0 0 30px rgba(93,173,226,.35);
+      filter: brightness(1.05);
+    }
+
+    .contact-btn:active {
+      transform: translateY(0);
+    }
+
+    .contact-card ::placeholder {
+      color: #9aa6b2;
+    }
+
+    html.dark .contact-card ::placeholder {
+      color: #95a6b8;
+    }
+
+    .input-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+}
+
+.contact-card label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+@media (max-width: 640px) {
+  .input-group {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+    @media (max-width: 768px) {
+      nav {
+        bottom: 1rem;
+        top: auto;
+        width: calc(100% - 2rem);
+        max-width: max-content;
+      }
+      .nav-links a,
+      #portfolio-toggle {
+        padding: .35rem .75rem;
+        font-size: .7rem;
+      }
+      .hero {
+        margin-top: 2rem; /* Reduce margin top on mobile */
+      }
+      .hero-left h1 {
+        font-size: 2.5rem;
+      }
+      .hero-left .typed-text,
+      .hero-right p {
+        font-size: 1rem;
+      }
+      .section {
+        padding: 4rem 1rem; /* Adjust section padding on mobile */
+      }
+      .section h2 {
+        font-size: 2.2rem;
+      }
+      .section-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .contact-card {
+        padding: 1rem;
+        border-radius: 14px;
+      }
+    }
+  
+/* ===== Education & Certifications ===== */
+.education-grid,
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 2rem auto 0;
+}
+.edu-logo,
+.cert-logo {
+  width: 80px;
+  height: auto;
+  margin: 0 auto 0.8rem auto;
+  display: block;
+}
+.cert-header {
+  margin-top: 3rem;
+  font-size: 1.8rem;
+  color: var(--secondary-color);
+}
+html.dark .cert-header {
+  color: var(--accent-color);
+}
+.cert-card h4 {
+  margin: 0 1rem 0.4rem 1rem;
+  font-size: 1.05rem;
+  color: var(--secondary-color);
+}
+html.dark .cert-card h4 {
+  color: var(--accent-color);
+}
+.cert-card p {
+  margin: 0 1rem 1rem;
+  line-height: 1.55;
+  color: var(--subtext-light);
+}
+html.dark .cert-card p {
+  color: var(--subtext-dark);
+}
+
+/* Skills list within expertise cards */
+/* Tag container for skills within expertise cards */
+.expertise-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin: .8rem 0 0;
+}
+html.dark .expertise-skills {
+  /* inherit colors via individual tags */
+}
+
+/* Individual skill tags inside expertise cards */
+.skill-tag {
+  display: inline-block;
+  font-size: .78rem;
+  font-weight: 600;
+  padding: .25rem .6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(93,173,226,.28);
+  background: linear-gradient(180deg, rgba(93,173,226,.12), rgba(93,173,226,.06));
+  color: var(--primary-color);
+}
+html.dark .skill-tag {
+  background: rgba(93,173,226,.18);
+  border-color: rgba(93,173,226,.35);
   color: var(--text-dark);
-  background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,0));
 }
 
-.contact-card textarea{ min-height: 160px; resize: vertical; }
-
-/* Focus + valid states */
-.contact-card input:focus,
-.contact-card textarea:focus{
-  border-color: var(--accent-color);
-  box-shadow: 0 0 0 3px rgba(93,173,226,.25);
-  background: linear-gradient(180deg, rgba(93,173,226,.06), rgba(93,173,226,.02));
+/* === Scroll to Top Button === */
+.scroll-to-top {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background: linear-gradient(135deg, var(--accent-color), #4aa3d8);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  font-size: 1.4rem;
+  font-weight: bold;
+  box-shadow: 0 6px 18px rgba(93,173,226,0.4);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  z-index: 999;
 }
 
-/* Button */
-.contact-btn{
-  margin-top: .4rem;
+.scroll-to-top.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scroll-to-top:hover {
+  box-shadow: 0 10px 25px rgba(93,173,226,0.6);
+  transform: translateY(-4px);
+}
+
+html.dark .scroll-to-top {
+  background: linear-gradient(135deg, #4aa3d8, #5dade2);
+  box-shadow: 0 6px 18px rgba(93,173,226,0.25);
+}
+/* === CONTACT SECTION FIX === */
+#contact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  /* Reduced top padding here since it's already set in .section, but kept it generous for contact */
+  padding-top: 2.5rem; 
+}
+
+.contact-sub {
+  max-width: 700px;
+  text-align: center;
+  margin: 0 auto 2rem;
+  color: var(--subtext-dark);
+}
+
+html.dark .contact-sub {
+  color: var(--subtext-dark);
+}
+
+/* Center and refine the form card */
+.contact-card {
+  width: 100%;
+  max-width: 760px;
+  margin: 0rem center;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 2.5rem 2.5rem 3rem; /* extra bottom padding */
+  border-radius: 28px;
+  background: rgba(25, 28, 32, 0.65);
+  border: 1px solid rgba(93,173,226,0.25);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5), 0 0 22px rgba(93,173,226,0.15);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+
+.contact-card label {
+  text-align: left;
+  color: var(--accent-color);
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.contact-card input,
+.contact-card textarea {
+  width: 100%;
+  border: 1px solid rgba(93,173,226,0.25);
+  border-radius: 10px;
   padding: 1rem;
+  font-size: 0.95rem;
+  background: rgba(255,255,255,0.05);
+  color: var(--text-dark);
+  transition: all 0.25s ease;
+}
+
+.contact-card input:focus,
+.contact-card textarea:focus {
+  outline: none;
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px rgba(93,173,226,0.25);
+}
+
+.contact-btn {
+  align-self: center;
+  width: 180px;
+  padding: 0.9rem 1rem;
   border: none;
   border-radius: 12px;
   font-weight: 700;
-  cursor: pointer;
-  background: linear-gradient(180deg, var(--primary-color), #184a63);
+  background: linear-gradient(135deg, var(--accent-color), #4a9fd6);
   color: #fff;
-  box-shadow: 0 10px 24px rgba(0,0,0,.25), 0 0 24px rgba(93,173,226,.25);
-  transition: transform .15s, box-shadow .2s, filter .2s;
-}
-.contact-btn:hover{
-  transform: translateY(-1px);
-  box-shadow: 0 14px 30px rgba(0,0,0,.3), 0 0 30px rgba(93,173,226,.35);
-  filter: brightness(1.05);
-}
-.contact-btn:active{ transform: translateY(0); }
-
-/* Placeholder + accessibility */
-.contact-card ::placeholder{ color: #9aa6b2; }
-html.dark .contact-card ::placeholder{ color: #95a6b8; }
-
-/* Small screens */
-@media (max-width: 520px){
-  .contact-card{ padding: 1rem; border-radius: 14px; }
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 8px 24px rgba(93,173,226,0.35);
 }
 
-  </style>
+.contact-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(93,173,226,0.5);
+}
+.contact-card textarea {
+  min-height: 180px;
+  margin-bottom: 0.5rem;
+}
+#contact {
+  padding-top: 2.5rem;
+  padding-bottom: 3rem;
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+</style>
+
 </head>
 
 <body>
@@ -525,97 +1110,152 @@ html.dark .contact-card ::placeholder{ color: #95a6b8; }
         <div class="portfolio-dropdown">
           <button id="portfolio-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="portfolio-menu">Portfolio ▾</button>
           <div class="portfolio-menu" id="portfolio-menu" role="menu">
-            <a href="#expertise" role="menuitem">Areas of Expertise</a>
+            <a href="#skills" role="menuitem">Skills & Expertise</a>
             <a href="#work" role="menuitem">Work Experience</a>
             <a href="#projects" role="menuitem">Projects</a>
-            <a href="#skills" role="menuitem">Skills</a>
-            <a href="#education" role="menuitem">Education</a>
+            <a href="#education" role="menuitem">Education &amp; Certifications</a>
           </div>
         </div>
         <a href="#contact">Contact</a>
       </div>
-      <button id="theme-toggle" class="btn-icon" aria-label="Toggle theme">🌙</button>
+      <button id="theme-toggle" class="btn-icon" aria-label="Toggle theme">
+        <i data-lucide="sun" class="theme-icon sun-icon"></i>
+        <i data-lucide="moon" class="theme-icon moon-icon"></i>
+      </button>
+
     </div>
   </nav>
 
   <main>
-    <!-- About -->
-  <section class="hero" id="about">
-  <div class="hero-grid">
-    <!-- LEFT -->
-    <div class="hero-left">
-      <img src="icons/profile.png" alt="Profile picture of Pranava Upparlapalli" width="180" height="180" loading="lazy"/>
-      <h1>Pranava Upparlapalli</h1>
-      <span id="typed" class="typed-text"></span>
+    <section class="hero" id="about">
+      <div class="hero-grid">
+        <div class="profile-card">
+          <img class="pc-avatar" src="assets/icons/profile.png"
+              alt="Profile picture of Pranava Upparlapalli" width="220" height="220" loading="lazy"/>
 
-      <div class="contact-buttons">
-        <div class="button-row">
-          <a href="mailto:pxu.bioinfo@gmail.com" class="btn-icon">
-            <img src="icons/email.png" alt="" width="20" height="20" loading="lazy"/> Email
-          </a>
-          <a href="https://linkedin.com/in/pranava-u" target="_blank" rel="noopener noreferrer" class="btn-icon" aria-label="LinkedIn Profile">
-            <img src="icons/linkedin.png" alt="" width="20" height="20" loading="lazy"/> LinkedIn
-          </a>
-          <a href="https://github.com/Bit-2310" target="_blank" rel="noopener noreferrer" class="btn-icon" aria-label="GitHub Profile">
-            <img src="icons/github.png" alt="" width="20" height="20" loading="lazy"/> GitHub
-          </a>
-        </div>
+          <h1 class="pc-name">Pranava Upparlapalli</h1>
+          <span id="typed" class="pc-typed"></span>
 
-        <div class="button-row">
-          <a class="btn-icon" href="assets/Pranava_Upparlapalli_Resume.pdf" download>
-            <img src="icons/resume.png" alt="" width="20" height="20" loading="lazy"/> Download Resume
+          <div class="pc-actions">
+            <a href="https://linkedin.com/in/pranava-u" target="_blank" rel="noopener" class="pc-btn">
+              <img src="assets/icons/linkedin.png" alt="" width="18" height="18"/> LinkedIn
+            </a>
+            <a href="https://github.com/Bit-2310" target="_blank" rel="noopener" class="pc-btn">
+              <img src="assets/icons/github.png" alt="" width="18" height="18"/> GitHub
+            </a>
+          </div>
+
+          <a href="mailto:pxu.bioinfo@gmail.com" class="pc-btn pc-btn-full">
+            <img src="assets/icons/email.png" alt="" width="18" height="18"/> Email
           </a>
         </div>
-      </div>
-    </div>
 
-    <!-- RIGHT -->
-    <div class="hero-right">
-      <h2 class="about-header">About Me</h2>
-      <p>I am a bioinformatics scientist with an MS in Bioinformatics and Computational Biology. I build pipelines and models that turn large datasets into clear results, from predicting gene expression using genetic data to classifying cancer samples. I focus on statistical rigor and reproducible engineering so research teams can trust the findings and reuse them across studies. My work bridges high-performance computing with biological discovery, ensuring analyses scale to new datasets and questions. I am motivated by collaboration and see my role as enabling scientific decisions that are guided by evidence rather than uncertainty.</p>
-      <blockquote>Turning complex biological data into results that guide decisions.</blockquote>
-    </div>
-  </div>
-</section>
-
-    <!-- Expertise -->
-    <section class="section" id="expertise">
-      <h2>Areas of Expertise</h2>
-      <div class="section-container">
-        <div class="card expertise-block">
-          <img src="icons/NGS.png" alt="NGS" width="80" height="80" loading="lazy"/>
-          <h3>Next-Generation Sequencing (NGS)</h3>
-          <p>Designed pipelines that transform raw sequencing reads into reliable insights, supporting downstream analyses in cancer and disease studies.</p>
-        </div>
-        <div class="card expertise-block">
-          <img src="icons/G.png" alt="Genomics" width="80" height="80" loading="lazy"/>
-          <h3>Genomic Data Analysis and Interpretation</h3>
-          <p>Connected variants and expression patterns to biological meaning, helping identify potential biomarkers and regulatory mechanisms.</p>
-        </div>
-        <div class="card expertise-block">
-          <img src="icons/DS.png" alt="Data Science" width="80" height="80" loading="lazy"/>
-          <h3>Bioinformatics & Statistical Data Analysis</h3>
-          <p>Applied statistical methods that improved clarity and reproducibility in large datasets, enabling collaborators to validate findings with confidence.</p>
-        </div>
-        <div class="card expertise-block">
-          <img src="icons/ML.png" alt="Machine Learning" width="80" height="80" loading="lazy"/>
-          <h3>Machine Learning in Computational Biology</h3>
-          <p>Built classification and prediction models that provided measurable improvements in interpreting clinical and experimental data.</p>
-        </div>
-        <div class="card expertise-block">
-          <img src="icons/chromosome.png" alt="GWAS-TWAS" width="80" height="80" loading="lazy"/>
-          <h3>GWAS and TWAS Pipeline Development</h3>
-          <p>Integrated genotype, expression, and chromatin data to reveal gene–trait relationships not captured by standard approaches.</p>
-        </div>
-        <div class="card expertise-block">
-          <img src="icons/pipeline.png" alt="Pipelines" width="80" height="80" loading="lazy"/>
-          <h3>Workflow Automation & Scalable Pipeline Design</h3>
-          <p>Delivered pipelines on HPC and cloud systems that reduced analysis time and ensured reproducibility across multiple projects.</p>
+        <div class="hero-right">
+          <h2 class="about-header">About Me</h2>
+          <p>I am a bioinformatics scientist with an MS in Bioinformatics and Computational Biology. I build pipelines and models that turn large datasets into clear results, from predicting gene expression using genetic data to classifying cancer samples. I focus on statistical rigor and reproducible engineering so research teams can trust the findings and reuse them across studies. My work bridges high-performance computing with biological discovery, ensuring analyses scale to new datasets and questions. I am motivated by collaboration and see my role as enabling scientific decisions that are guided by evidence rather than uncertainty.</p>
+          <blockquote>Turning complex biological data into results that guide decisions.</blockquote>
         </div>
       </div>
     </section>
 
-    <!-- Work -->
+    <section class="section" id="skills">
+      <h2>Skills &amp; Expertise</h2>
+      <p class="skills-summary">
+        I specialize in turning raw sequencing data into results that research teams can trust. My skills span reproducible genomics analysis, machine learning for biological data, and production-ready pipelines that scale across HPC and cloud systems.
+      </p>
+      <div class="featured-skills-grid">
+        <div class="skill-item"><img src="https://img.icons8.com/color/64/python.png" alt="Python" width="64" height="64" loading="lazy"/></div>
+        <div class="skill-item"><img src="https://upload.wikimedia.org/wikipedia/commons/1/1b/R_logo.svg" alt="R" width="64" height="64" loading="lazy"/></div>
+        <div class="skill-item"><img src="https://avatars.githubusercontent.com/u/6698688?s=200&amp;v=4" alt="Nextflow" width="64" height="64" loading="lazy"/></div>
+        <div class="skill-item"><img src="https://img.icons8.com/color/64/docker.png" alt="Docker" width="64" height="64" loading="lazy"/></div>
+        <div class="skill-item"><img src="https://git-scm.com/images/logos/downloads/Git-Icon-1788C.png" alt="Git" width="64" height="64" loading="lazy"/></div>
+        <div class="skill-item"><img src="https://avatars.githubusercontent.com/u/33450111?s=200&amp;v=4" alt="Snakemake" width="64" height="64" loading="lazy"/></div>
+      </div>
+      <div class="section-container">
+        <div class="card expertise-block">
+          <img src="assets/icons/NGS.png" alt="NGS" width="80" height="80" loading="lazy"/>
+          <h3>Next-Generation Sequencing (NGS)</h3>
+        <p>Designed pipelines that transform raw sequencing reads into reliable insights, supporting downstream analyses in cancer and disease studies.</p>
+        <div class="expertise-skills">
+          <span class="skill-tag">NGS</span>
+          <span class="skill-tag">RNA-Seq</span>
+          <span class="skill-tag">scRNA-Seq (Seurat/Scanpy)</span>
+          <span class="skill-tag">Variant Calling</span>
+          <span class="skill-tag">Hi-C</span>
+          <span class="skill-tag">TWAS</span>
+          <span class="skill-tag">eQTL</span>
+        </div>
+        </div>
+        <div class="card expertise-block">
+          <img src="assets/icons/G.png" alt="Genomics" width="80" height="80" loading="lazy"/>
+          <h3>Genomic Data Analysis and Interpretation</h3>
+        <p>Connected variants and expression patterns to biological meaning, helping identify potential biomarkers and regulatory mechanisms.</p>
+        <div class="expertise-skills">
+          <span class="skill-tag">GEO</span>
+          <span class="skill-tag">dbSNP</span>
+          <span class="skill-tag">UCSC Genome Browser</span>
+          <span class="skill-tag">Ensembl</span>
+          <span class="skill-tag">KEGG</span>
+          <span class="skill-tag">IGV</span>
+        </div>
+        </div>
+        <div class="card expertise-block">
+          <img src="assets/icons/DS.png" alt="Data Science" width="80" height="80" loading="lazy"/>
+          <h3>Bioinformatics &amp; Statistical Data Analysis</h3>
+        <p>Applied statistical methods that improved clarity and reproducibility in large datasets, enabling collaborators to validate findings with confidence.</p>
+        <div class="expertise-skills">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">R</span>
+          <span class="skill-tag">Bash/Shell</span>
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">Pandas</span>
+          <span class="skill-tag">NumPy</span>
+        </div>
+        </div>
+        <div class="card expertise-block">
+          <img src="assets/icons/ML.png" alt="Machine Learning" width="80" height="80" loading="lazy"/>
+          <h3>Machine Learning in Computational Biology</h3>
+        <p>Built classification and prediction models that provided measurable improvements in interpreting clinical and experimental data.</p>
+        <div class="expertise-skills">
+          <span class="skill-tag">Scikit-learn</span>
+          <span class="skill-tag">PyTorch</span>
+          <span class="skill-tag">CNNs</span>
+          <span class="skill-tag">ResNet</span>
+        </div>
+        </div>
+        <div class="card expertise-block">
+          <img src="assets/icons/chromosome.png" alt="GWAS-TWAS" width="80" height="80" loading="lazy"/>
+          <h3>GWAS and TWAS Pipeline Development</h3>
+        <p>Integrated genotype, expression, and chromatin data to reveal gene–trait relationships not captured by standard approaches.</p>
+        <div class="expertise-skills">
+          <span class="skill-tag">GWAS</span>
+          <span class="skill-tag">TWAS</span>
+          <span class="skill-tag">eQTL</span>
+          <span class="skill-tag">Hi-C</span>
+        </div>
+        </div>
+        <div class="card expertise-block">
+          <img src="assets/icons/pipeline.png" alt="Pipelines" width="80" height="80" loading="lazy"/>
+          <h3>Workflow Automation &amp; Scalable Pipeline Design</h3>
+        <p>Delivered pipelines on HPC and cloud systems that reduced analysis time and ensured reproducibility across multiple projects.</p>
+        <div class="expertise-skills">
+          <span class="skill-tag">Nextflow</span>
+          <span class="skill-tag">Snakemake</span>
+          <span class="skill-tag">Docker</span>
+          <span class="skill-tag">Conda</span>
+          <span class="skill-tag">Git</span>
+          <span class="skill-tag">Slurm</span>
+          <span class="skill-tag">HPC</span>
+          <span class="skill-tag">AWS (S3, EC2)</span>
+          <span class="skill-tag">Version Control</span>
+          <span class="skill-tag">Reproducibility</span>
+          <span class="skill-tag">GDP</span>
+          <span class="skill-tag">Evaluation Metrics</span>
+        </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="work">
       <h2>Work Experience</h2>
       <div class="section-container">
@@ -640,507 +1280,368 @@ html.dark .contact-card ::placeholder{ color: #95a6b8; }
       </div>
     </section>
 
-<section class="section" id="projects">
-  <h2>Projects & Pipelines</h2>
-
-  <!-- Tabs -->
-  <div class="project-tabs">
-    <button class="tab-btn active" data-tab="genomics">Computational Genomics</button>
-    <button class="tab-btn" data-tab="ml">Machine Learning & AI</button>
-    <button class="tab-btn" data-tab="pipelines">Pipeline Engineering</button>
-    <button class="tab-btn" data-tab="research">Experimental Research</button>
-  </div>
-
-  <!-- ========== GENOMICS ========== -->
-  <div class="tab-content active" id="genomics">
-    <div class="project-card">
-      <img src="images/crc-tme.jpg" alt="CRC-TME project" loading="lazy">
-      <h3>CRC-TME: Colorectal Tumor Microenvironment</h3>
-      <p>Integrated scRNA-seq and bulk RNA-seq data to model tumor microenvironment composition using Scanpy, Seurat, and MuSiC.</p>
-      <div class="project-tags"><span>Scanpy</span><span>Seurat</span><span>MuSiC</span></div>
-      <a href="https://github.com/Bit-2310/colorectal-rnaseq-pipeline" target="_blank" class="project-link">GitHub →</a>
-    </div>
-
-    <div class="project-card">
-      <img src="images/cancer-rnaseq.jpg" alt="Cancer RNA-Seq" loading="lazy">
-      <h3>Cancer RNA-Seq Expression Analysis</h3>
-      <p>R workflow for QC, normalization, DESeq2 differential analysis, and survival modeling across TCGA cohorts.</p>
-      <div class="project-tags"><span>R</span><span>DESeq2</span><span>TCGA</span><span>Survival</span></div>
-      <a href="https://bit-2310.github.io/cancer-rna-seq-analysis/" target="_blank" class="project-link">GitHub →</a>
-    </div>
-
-    <div class="project-card">
-      <img src="images/deseq2.jpg" alt="DESeq2 reusable pipeline" loading="lazy">
-      <h3>Reusable DESeq2 RNA-Seq Pipeline</h3>
-      <p>Modular R pipeline template with standardized QC reports, MA/volcano plots, and batch integration support.</p>
-      <div class="project-tags"><span>R</span><span>DESeq2</span><span>ggplot2</span></div>
-      <a href="https://github.com/Bit-2310/yeast-stress" target="_blank" class="project-link">GitHub →</a>
-    </div>
-  </div>
-
-  <!-- ========== ML ========== -->
-  <div class="tab-content" id="ml">
-    <div class="project-card">
-      <img src="images/gleason.jpg" alt="Gleason classifier" loading="lazy">
-      <h3>Gleason Score Classification (Deep Learning)</h3>
-      <p>ResNet-50 model achieving 90% accuracy in prostate histopathology classification, with Grad-CAM interpretability.</p>
-      <div class="project-tags"><span>TensorFlow</span><span>Keras</span><span>ResNet-50</span><span>OpenCV</span></div>
-      <a href="https://github.com/Bit-2310/Gleason_Classifier" target="_blank" class="project-link">GitHub →</a>
-    </div>
-
-    <div class="project-card">
-      <img src="images/tinyvariant.jpg" alt="TinyVariant pathogenicity model" loading="lazy">
-      <h3>TinyVariant: Recursive Variant Classifier</h3>
-      <p>Lightweight neural model inspired by Samsung’s TRM for predicting variant pathogenicity on ClinVar data.</p>
-      <div class="project-tags"><span>PyTorch</span><span>ClinVar</span><span>ML</span></div>
-      <a href="https://github.com/Bit-2310/TinyVariant" target="_blank" class="project-link">GitHub →</a>
-    </div>
-
-    <div class="project-card">
-      <img src="images/genesight.jpg" alt="GeneSight Alzheimer’s Model" loading="lazy">
-      <h3>GeneSight-AD: Alzheimer’s Expression Model</h3>
-      <p>Cross-dataset training pipeline with Grad-CAM interpretability for understanding transcriptomic predictors of Alzheimer’s disease.</p>
-      <div class="project-tags"><span>Python</span><span>MLP</span><span>Grad-CAM</span><span>GEO</span></div>
-    </div>
-  </div>
-
-  <!-- ========== PIPELINES ========== -->
-  <div class="tab-content" id="pipelines">
-    <div class="project-card">
-      <img src="images/seqmorph.jpg" alt="SeqMorph" loading="lazy">
-      <h3>SeqMorph: Mutation Simulation Framework</h3>
-      <p>Python library for generating realistic nucleotide and protein mutations to test bioinformatics pipelines.</p>
-      <div class="project-tags"><span>Python</span><span>Biopython</span><span>API</span></div>
-      <a href="https://github.com/Bit-2310/SeqMorph" target="_blank" class="project-link">GitHub →</a>
-    </div>
-
-    <div class="project-card">
-      <img src="images/cores.jpg" alt="CORE-seq encoding" loading="lazy">
-      <h3>CORE-seq: Compact On-Demand Rapid Encoding</h3>
-      <p>Encoding library that reduces sequence storage size and accelerates I/O for machine learning applications.</p>
-      <div class="project-tags"><span>Python</span><span>Bit-packing</span><span>FASTA</span></div>
-      <a href="https://github.com/Bit-2310/compact-on-demand-rapid-encoding-of-sequences" target="_blank" class="project-link">GitHub →</a>
-    </div>
-
-    <div class="project-card">
-      <img src="images/yeast-stress.jpg" alt="Yeast RNA-Seq pipeline" loading="lazy">
-      <h3>Yeast Stress RNA-Seq Pipeline</h3>
-      <p>Nextflow + Docker workflow automating alignment, QC, and DE analysis for yeast stress datasets on HPC clusters.</p>
-      <div class="project-tags"><span>Nextflow</span><span>Docker</span><span>HISAT2</span><span>edgeR</span></div>
-      <a href="https://github.com/Bit-2310/yeast-stress" target="_blank" class="project-link">GitHub →</a>
-    </div>
-  </div>
-
-  <!-- ========== RESEARCH ========== -->
-  <div class="tab-content" id="research">
-    <div class="project-card">
-      <img src="images/nociception.jpg" alt="Nociception research" loading="lazy">
-      <h3>Nociception Study using Secondary Metabolites</h3>
-      <p>Explored microbial metabolites via AntiSMASH predictions and assays to identify pain-pathway modulators.</p>
-      <div class="project-tags"><span>AntiSMASH</span><span>PCR</span><span>Microbial Assays</span></div>
-    </div>
-
-    <div class="project-card">
-      <img src="images/antimicrobial.jpg" alt="Antimicrobial research" loading="lazy">
-      <h3>Antimicrobial Compound Research (Biancaea sappan)</h3>
-      <p>Bench-based antioxidant and antibacterial screening optimized for reproducibility and validation.</p>
-      <div class="project-tags"><span>Microbiology</span><span>Biochemistry</span><span>Assay Optimization</span></div>
-    </div>
-  </div>
-</section>
-
-<script>
-/* Project Tabs Interaction */
-const tabButtons = document.querySelectorAll('.tab-btn');
-const tabContents = document.querySelectorAll('.tab-content');
-tabButtons.forEach(btn => {
-  btn.addEventListener('click', () => {
-    const target = btn.dataset.tab;
-    tabButtons.forEach(b => b.classList.remove('active'));
-    tabContents.forEach(c => c.classList.remove('active'));
-    btn.classList.add('active');
-    document.getElementById(target).classList.add('active');
-  });
-});
-</script>
-
-
-    <!-- Skills -->
-    <section class="section" id="skills">
-      <h2>Skills & Proficiencies</h2>
-      <p class="skills-summary">
-        I specialize in turning raw sequencing data into results that research teams can trust. My skills span reproducible genomics analysis, machine learning for biological data, and production-ready pipelines that scale across HPC and cloud system
-      </p>
-
-      <div class="featured-skills-grid">
-        <div class="skill-item"><img src="https://img.icons8.com/color/64/python.png" alt="Python" width="64" height="64" loading="lazy"/></div>
-        <div class="skill-item"><img src="https://upload.wikimedia.org/wikipedia/commons/1/1b/R_logo.svg" alt="R" width="64" height="64" loading="lazy"/></div>
-        <div class="skill-item"><img src="https://avatars.githubusercontent.com/u/6698688?s=200&v=4" alt="Nextflow" width="64" height="64" loading="lazy"/></div>
-        <div class="skill-item"><img src="https://img.icons8.com/color/64/docker.png" alt="Docker" width="64" height="64" loading="lazy"/></div>
-        <div class="skill-item"><img src="https://git-scm.com/images/logos/downloads/Git-Icon-1788C.png" alt="Git" width="64" height="64" loading="lazy"/></div>
-        <div class="skill-item"><img src="https://avatars.githubusercontent.com/u/33450111?s=200&v=4" alt="Snakemake" width="64" height="64" loading="lazy"/></div>
-      </div>
-
-        <div class="section-container">
-    <div class="card skill-group">
-      <h3>Genomics & Analysis</h3>
-      <ul><li>NGS, RNA-Seq, scRNA-Seq (Seurat/Scanpy), Variant Calling, Hi-C, TWAS, eQTL</li></ul>
-    </div>
-    <div class="card skill-group">
-      <h3>Machine Learning</h3>
-      <ul><li>Scikit-learn, PyTorch; Deep Learning (CNNs, ResNet)</li></ul>
-    </div>
-    <div class="card skill-group">
-      <h3>Workflow & Cloud</h3>
-      <ul><li>Nextflow, Snakemake, Docker, Conda, Git</li><li>Slurm, HPC; AWS (S3, EC2)</li></ul>
-    </div>
-    <div class="card skill-group">
-      <h3>Programming & Databases</h3>
-      <ul><li>Python, R, Bash/Shell, SQL</li><li>Pandas, NumPy</li></ul>
-    </div>
-    <div class="card skill-group">
-      <h3>Data Resources & Visualization</h3>
-      <ul><li>GEO, dbSNP, UCSC Genome Browser, Ensembl, KEGG, IGV</li></ul>
-    </div>
-    <div class="card skill-group">
-      <h3>Documentation & Governance</h3>
-      <ul><li>Version Control, Reproducibility, GDP, Evaluation Metrics</li></ul>
-    </div>
-    <div class="card skill-group">
-      <h3>Wet-Lab Techniques</h3>
-      <ul><li>PCR/qPCR, CRISPR, Gel Electrophoresis, HPLC, Mass Spectrometry, NGS Library Prep</li></ul>
-    </div>
-  </div>
-
-    <!-- Education -->
-    <section class="section" id="education">
-      <h2>Education</h2>
-      <div class="section-container">
-        <div class="card education-block">
-          <h3>MS: Bioinformatics and Computational Biology</h3>
-          <p class="sub">University of Texas at Dallas (UTD) — Expected May 2025</p>
-          <div class="courses"><strong>Relevant Coursework:</strong>
-            <ul><li>Applied Bioinformatics</li><li>Statistics in Bioinformatics</li><li>Molecular Biology</li><li>Algorithms & Data Structures</li><li>Medical Image Analysis</li></ul>
-          </div>
+    <section class="section" id="projects">
+      <h2>Projects &amp; Pipelines</h2>
+      <p class="section-sub">A curated selection of my computational, machine learning, and experimental projects — each built with reproducibility and scalability in mind.</p>
+      <div class="projects-grid">
+        <div class="project-card">
+          <img src="assets/project_img/crc-tme.webp" alt="CRC-TME" loading="lazy">
+          <h3>CRC-TME: Tumor Microenvironment Integration</h3>
+          <p>Single-cell and bulk RNA integration to characterize cell–cell interactions in colorectal tumors.</p>
+          <a href="https://github.com/Bit-2310/CRC-TME" target="_blank" class="project-link">View Project</a>
         </div>
-        <div class="card education-block">
-          <h3>Advanced Diploma: Bioinformatics</h3>
-          <p class="sub">Bharati Vidyapeeth University (BVDU) — 2022</p>
-          <div class="courses"><strong>Relevant Coursework:</strong>
-            <ul><li>Biological Informatics</li><li>Biostatistics</li><li>Data Mining & ML</li><li>Molecular Modeling</li><li>R & Data Analytics</li></ul>
-          </div>
+
+        <div class="project-card">
+          <img src="assets/project_img/cancer-rnaseq.webp" alt="Cancer RNA-Seq" loading="lazy">
+          <h3>Cancer RNA-Seq Expression Analysis</h3>
+          <p>Reproducible R workflow for QC, normalization, and DESeq2-based differential expression on TCGA datasets.</p>
+          <a href="https://github.com/Bit-2310/cancer-rna-seq-analysis" target="_blank" class="project-link">View Project</a>
         </div>
-        <div class="card education-block">
-          <h3>BSc: Microbiology, Biochemistry, Chemistry</h3>
-          <p class="sub">Sri Venkateswara University (SVU) — 2020</p>
-          <div class="courses"><strong>Relevant Coursework:</strong>
-            <ul><li>Microbial Physiology</li><li>Medical Microbiology</li><li>Immunology</li><li>Biomolecules</li><li>Biotechnology</li></ul>
-          </div>
+
+        <div class="project-card">
+          <img src="assets/project_img/gleason.webp" alt="Gleason Classifier" loading="lazy">
+          <h3>Gleason Score Classification (Deep Learning)</h3>
+          <p>ResNet-50 classifier achieving 90% accuracy in grading prostate histology with Grad-CAM interpretability.</p>
+          <a href="https://github.com/Bit-2310/Gleason_Classifier" target="_blank" class="project-link">View Project</a>
+        </div>
+
+        <div class="project-card">
+          <img src="assets/project_img/tinyvariant.webp" alt="TinyVariant" loading="lazy">
+          <h3>TinyVariant: Recursive Variant Classifier</h3>
+          <p>Transformer-based pathogenicity predictor inspired by Samsung TRM, trained on curated ClinVar data.</p>
+          <a href="https://github.com/Bit-2310/TinyVariant" target="_blank" class="project-link">View Project</a>
+        </div>
+
+        <div class="project-card">
+          <img src="assets/project_img/seqmorph.webp" alt="SeqMorph" loading="lazy">
+          <h3>SeqMorph: Mutation Simulation Framework</h3>
+          <p>Python-based framework that generates synthetic mutations for benchmarking alignment and prediction models.</p>
+          <a href="https://github.com/Bit-2310/SeqMorph" target="_blank" class="project-link">View Project</a>
+        </div>
+
+        <div class="project-card">
+          <img src="assets/project_img/coreseq.webp" alt="CORE-seq" loading="lazy">
+          <h3>CORE-seq: Compact Encoding Library</h3>
+          <p>Python library encoding sequences in a compressed format to accelerate ML preprocessing and analysis.</p>
+          <a href="https://github.com/Bit-2310/CORE-seq" target="_blank" class="project-link">View Project</a>
+        </div>
+
+        <div class="project-card">
+          <img src="assets/project_img/nociception.webp" alt="Nociception Study" loading="lazy">
+          <h3>Nociception Study using Secondary Metabolites</h3>
+          <p>Explored microbial metabolites affecting nociceptor pathways through in-silico screening and biochemical assays.</p>
+        </div>
+
+        <div class="project-card">
+          <img src="assets/project_img/antimicrobial.webp" alt="Antimicrobial Research" loading="lazy">
+          <h3>Antimicrobial Compound Research</h3>
+          <p>Bench-based evaluation of <em>Biancaea sappan</em> extracts for antioxidant and antibacterial properties.</p>
         </div>
       </div>
     </section>
 
-    <!-- Contact -->
-     <section class="section" id="contact">
-  <h2>Contact Me</h2>
-    <p class="contact-sub">Have a question or want to work together? I’ll get back to you soon.</p>
+    <section class="section" id="education">
+  <h2>Education & Certifications</h2>
+  <div class="education-grid">
+    <div class="card degree-card">
+      <img src="assets/education/utd.png" alt="University of Texas at Dallas logo" class="edu-logo" loading="lazy" />
+      <h3>MS: Bioinformatics and Computational Biology</h3>
+      <p class="sub">University of Texas at Dallas (UTD) — Expected May 2025</p>
+      <div class="courses"><strong>Relevant Coursework:</strong>
+        <ul>
+          <li>Applied Bioinformatics</li>
+          <li>Statistics in Bioinformatics</li>
+          <li>Molecular Biology</li>
+          <li>Algorithms & Data Structures</li>
+          <li>Medical Image Analysis</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card degree-card">
+      <img src="assets/education/bvdu.png" alt="Bharati Vidyapeeth University logo" class="edu-logo" loading="lazy" />
+      <h3>Advanced Diploma: Bioinformatics</h3>
+      <p class="sub">Bharati Vidyapeeth University (BVDU) — 2022</p>
+      <div class="courses"><strong>Relevant Coursework:</strong>
+        <ul>
+          <li>Biological Informatics</li>
+          <li>Biostatistics</li>
+          <li>Data Mining & ML</li>
+          <li>Molecular Modeling</li>
+          <li>R & Data Analytics</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card degree-card">
+      <img src="assets/education/svdc.jpg" alt="Sree Vidyanikethan Degree College logo" class="edu-logo" loading="lazy" />
+      <h3>BSc: Microbiology, Biochemistry, Chemistry</h3>
+      <p class="sub">Sri Venkateswara University (SVU) — 2020</p>
+      <div class="courses"><strong>Relevant Coursework:</strong>
+        <ul>
+          <li>Microbial Physiology</li>
+          <li>Medical Microbiology</li>
+          <li>Immunology</li>
+          <li>Biomolecules</li>
+          <li>Biotechnology</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <h3 class="cert-header">Certifications</h3>
+  <div class="cert-grid">
+    <div class="card cert-card">
+      <img src="assets/education/aws_training_cloud101.png" alt="AWS Educate Cloud Computing 101 badge" class="cert-logo" loading="lazy" />
+      <h4>AWS Educate: Cloud Computing 101</h4>
+      <p>Completed foundational training on cloud computing infrastructure, services, deployment models, and best practices.</p>
+    </div>
+    <div class="card cert-card">
+      <img src="assets/education/nextflow_certification.jpg" alt="Nextflow Training Week certificate" class="cert-logo" loading="lazy" />
+      <h4>Hello Nextflow Certificate</h4>
+      <p>Passed the Hello Nextflow test at the conclusion of the Nextflow training week (September 2025).</p>
+    </div>
+  </div>
+</section>
 
-    <form id="contact-form" action="https://formspree.io/f/xwpqrvjv" method="POST" class="contact-card" novalidate>
-      <label class="field">
-        <span class="label">Your Name</span>
-        <input type="text" name="name" placeholder="Your Name" required>
-      </label>
+    <section class="section" id="contact">
+      <h2>Contact Me</h2>
+      <p class="contact-sub">Have a question or want to work together? I’ll get back to you soon.</p>
 
-      <label class="field">
-        <span class="label">Your Email</span>
-        <input type="email" name="email" placeholder="you@example.com" required>
-      </label>
-
-      <label class="field">
-        <span class="label">Your Message</span>
-        <textarea name="message" placeholder="How can I help?" required></textarea>
-      </label>
-
-      <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off"/>
-
-      <button type="submit" class="contact-btn">Send Message</button>
-    </form>
-  </section>
+      <form id="contact-form" action="https://formspree.io/f/xwpqrvjv" method="POST" class="contact-card" novalidate>
+        <div class="contact-fields">
+          <div class="contact-row">
+            <div class="input-wrap">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" name="name" placeholder="Your Name" required>
+            </div>
+            <div class="input-wrap">
+              <label for="email">Your Email</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" required>
+            </div>
+          </div>
+          <div class="input-wrap full">
+            <label for="message">Your Message</label>
+            <textarea id="message" name="message" placeholder="How can I help?" required></textarea>
+          </div>
+          <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off"/>
+          <button type="submit" class="contact-btn">Send Message</button>
+        </div>
+      </form>
+    </section>
   </main>
 
+  <button id="scrollToTop" class="scroll-to-top" aria-label="Scroll to top">↑</button>
+
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      /* Theme toggle */
-      const toggleBtn = document.getElementById('theme-toggle');
-      toggleBtn.textContent = document.documentElement.classList.contains('dark') ? '☀️' : '🌙';
-      toggleBtn.addEventListener('click', () => {
-        document.documentElement.classList.toggle('dark');
-        const isDark = document.documentElement.classList.contains('dark');
-        localStorage.setItem('theme', isDark ? 'dark' : 'light');
-        toggleBtn.textContent = isDark ? '☀️' : '🌙';
-      });
+document.addEventListener('DOMContentLoaded', () => {
+  /* ==============================
+     1. Typed.js – Animated Text
+  =============================== */
+  if (window.Typed) {
+    new Typed("#typed", {
+      strings: [
+        "Building robust sequencing pipelines",
+        "Making sense of complex gene expression data",
+        "Linking genetics to expression and traits",
+        "Automating workflows for reproducible research",
+        "Writing clean code in Python and R",
+        "Combining multiple data types for context",
+        "Translating data into biological insight",
+        "Bridging computation and discovery"
+      ],
+      typeSpeed: 70,
+      backSpeed: 40,
+      backDelay: 3000,
+      loop: true,
+      smartBackspace: true,
+      showCursor: false
+    });
+  }
 
-      /* Typed */
-      new Typed("#typed", {
-        strings:[
-          "Building robust sequencing pipelines",
-          "Making sense of complex gene expression data",
-          "Linking genetics to expression and traits",
-          "Automating workflows for reproducible research",
-          "Writing clean code in Python and R",
-          "Combining multiple data types for context",
-          "Translating data into biological insight",
-          "Bridging computation and discovery"
-        ],
-        typeSpeed:70, backSpeed:40, backDelay:3000, loop:true, smartBackspace:true, showCursor:false
-      });
+  /* ==============================
+     2. Portfolio Dropdown Menu
+  =============================== */
+  const portfolioToggle = document.getElementById('portfolio-toggle');
+  const dropdownMenu = document.getElementById('portfolio-menu');
 
-      /* Dropdown */
-      const toggleButton = document.getElementById('portfolio-toggle');
-      const dropdownMenu = document.getElementById('portfolio-menu');
-      toggleButton.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const isOpen = dropdownMenu.classList.toggle('show');
-        toggleButton.setAttribute('aria-expanded', String(isOpen));
-      });
-      document.addEventListener('click', () => {
-        if (dropdownMenu.classList.contains('show')) {
-          dropdownMenu.classList.remove('show'); toggleButton.setAttribute('aria-expanded','false');
-        }
-      });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && dropdownMenu.classList.contains('show')) {
-          dropdownMenu.classList.remove('show'); toggleButton.setAttribute('aria-expanded','false'); toggleButton.focus();
-        }
-      });
-
-      /* Project Tabs */
-    const tabButtons = document.querySelectorAll('.tab-btn');
-    const tabContents = document.querySelectorAll('.tab-content');
-    tabButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const target = btn.dataset.tab;
-        tabButtons.forEach(b => b.classList.remove('active'));
-        tabContents.forEach(c => c.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById(target).classList.add('active');
-      });
+  if (portfolioToggle && dropdownMenu) {
+    portfolioToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = dropdownMenu.classList.toggle('show');
+      portfolioToggle.setAttribute('aria-expanded', String(isOpen));
     });
 
-
-      /* Particles – optimized for performance, keeps subtle linking lines */
-      tsParticles.load("tsparticles", {
-        fpsLimit: 50,
-        interactivity: {
-          events: {
-            onHover: { enable: true, mode: "attract"}, // no repulsion
-            resize: true
-          }
-        },
-        particles: {
-          number: {
-            value: 35,
-            density: { enable: true, area: 1000 }
-          },
-          color: { value: "#5DADE2" },
-          shape: { type: "circle" },
-          opacity: { value: 0.25 },
-          size: { value: { min: 1, max: 5 } },
-          move: {
-            enable: true,
-            speed: 0.35,
-            direction: "none",
-            random: true,
-            straight: false,
-            outModes: { default: "bounce" }
-          },
-          links: {
-            enable: true,
-            distance: 120,
-            color: "#5DADE2",
-            opacity: 0.35,
-            width: 0.7
-          }
-        },
-        detectRetina: true
-      });
-
-
-      /* Projects data */
-      const projectData = {
-        seqmorph:{ title:"SeqMorph: Sequence Mutation Simulator",
-          description:"Versatile Python tool to simulate point mutations, indels, and complex rearrangements in DNA/RNA/protein sequences.",
-          tech:["Python","Biopython","Pandas","Web Interface"],
-          links:[{text:"Live Demo",url:"https://bit-2310.github.io/SeqMorph/",icon:"🔗"},{text:"GitHub",url:"https://github.com/Bit-2310/SeqMorph",icon:"github"}]
-        },
-        cores:{ title:"Compact On-Demand Rapid Encoding of Sequences",
-          description:"Lightweight library for compact, fast encodings of biological sequences for downstream ML/analytics.",
-          tech:["Python","NumPy","Bit-packing","FASTA/FASTQ"],
-          links:[{text:"GitHub",url:"https://github.com/Bit-2310/compact-on-demand-rapid-encoding-of-sequences",icon:"github"}]
-        },
-        "cancer-rnaseq":{ title:"Cancer RNA-Seq Expression Analysis",
-          description:"R-based pipeline for QC, normalization, DE analysis, enrichment, and survival analysis across TCGA cohorts.",
-          tech:["R","DESeq2","ggplot2","pheatmap","TCGA","Survival"],
-          links:[{text:"GitHub",url:"https://bit-2310.github.io/cancer-rna-seq-analysis/",icon:"github"}]
-        },
-        nociception:{ title:"Nociception Study using Secondary Metabolites",
-          description:"Study highlights: • Gut microbiota-derived metabolites • AntiSMASH BGC prediction • Microbial characterization for pain pathway insights.",
-          tech:["AntiSMASH","PCR","Microbial techniques","Biochemical assays"],
-          links:[]
-        },
-        "yeast-stress":{ title:"Yeast Stress RNA-Seq Pipeline",
-          description:"Nextflow + Docker workflow with Fastp, HISAT2, MultiQC; DE with edgeR; optimized for HPC.",
-          tech:["Nextflow","Docker","HISAT2","Fastp","MultiQC","edgeR"],
-          links:[{text:"GitHub",url:"https://github.com/Bit-2310/yeast-stress",icon:"github"}]
-        },
-        gleason:{ title:"Gleason Score Classification (Deep Learning)",
-          description:"ResNet-50 pipeline with augmentation and transfer learning for prostate cancer grading.",
-          tech:["TensorFlow","Keras","ResNet-50","OpenCV","Python"],
-          links:[{text:"GitHub",url:"https://github.com/Bit-2310/Gleason_Classifier",icon:"github"}]
-        },
-        deseq2:{ title:"DESeq2 RNA-Seq Analysis",
-          description:"Reusable DESeq2 pipeline with MA/volcano/heatmaps and enrichment, supporting batch runs.",
-          tech:["R","DESeq2","ggplot2","ComplexHeatmap"],
-          links:[{text:"GitHub",url:"https://github.com/Bit-2310/yeast-stress",icon:"github"}]
-        }
-      };
-
-      const githubSVG = `<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15 .46.55 .38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>`;
-      const iconHTML = (icon)=>icon==='github'?githubSVG:`<span aria-hidden="true">${icon}</span>`;
-
-      const showcase = document.getElementById('project-showcase');
-      const showcaseTitle = document.getElementById('showcase-title');
-      const showcaseDescription = document.getElementById('showcase-description');
-      const showcaseTech = document.getElementById('showcase-tech');
-      const showcaseLinks = document.getElementById('showcase-links');
-      const projectItems = Array.from(document.querySelectorAll('.project-item'));
-      const scrollContainer = document.querySelector('.projects-scroll-container');
-      const scrollUpBtn = document.getElementById('scroll-up');
-      const scrollDownBtn = document.getElementById('scroll-down');
-
-      function updateProject(key){
-        const p = projectData[key]; if(!p) return;
-        showcase.classList.add('fade');
-        setTimeout(()=> {
-          showcaseTitle.textContent = p.title;
-          showcaseDescription.textContent = p.description;
-          showcaseTech.innerHTML = p.tech.map(t=>`<span class="tech-tag">${t}</span>`).join('');
-          const links = (p.links||[]).filter(l=>l.url && l.url !== '#');
-          showcaseLinks.innerHTML = links.map(l=>`<a class="project-link" href="${l.url}" target="_blank" rel="noopener">${iconHTML(l.icon)} ${l.text}</a>`).join('');
-          showcaseLinks.style.display = links.length ? 'flex' : 'none';
-          showcase.classList.remove('fade');
-        }, 120);
+    document.addEventListener('click', () => {
+      if (dropdownMenu.classList.contains('show')) {
+        dropdownMenu.classList.remove('show');
+        portfolioToggle.setAttribute('aria-expanded', 'false');
       }
-
-      // Click selection
-      let currentProjectIndex = 0;
-      projectItems.forEach((item, idx) => {
-        item.addEventListener('click', (e) => {
-          e.preventDefault();
-          projectItems.forEach(p=>p.classList.remove('active'));
-          item.classList.add('active');
-          currentProjectIndex = idx;
-          updateProject(item.dataset.project);
-          item.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        });
-      });
-
-      // Scroll buttons for list
-      function updateScrollButtons(){
-        const { scrollTop, scrollHeight, clientHeight } = scrollContainer;
-        scrollUpBtn.disabled = scrollTop <= 5;
-        scrollDownBtn.disabled = scrollTop >= scrollHeight - clientHeight - 5;
-      }
-      scrollUpBtn.addEventListener('click',(e)=>{ e.preventDefault(); scrollContainer.scrollBy({top:-120,behavior:'smooth'}); setTimeout(updateScrollButtons,250); });
-      scrollDownBtn.addEventListener('click',(e)=>{ e.preventDefault(); scrollContainer.scrollBy({top:120,behavior:'smooth'}); setTimeout(updateScrollButtons,250); });
-      scrollContainer.addEventListener('scroll', updateScrollButtons);
-      updateScrollButtons();
-
-      // Autorotate only when Projects is visible
-      const projectsSection = document.getElementById('projects');
-      let rotateTimer = null;
-      function startRotation(){
-        if (rotateTimer) return;
-        rotateTimer = setInterval(()=>{
-          currentProjectIndex = (currentProjectIndex + 1) % projectItems.length;
-          projectItems.forEach(p=>p.classList.remove('active'));
-          const next = projectItems[currentProjectIndex];
-          next.classList.add('active');
-          updateProject(next.dataset.project);
-        }, 8000);
-      }
-      function stopRotation(){ if(rotateTimer){ clearInterval(rotateTimer); rotateTimer = null; } }
-      const io = new IntersectionObserver((entries)=>{
-        entries.forEach(entry => { entry.isIntersecting ? startRotation() : stopRotation(); });
-      }, { threshold: 0.5 });
-      io.observe(projectsSection);
-
-      // Init with first project
-      if (projectItems.length) updateProject(projectItems[0].dataset.project);
-
-      /* Sidebar: GitHub Activity (with localStorage cache + fallback) */
-      const ghList = document.getElementById('gh-activity');
-      const CACHE_KEY = 'gh_activity_cache_v1';
-      const CACHE_TTL_MS = 6 * 60 * 60 * 1000; // 6 hours
-
-      const relTime = (iso)=>{
-        const s=Math.floor((Date.now()-new Date(iso).getTime())/1000);
-        const t=(n,u)=>`${n} ${u}${n>1?'s':''} ago`;
-        if(s<60) return t(s,'sec'); const m=Math.floor(s/60); if(m<60) return t(m,'min');
-        const h=Math.floor(m/60); if(h<24) return t(h,'hour'); const d=Math.floor(h/24); if(d<30) return t(d,'day');
-        const mo=Math.floor(d/30); if(mo<12) return t(mo,'month'); const y=Math.floor(mo/12); return t(y,'year');
-      };
-
-      function renderActivity(events){
-        const items = (events||[]).slice(0,6).map(ev=>{
-          const repo = ev.repo?.name || '';
-          if(ev.type==='PushEvent'){
-            const c=ev.payload?.commits?.length||1;
-            return `<li class="activity-item">Pushed <strong>${c}</strong> commit${c>1?'s':''} to <strong>${repo}</strong> • ${relTime(ev.created_at)}</li>`;
-          }
-          if(ev.type==='PullRequestEvent'){
-            const pr=ev.payload?.pull_request; const action=ev.payload?.action||'updated'; const title=pr?.title||'pull request';
-            return `<li class="activity-item">${action[0].toUpperCase()+action.slice(1)} PR “<strong>${title}</strong>” in <strong>${repo}</strong> • ${relTime(ev.created_at)}</li>`;
-          }
-          if(ev.type==='CreateEvent'){
-            const refType=ev.payload?.ref_type||'item'; const ref = ev.payload?.ref ? `:${ev.payload.ref}` : '';
-            return `<li class="activity-item">Created <strong>${refType}${ref}</strong> in <strong>${repo}</strong> • ${relTime(ev.created_at)}</li>`;
-          }
-          return `<li class="activity-item">${ev.type} in <strong>${repo}</strong> • ${relTime(ev.created_at)}</li>`;
-        });
-        return items.join('') || '<li class="activity-item">No recent public activity.</li>';
-      }
-
-      function getCache(){
-        try{
-          const raw = localStorage.getItem(CACHE_KEY);
-          if(!raw) return null;
-          const {t,d} = JSON.parse(raw);
-          if(Date.now() - t < CACHE_TTL_MS) return d;
-        }catch(_){}
-        return null;
-      }
-      function setCache(data){
-        try{ localStorage.setItem(CACHE_KEY, JSON.stringify({t:Date.now(), d:data})) }catch(_){}
-      }
-
-      const cached = getCache();
-      if(cached) ghList.innerHTML = renderActivity(cached);
-
-      fetch('https://api.github.com/users/Bit-2310/events/public')
-        .then(r=>r.ok ? r.json() : Promise.reject(r.status))
-        .then(events=>{
-          if(Array.isArray(events)){
-            setCache(events);
-            ghList.innerHTML = renderActivity(events);
-          }else{
-            if(!cached) ghList.innerHTML = '<li class="activity-item">Couldn’t load activity right now.</li>';
-          }
-        })
-        .catch(()=>{
-          if(!cached) ghList.innerHTML = '<li class="activity-item">Couldn’t load activity right now.</li>';
-        });
     });
-  </script>
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && dropdownMenu.classList.contains('show')) {
+        dropdownMenu.classList.remove('show');
+        portfolioToggle.setAttribute('aria-expanded', 'false');
+        portfolioToggle.focus();
+      }
+    });
+  }
+
+  /* ==============================
+     3. tsParticles Background
+  =============================== */
+  if (window.tsParticles) {
+    tsParticles.load("tsparticles", {
+      fpsLimit: 50,
+      interactivity: {
+        events: { onHover: { enable: true, mode: "attract" }, resize: true }
+      },
+      particles: {
+        number: { value: 35, density: { enable: true, area: 1000 } },
+        color: { value: "#5DADE2" },
+        shape: { type: "circle" },
+        opacity: { value: 0.25 },
+        size: { value: { min: 1, max: 5 } },
+        move: {
+          enable: true,
+          speed: 0.35,
+          random: true,
+          outModes: { default: "bounce" }
+        },
+        links: {
+          enable: true,
+          distance: 120,
+          color: "#5DADE2",
+          opacity: 0.35,
+          width: 0.7
+        }
+      },
+      detectRetina: true
+    });
+  }
+
+  /* ==============================
+     4. Fade-in Project Cards
+  =============================== */
+  const projectCards = document.querySelectorAll(".project-card");
+  const cardObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add("visible");
+    });
+  }, { threshold: 0.2 });
+  projectCards.forEach(card => cardObserver.observe(card));
+
+  /* ==============================
+     5. Scroll-to-Top Button
+  =============================== */
+  const scrollBtn = document.getElementById('scrollToTop');
+  window.addEventListener('scroll', () => {
+    scrollBtn?.classList.toggle('show', window.scrollY > 400);
+  });
+  scrollBtn?.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* ==============================
+     6. Active Nav Link Highlight
+  =============================== */
+  const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+  const sections = document.querySelectorAll('main section[id]');
+  const navObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      const id = entry.target.getAttribute('id');
+      const link = document.querySelector(`.nav-links a[href="#${id}"]`);
+      if (entry.isIntersecting) {
+        navLinks.forEach(l => l.classList.remove('active'));
+        link?.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-50% 0px -50% 0px' });
+  sections.forEach(section => navObserver.observe(section));
+
+  /* ==============================
+     7. Google Analytics Tracking
+  =============================== */
+  const trackEvent = (name, category, label = '') => {
+    if (typeof gtag === 'function') gtag('event', name, {
+      'event_category': category,
+      'event_label': label
+    });
+  };
+
+  document.querySelectorAll('a[href$="Resume.pdf"]').forEach(link =>
+    link.addEventListener('click', () => trackEvent('resume_download', 'engagement'))
+  );
+
+  document.querySelectorAll('.project-card a.project-link').forEach(el =>
+    el.addEventListener('click', () => trackEvent('project_click', 'engagement', el.textContent.trim()))
+  );
+
+  document.querySelectorAll('.nav-links a[href^="#"]').forEach(navItem =>
+    navItem.addEventListener('click', () => trackEvent('nav_click', 'navigation', navItem.getAttribute('href')))
+  );
+
+  const contactForm = document.getElementById('contact-form');
+  contactForm?.addEventListener('submit', () => trackEvent('contact_submit', 'contact'));
+
+  const certCards = document.querySelectorAll('.cert-card');
+  const certObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const name = entry.target.querySelector('h4')?.textContent.trim() || 'Certification';
+        trackEvent('cert_view', 'certification', name);
+        certObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  certCards.forEach(card => certObserver.observe(card));
+});
+</script>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  lucide.createIcons();
+
+  const toggleBtn = document.getElementById('theme-toggle');
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+  const savedTheme = localStorage.getItem('theme');
+
+  const applyTheme = (isDark) => {
+    document.documentElement.classList.toggle('dark', isDark);
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    toggleBtn.querySelector('.sun-icon').style.opacity = isDark ? '1' : '0';
+    toggleBtn.querySelector('.moon-icon').style.opacity = isDark ? '0' : '1';
+  };
+
+  applyTheme(savedTheme === 'dark' || (!savedTheme && prefersDark.matches));
+
+  toggleBtn.addEventListener('click', () => {
+    applyTheme(!document.documentElement.classList.contains('dark'));
+  });
+
+  prefersDark.addEventListener('change', (e) => applyTheme(e.matches));
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const wrapper = document.querySelector('.pc-card-wrapper');
+  const shell = document.querySelector('.pc-card-shell');
+
+  if (!wrapper || !shell) return;
+
+  wrapper.addEventListener('mousemove', (e) => {
+    const rect = wrapper.getBoundingClientRect();
+    const x = e.clientX - rect.left - rect.width / 2;
+    const y = e.clientY - rect.top - rect.height / 2;
+    const rotateX = (y / rect.height) * 10;
+    const rotateY = -(x / rect.width) * 10;
+    shell.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+  });
+
+  wrapper.addEventListener('mouseleave', () => {
+    shell.style.transform = 'rotateX(0deg) rotateY(0deg)';
+  });
+});
+</script>
+
 </body>
 </html>
