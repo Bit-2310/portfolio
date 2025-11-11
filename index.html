@@ -8,8 +8,9 @@
   <link rel="icon" href="assets/icons/favicon.png" type="image/png"/>
   <link rel="canonical" href="https://bit-2310.github.io/"/>
 
-  <meta name="description" content="Portfolio of Pranava Upparlapalli — Bioinformatics Scientist specializing in NGS data analysis, RNA-Seq, GWAS/TWAS, and scalable pipelines in Python &amp; R."/>
-  <meta name="keywords" content="Pranava Upparlapalli, Bioinformatics, Computational Biology, NGS, RNA-Seq, DNA-Seq, GWAS, TWAS, Pipeline Development, Python, R, Nextflow, Docker, AWS"/>
+  <!-- Updated meta tags for better positioning and SEO -->
+  <meta name="description" content="Portfolio of Pranava Upparlapalli – Bioinformatics scientist helping research and biotech teams build reproducible analyses and pipelines."/>
+  <meta name="keywords" content="Pranava Upparlapalli, Bioinformatics, Computational Biology, NGS, RNA-Seq, DNA-Seq, GWAS, TWAS, Pipeline Development, Python, R, Nextflow, Docker, AWS, single-cell, scRNA-seq, TWAS, machine learning, workflow automation"/>
   <meta name="author" content="Pranava Upparlapalli"/>
   <meta name="robots" content="index,follow"/>
 
@@ -319,14 +320,15 @@
 
     /* HERO */
     .hero {
-      min-height: 100vh;
-      padding: 9rem 2rem 0.5rem;
-      max-width: 1200px;
-      margin: 0 auto;
-      /* START OF CHANGE 1: Increase margin top to clear fixed nav */
-      margin-top: 5rem;
-      /* END OF CHANGE 1 */
-    }
+    /* Tightened vertical spacing for better flow into the next section */
+    min-height: 92dvh; /* slightly shorter than full screen */
+    padding-block: clamp(2rem, 3vw, 4rem); /* much tighter vertical padding */
+    padding-inline: clamp(1rem, 4vw, 3rem);
+    max-width: 1200px;
+    margin-inline: auto;
+    margin-top: clamp(1rem, 2vh, 2.5rem);
+    margin-bottom: clamp(0rem, 1vh, 1.5rem); /* small breathing gap only */
+  }
 
     .hero-grid {
       display: grid;
@@ -590,9 +592,8 @@ html:not(.dark) .moon-icon {
 
     /* Section layout */
     .section {
-      /* START OF CHANGE 2: Increase top padding for better vertical rhythm */
-      padding: 6rem 2rem 4rem; 
-      /* END OF CHANGE 2 */
+      padding-block: clamp(2vh, 4vw, 6vh);
+      padding-inline: clamp(1rem, 3vw, 2.5rem);
       text-align: center;
     }
 
@@ -1177,8 +1178,8 @@ html.dark .contact-sub {
 
         <div class="hero-right">
           <h2 class="about-header">About Me</h2>
-          <p>I am a bioinformatics scientist with an MS in Bioinformatics and Computational Biology. I build pipelines and models that turn large datasets into clear results, from predicting gene expression using genetic data to classifying cancer samples. I focus on statistical rigor and reproducible engineering so research teams can trust the findings and reuse them across studies. My work bridges high-performance computing with biological discovery, ensuring analyses scale to new datasets and questions. I am motivated by collaboration and see my role as enabling scientific decisions that are guided by evidence rather than uncertainty.</p>
-          <blockquote>Turning complex biological data into results that guide decisions.</blockquote>
+          <p>I help teams turn complex biological data into clear, reproducible, and actionable insights. I design and run bioinformatics and genomics analyses that scale efficiently and deliver results that can be trusted across projects. By combining workflow automation with statistical and computational methods, I make it easier for research and industry teams to interpret data, validate findings, and make informed decisions. My MS in Bioinformatics and Computational Biology and my research in Dr. Xuan’s lab strengthened my ability to build systems that handle large datasets with precision. I am a bioinformatics scientist who takes initiative, identifies gaps in analysis and process, and develops solutions that improve both accuracy and impact.</p>
+          <blockquote>Building reliable analyses and workflows that turn data into results teams can trust.</blockquote>
           <a href="assets/Pranava_Upparlapalli_Resume.pdf" 
             class="hero-btn" 
             download>
@@ -1205,24 +1206,28 @@ html.dark .contact-sub {
         <div class="card expertise-block">
           <img src="assets/icons/NGS.png" alt="NGS" width="80" height="80" loading="lazy"/>
           <h3>Next-Generation Sequencing (NGS)</h3>
-        <p>Designed pipelines that transform raw sequencing reads into reliable insights, supporting downstream analyses in cancer and disease studies.</p>
+        <p>Developed end-to-end RNA-seq and scRNA-seq pipelines that convert raw reads into expression matrices and QC reports used in cancer and disease studies.</p>
         <div class="expertise-skills">
           <span class="skill-tag">NGS</span>
           <span class="skill-tag">RNA-Seq</span>
           <span class="skill-tag">scRNA-Seq (Seurat/Scanpy)</span>
+          <span class="skill-tag">library preparation</span>
           <span class="skill-tag">Variant Calling</span>
-          <span class="skill-tag">Hi-C</span>
-          <span class="skill-tag">TWAS</span>
-          <span class="skill-tag">eQTL</span>
+          <span class="skill-tag">FastQC</span>
+          <span class="skill-tag">Trim Galore</span>
+          <span class="skill-tag">STAR</span>
+          <span class="skill-tag">HISAT2</span>
+          <span class="skill-tag">FeatureCounts</span>
         </div>
         </div>
         <div class="card expertise-block">
           <img src="assets/icons/G.png" alt="Genomics" width="80" height="80" loading="lazy"/>
           <h3>Genomic Data Analysis and Interpretation</h3>
-        <p>Connected variants and expression patterns to biological meaning, helping identify potential biomarkers and regulatory mechanisms.</p>
+        <p>Analyzed and interpreted genomic variation, integrating public databases and pathway tools to link variants to functional and regulatory impact.</p>
         <div class="expertise-skills">
           <span class="skill-tag">GEO</span>
           <span class="skill-tag">dbSNP</span>
+          <span class="skill-tag">NCBI</span>
           <span class="skill-tag">UCSC Genome Browser</span>
           <span class="skill-tag">Ensembl</span>
           <span class="skill-tag">KEGG</span>
@@ -1232,42 +1237,56 @@ html.dark .contact-sub {
         <div class="card expertise-block">
           <img src="assets/icons/DS.png" alt="Data Science" width="80" height="80" loading="lazy"/>
           <h3>Bioinformatics &amp; Statistical Data Analysis</h3>
-        <p>Applied statistical methods that improved clarity and reproducibility in large datasets, enabling collaborators to validate findings with confidence.</p>
+        <p>Applied statistical modeling and data cleaning to large datasets, improving reproducibility and clarity in gene expression and variant studies.</p>
         <div class="expertise-skills">
           <span class="skill-tag">Python</span>
-          <span class="skill-tag">R</span>
-          <span class="skill-tag">Bash/Shell</span>
+          <span class="skill-tag">R scripting</span>
+          <span class="skill-tag">Linux (Bash/Shell)</span>
           <span class="skill-tag">SQL</span>
           <span class="skill-tag">Pandas</span>
           <span class="skill-tag">NumPy</span>
+          <span class="skill-tag">Matplotlib</span>
+          <span class="skill-tag">ggplot2</span>
+          <span class="skill-tag">Seurat</span>
+          <span class="skill-tag">Scanpy</span>
+          <span class="skill-tag">DESeq2</span>
         </div>
         </div>
         <div class="card expertise-block">
           <img src="assets/icons/ML.png" alt="Machine Learning" width="80" height="80" loading="lazy"/>
           <h3>Machine Learning in Computational Biology</h3>
-        <p>Built classification and prediction models that provided measurable improvements in interpreting clinical and experimental data.</p>
+        <p>Built classification and prediction models using scikit-learn and PyTorch for transcriptomic and histopathology data, improving interpretability and accuracy.</p>
         <div class="expertise-skills">
           <span class="skill-tag">Scikit-learn</span>
+          <span class="skill-tag">ElasticNet</span>
+          <span class="skill-tag">Logistic Regression</span>
           <span class="skill-tag">PyTorch</span>
           <span class="skill-tag">CNNs</span>
           <span class="skill-tag">ResNet</span>
+          <span class="skill-tag">Deep Learning</span>
+          <span class="skill-tag">Model Evaluation</span>
+          <span class="skill-tag">Model Interpretation</span>
+          <span class="skill-tag">Neural Networks</span>
+
         </div>
         </div>
         <div class="card expertise-block">
           <img src="assets/icons/chromosome.png" alt="GWAS-TWAS" width="80" height="80" loading="lazy"/>
           <h3>GWAS and TWAS Pipeline Development</h3>
-        <p>Integrated genotype, expression, and chromatin data to reveal gene–trait relationships not captured by standard approaches.</p>
+        <p>Integrated genotype, expression, and chromatin data using TWAS and eQTL mapping to identify trait-associated genes beyond traditional GWAS.</p>
         <div class="expertise-skills">
           <span class="skill-tag">GWAS</span>
           <span class="skill-tag">TWAS</span>
           <span class="skill-tag">eQTL</span>
           <span class="skill-tag">Hi-C</span>
+          <span class="skill-tag">PLINK</span>
+          <span class="skill-tag">PrediXcan</span>
         </div>
         </div>
         <div class="card expertise-block">
           <img src="assets/icons/pipeline.png" alt="Pipelines" width="80" height="80" loading="lazy"/>
           <h3>Workflow Automation &amp; Scalable Pipeline Design</h3>
-        <p>Delivered pipelines on HPC and cloud systems that reduced analysis time and ensured reproducibility across multiple projects.</p>
+        <p>Designed scalable workflows with Nextflow, Snakemake, Docker, and AWS that reduced runtime and ensured reproducibility across HPC and cloud systems.</p>
         <div class="expertise-skills">
           <span class="skill-tag">Nextflow</span>
           <span class="skill-tag">Snakemake</span>
@@ -1279,7 +1298,8 @@ html.dark .contact-sub {
           <span class="skill-tag">AWS (S3, EC2)</span>
           <span class="skill-tag">Version Control</span>
           <span class="skill-tag">Reproducibility</span>
-          <span class="skill-tag">GDP</span>
+          <span class="skill-tag">GCP</span>
+          <span class="skill-tag">MLflow</span>
           <span class="skill-tag">Evaluation Metrics</span>
         </div>
         </div>
@@ -1317,55 +1337,55 @@ html.dark .contact-sub {
         <div class="project-card">
           <img src="assets/project_img/crc-tme.webp" alt="CRC-TME" loading="lazy">
           <h3>CRC-TME: Tumor Microenvironment Integration</h3>
-          <p>Single-cell and bulk RNA integration to characterize cell–cell interactions in colorectal tumors.</p>
+          <p>Single-cell and bulk RNA integration to characterize cell–cell interactions in colorectal tumors. Processed over 63,000 single cells across multiple cohorts using Scanpy and Seurat.</p>
           <a href="https://github.com/Bit-2310/CRC-TME" target="_blank" class="project-link">View Project</a>
         </div>
 
         <div class="project-card">
           <img src="assets/project_img/cancer-rnaseq.webp" alt="Cancer RNA-Seq" loading="lazy">
           <h3>Cancer RNA-Seq Expression Analysis</h3>
-          <p>Reproducible R workflow for QC, normalization, and DESeq2-based differential expression on TCGA datasets.</p>
+          <p>Reproducible R workflow for QC, normalization, and DESeq2-based differential expression on TCGA datasets. Enabled consistent multi-cohort comparisons and visualization automation.</p>
           <a href="https://github.com/Bit-2310/cancer-rna-seq-analysis" target="_blank" class="project-link">View Project</a>
         </div>
 
         <div class="project-card">
           <img src="assets/project_img/gleason.webp" alt="Gleason Classifier" loading="lazy">
           <h3>Gleason Score Classification (Deep Learning)</h3>
-          <p>ResNet-50 classifier achieving 90% accuracy in grading prostate histology with Grad-CAM interpretability.</p>
+          <p>ResNet-50 classifier achieving 90% accuracy in grading prostate histology with Grad-CAM interpretability. Delivered reproducible predictions and enhanced interpretability for clinical decision-making.</p>
           <a href="https://github.com/Bit-2310/Gleason_Classifier" target="_blank" class="project-link">View Project</a>
         </div>
 
         <div class="project-card">
           <img src="assets/project_img/tinyvariant.webp" alt="TinyVariant" loading="lazy">
           <h3>TinyVariant: Recursive Variant Classifier</h3>
-          <p>Transformer-based pathogenicity predictor inspired by Samsung TRM, trained on curated ClinVar data.</p>
+          <p>Transformer-based pathogenicity predictor inspired by Samsung TRM, trained on curated ClinVar data. Achieved robust variant classification and interpretability for functional genomics research.</p>
           <a href="https://github.com/Bit-2310/TinyVariant" target="_blank" class="project-link">View Project</a>
         </div>
 
         <div class="project-card">
           <img src="assets/project_img/seqmorph.webp" alt="SeqMorph" loading="lazy">
           <h3>SeqMorph: Mutation Simulation Framework</h3>
-          <p>Python-based framework that generates synthetic mutations for benchmarking alignment and prediction models.</p>
+          <p>Python-based framework that generates synthetic mutations for benchmarking alignment and prediction models. Used to test performance consistency across deep learning models.</p>
           <a href="https://github.com/Bit-2310/SeqMorph" target="_blank" class="project-link">View Project</a>
         </div>
 
         <div class="project-card">
           <img src="assets/project_img/coreseq.webp" alt="CORE-seq" loading="lazy">
           <h3>CORE-seq: Compact Encoding Library</h3>
-          <p>Python library encoding sequences in a compressed format to accelerate ML preprocessing and analysis.</p>
+          <p>Python library encoding sequences in a compressed format to accelerate ML preprocessing and analysis. Provided faster data ingestion and reduced storage footprints for downstream pipelines.</p>
           <a href="https://github.com/Bit-2310/CORE-seq" target="_blank" class="project-link">View Project</a>
         </div>
 
         <div class="project-card">
           <img src="assets/project_img/nociception.webp" alt="Nociception Study" loading="lazy">
           <h3>Nociception Study using Secondary Metabolites</h3>
-          <p>Explored microbial metabolites affecting nociceptor pathways through in-silico screening and biochemical assays.</p>
+          <p>Explored microbial metabolites affecting nociceptor pathways through in-silico screening and biochemical assays. Offered insights into potential analgesic compounds.</p>
         </div>
 
         <div class="project-card">
           <img src="assets/project_img/antimicrobial.webp" alt="Antimicrobial Research" loading="lazy">
           <h3>Antimicrobial Compound Research</h3>
-          <p>Bench-based evaluation of <em>Biancaea sappan</em> extracts for antioxidant and antibacterial properties.</p>
+          <p>Bench-based evaluation of <em>Biancaea sappan</em> extracts for antioxidant and antibacterial properties. Confirmed antimicrobial activity and identified promising compounds for future study.</p>
         </div>
       </div>
     </section>
@@ -1433,7 +1453,7 @@ html.dark .contact-sub {
 
     <section class="section" id="contact">
       <h2>Contact Me</h2>
-      <p class="contact-sub">Have a question or want to work together? I’ll get back to you soon.</p>
+      <p class="contact-sub">Open to opportunities in bioinformatics, computational biology, and data science. I also welcome collaborations on pipeline optimization and machine learning for genomics.</p>
 
       <form id="contact-form" action="https://formspree.io/f/xwpqrvjv" method="POST" class="contact-card" novalidate>
         <div class="contact-fields">
