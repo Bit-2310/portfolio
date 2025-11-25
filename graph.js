@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
         size: 45, 
         type: "Scientist", 
         desc: "Bioinformatics Scientist. Building reproducible pipelines & interpreting genomic data.", 
-        img: "assets/icons/profile.webp" 
+        img: "assets/icons/favicon.webp"
       },
       
       // --- CATEGORIES ---
