@@ -6,6 +6,79 @@
 document.addEventListener('DOMContentLoaded', () => {
   'use strict';
 
+  // ========== 0. HERO DNA CANVAS ANIMATION ==========
+  class DnaAnimation {
+    constructor(canvasId) {
+      this.canvas = document.getElementById(canvasId);
+      if (!this.canvas) return;
+      this.ctx = this.canvas.getContext('2d');
+      
+      window.addEventListener('resize', () => this.resize());
+      this.resize();
+      
+      this.phase = 0;
+      this.numNodes = 30; // Number of base pairs
+      this.color1 = '#ff6b6b'; // coral
+      this.color2 = '#4ecdc4'; // teal
+      
+      this.animate();
+    }
+    
+    resize() {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = this.canvas.getBoundingClientRect();
+      this.width = rect.width;
+      this.height = rect.height;
+      this.canvas.width = this.width * dpr;
+      this.canvas.height = this.height * dpr;
+      this.ctx.scale(dpr, dpr);
+      this.spacing = this.height / this.numNodes;
+    }
+    
+    animate() {
+      this.ctx.clearRect(0, 0, this.width, this.height);
+      this.phase += 0.012; // Modulate spin speed
+      
+      const centerX = this.width / 2;
+      const amplitude = this.width * 0.35;
+      const isDark = document.documentElement.classList.contains('dark');
+      // Adaptive line colors
+      const lineColor = isDark ? 'rgba(255, 255, 255, 0.15)' : 'rgba(10, 10, 26, 0.1)';
+      
+      for (let i = 0; i < this.numNodes; i++) {
+          const y = (i * this.spacing) + (this.spacing / 2);
+          const offset = i * 0.25; 
+          
+          const x1 = centerX + Math.sin(this.phase + offset) * amplitude;
+          const x2 = centerX + Math.sin(this.phase + offset + Math.PI) * amplitude;
+          
+          // Z-depth illusion scale
+          const scale1 = (Math.cos(this.phase + offset) + 1.5) * 2.5;
+          const scale2 = (Math.cos(this.phase + offset + Math.PI) + 1.5) * 2.5;
+          
+          this.ctx.beginPath();
+          this.ctx.moveTo(x1, y);
+          this.ctx.lineTo(x2, y);
+          this.ctx.strokeStyle = lineColor;
+          this.ctx.lineWidth = 1.5;
+          this.ctx.stroke();
+          
+          this.ctx.beginPath();
+          this.ctx.arc(x1, y, scale1, 0, Math.PI * 2);
+          this.ctx.fillStyle = this.color1;
+          this.ctx.fill();
+          
+          this.ctx.beginPath();
+          this.ctx.arc(x2, y, scale2, 0, Math.PI * 2);
+          this.ctx.fillStyle = this.color2;
+          this.ctx.fill();
+      }
+      requestAnimationFrame(() => this.animate());
+    }
+  }
+  new DnaAnimation('hero-canvas');
+
+
   // ========== 1. THEME TOGGLE ==========
   const themeToggle = document.getElementById('theme-toggle');
   const applyTheme = (isDark) => {
@@ -116,43 +189,19 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ========== 5. SCROLL REVEAL ==========
-  const revealObserver = new IntersectionObserver((entries) => {
+  const scrollReveal = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        entry.target.classList.add('revealed');
-        revealObserver.unobserve(entry.target);
+        entry.target.classList.add('revealed', 'is-visible');
+        scrollReveal.unobserve(entry.target);
       }
     });
   }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
 
-  document.querySelectorAll('.reveal, .section-title, .section-subtitle, .section-divider').forEach(el => {
-    revealObserver.observe(el);
+  document.querySelectorAll('.reveal, .reveal-on-scroll, .section-title, .section-subtitle, .section-divider').forEach(el => {
+    scrollReveal.observe(el);
   });
 
-  // ========== 5b. DRAG-SCROLL FOR SKILLS STRIP ==========
-  const skillsGrid = document.querySelector('.skills-grid');
-  if (skillsGrid) {
-    let isDown = false;
-    let startX;
-    let scrollLeft;
-
-    skillsGrid.addEventListener('mousedown', (e) => {
-      isDown = true;
-      skillsGrid.style.cursor = 'grabbing';
-      startX = e.pageX - skillsGrid.offsetLeft;
-      scrollLeft = skillsGrid.scrollLeft;
-    });
-
-    skillsGrid.addEventListener('mouseleave', () => { isDown = false; skillsGrid.style.cursor = 'grab'; });
-    skillsGrid.addEventListener('mouseup', () => { isDown = false; skillsGrid.style.cursor = 'grab'; });
-    skillsGrid.addEventListener('mousemove', (e) => {
-      if (!isDown) return;
-      e.preventDefault();
-      const x = e.pageX - skillsGrid.offsetLeft;
-      const walk = (x - startX) * 1.5;
-      skillsGrid.scrollLeft = scrollLeft - walk;
-    });
-  }
 
   // ========== 6. ACTIVE NAV HIGHLIGHT ==========
   const navLinksList = document.querySelectorAll('.nav-link[href^="#"]');
@@ -376,4 +425,44 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
   }, { passive: true });
+
+  // (Scroll reveal is handled by unified observer above in section 5)
+
+  // ========== STAT COUNTER ANIMATION ==========
+  const statObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const text = el.textContent.trim();
+        const hasPlus = text.includes('+');
+        const hasK = text.includes('K');
+        const numStr = text.replace(/[^0-9.]/g, '');
+        const target = parseFloat(numStr);
+        if (isNaN(target)) return;
+
+        const duration = 1500;
+        const start = performance.now();
+
+        const animate = (now) => {
+          const elapsed = now - start;
+          const progress = Math.min(elapsed / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 4); // easeOutQuart
+          const current = Math.round(eased * target);
+
+          let display = hasK ? current + 'K' : current.toLocaleString();
+          if (hasPlus) display += '+';
+          el.textContent = display;
+
+          if (progress < 1) requestAnimationFrame(animate);
+        };
+
+        el.textContent = hasK ? '0K' : '0';
+        requestAnimationFrame(animate);
+        statObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('.stat-number').forEach(el => statObserver.observe(el));
+
 });

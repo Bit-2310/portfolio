@@ -99,44 +99,84 @@
   <main>
     <!-- ==================== HERO / ABOUT ==================== -->
     <section class="hero" id="about">
-      <div class="hero-inner">
-        <div class="profile-card">
-          <img class="profile-avatar" src="assets/icons/profile.webp"
-               alt="Pranava Upparlapalli — Bioinformatics Analyst"
-               width="180" height="180" loading="eager"/>
-          <h1 class="profile-name">Pranava Upparlapalli</h1>
-          <span id="typed-output" class="profile-typed"></span>
+      <!-- Dynamic Canvas DNA Animation -->
+      <canvas id="hero-canvas" class="hero-shape shape-diamond" aria-hidden="true"></canvas>
 
-          <div class="profile-actions">
-            <a href="https://linkedin.com/in/pranava-u" target="_blank" rel="noopener noreferrer" class="profile-btn">
-              <img src="assets/icons/linkedin.webp" alt="" width="16" height="16"/> LinkedIn
-            </a>
-            <a href="https://github.com/Bit-2310" target="_blank" rel="noopener noreferrer" class="profile-btn">
-              <img src="assets/icons/github.webp" alt="" width="16" height="16"/> GitHub
-            </a>
-          </div>
-          <a href="mailto:pxu.bioinfo@gmail.com" class="profile-btn profile-btn-full">
-            <img src="assets/icons/email.webp" alt="" width="16" height="16"/> pxu.bioinfo@gmail.com
-          </a>
-        </div>
+      <div class="hero-poster-container">
+        <!-- Massive Background Graphic Text -->
+        <h1 class="hero-poster-text reveal-on-scroll">
+          <span>PRANAVA</span>
+          <span>UPPARLAPALLI</span>
+        </h1>
 
-        <div class="hero-right">
-          <h2>About <span class="accent">Me</span></h2>
-          <p>Bioinformatics professional with expertise in NGS pipeline development (Nextflow, nf-core), spatial transcriptomics, and single-cell analysis. Proven track record in building reproducible workflows for large-scale omics data, implementing machine learning for variant benchmarking, and clinical data management.</p>
-          <p>My MS in Bioinformatics and Computational Biology from UT Dallas, combined with hands-on research experience, gives me the ability to build systems that handle large datasets with precision — turning complex biological data into clear, actionable insights.</p>
-          <blockquote>Building reliable analyses and workflows that turn data into results teams can trust.</blockquote>
-          <div class="hero-actions">
-            <button id="previewResume" class="btn btn-outline">
-              <svg class="btn-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-              Preview Resume
-            </button>
-            <a href="assets/Pranava_Upparlapalli_Bioinformatics_Analyst.pdf" class="btn btn-primary" download>
-              <svg class="btn-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              Download Resume
-            </a>
+        <!-- The Content Layer -->
+        <div class="hero-poster-content">
+          
+          <!-- Left: Avatar & Badges -->
+          <div class="poster-left reveal-on-scroll" style="--delay: 1">
+            <div class="poster-avatar-wrapper">
+              <img src="assets/icons/profile.webp" alt="Pranava Upparlapalli" loading="eager" class="poster-avatar"/>
+              <div class="poster-badge poster-role">BIOINFORMATICS ANALYST</div>
+            </div>
+            
+            <div class="poster-socials">
+              <a href="https://linkedin.com/in/pranava-u" target="_blank" rel="noopener noreferrer" class="poster-social-btn" aria-label="LinkedIn">
+                <img src="assets/icons/linkedin.webp" alt="" width="20" height="20"/>
+              </a>
+              <a href="https://github.com/Bit-2310" target="_blank" rel="noopener noreferrer" class="poster-social-btn" aria-label="GitHub">
+                <img src="assets/icons/github.webp" alt="" width="20" height="20"/>
+              </a>
+              <a href="mailto:pxu.bioinfo@gmail.com" class="poster-social-btn" aria-label="Email">
+                <img src="assets/icons/email.webp" alt="" width="20" height="20"/>
+              </a>
+            </div>
           </div>
+
+          <!-- Right: The Overlapping Objective Card -->
+          <div class="poster-right reveal-on-scroll" style="--delay: 2">
+            <div class="objective-card glass-card">
+              <div class="objective-header">
+                <div class="led-indicator"></div>
+                <span class="objective-label">SYSTEM_OBJECTIVE.TXT</span>
+              </div>
+              <p class="objective-text">
+                M.S. Bioinformatics researcher ('25) specializing in scalable NGS pipelines and spatial transcriptomics. Dedicated to transforming complex multi-omics data into actionable biological insights.
+              </p>
+              
+              <div class="poster-stickers">
+                <span class="sticker-tag">Nextflow / nf-core</span>
+                <span class="sticker-tag">Spatial Transcriptomics</span>
+                <span class="sticker-tag">scRNA-seq</span>
+                <span class="sticker-tag">Python & R</span>
+                <span class="sticker-tag">HPC / SLURM</span>
+              </div>
+
+              <div class="poster-actions">
+                <div class="bento-education-badge mini-badge">
+                  <img src="assets/education/utd.webp" alt="UTD" width="32" height="32" class="bento-edu-logo"/>
+                  <div class="bento-edu-text">
+                    <span class="edu-degree">M.S. Bioinformatics</span>
+                    <span class="edu-school">UT Dallas '25</span>
+                  </div>
+                </div>
+                <a href="assets/Pranava_Upparlapalli_Bioinformatics_Analyst.pdf" class="btn btn-primary poster-download" download>
+                  RESUME / CV
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div> <!-- /.hero-poster-content -->
+
+        <!-- Floating Stat Badges -->
+        <div class="floating-stats reveal-on-scroll" style="--delay: 3">
+          <div class="float-stat s1"><strong>1,100+</strong> Samples</div>
+          <div class="float-stat s2"><strong>10+</strong> Pipelines</div>
+          <div class="float-stat s3"><strong>63K+</strong> Cells</div>
         </div>
       </div>
+
+
     </section>
 
     <!-- ==================== SKILLS & EXPERTISE ==================== -->
@@ -257,31 +297,32 @@
     <!-- ==================== PROJECTS ==================== -->
     <section class="section" id="projects">
       <div class="section-header">
-        <h2 class="section-title">Projects & <span class="accent">Pipelines</span></h2>
+        <h2 class="section-title">Featured <span class="accent">Work</span></h2>
         <div class="section-divider"></div>
-        <p class="section-subtitle">Computational strategies for deciphering biological heterogeneity, gene regulation, and clinical pathogenicity.</p>
+        <p class="section-subtitle">Deep dives into my most impactful projects — each one built to solve a real biological question.</p>
       </div>
 
-      <div class="project-filters">
-        <button class="filter-btn active" data-filter="all">All Projects</button>
-        <button class="filter-btn" data-filter="pipeline">Genomics Pipelines</button>
-        <button class="filter-btn" data-filter="ml">Computational Biology & AI</button>
-        <button class="filter-btn" data-filter="tool">Research Tools</button>
-        <button class="filter-btn" data-filter="research">Wet Lab & Study</button>
-      </div>
+      <!-- === FEATURED CASE STUDIES === -->
+      <div class="featured-projects">
 
-      <div class="projects-grid">
-
-        <!-- Spatial Transcriptomics Cohort Pipeline — NEW -->
-        <div class="glass-card project-card reveal" data-category="pipeline">
-          <img src="assets/project_img/ID.jpg" alt="Spatial Transcriptomics" class="project-card-img" loading="lazy"/>
-          <div class="project-card-body">
+        <!-- Case Study 1: Spatial Transcriptomics -->
+        <div class="glass-card case-study">
+          <img src="assets/project_img/spatial-transcriptomics.png" alt="Spatial Transcriptomics" class="case-study-img" loading="lazy"/>
+          <div class="case-study-body">
             <div class="project-card-header">
               <span class="project-year">2025</span>
               <div class="project-tech"><span>10x Visium</span><span>BayesSpace</span><span>R Shiny</span></div>
             </div>
             <h3>Spatial Transcriptomics Cohort Pipeline</h3>
-            <p>End-to-end 10x Visium pipeline: spot QC, normalization, domain detection, and SVG quantification. BayesSpace resolution sweeps with ARI validation. Built an interactive R Shiny dashboard for spatial domain exploration.</p>
+            <div class="case-study-detail">
+              <strong>Problem:</strong> No standardized pipeline existed for multi-sample spatial transcriptomics cohort analysis with domain detection.
+            </div>
+            <div class="case-study-detail">
+              <strong>Approach:</strong> Built end-to-end 10x Visium pipeline — spot QC, normalization, BayesSpace domain detection with ARI-validated resolution sweeps.
+            </div>
+            <div class="case-study-detail">
+              <strong>Result:</strong> Interactive R Shiny dashboard for spatial domain exploration. Fully reproducible pipeline deployed across cohort.
+            </div>
             <a href="https://github.com/Bit-2310/Spatial_Insights_Cohort" target="_blank" rel="noopener noreferrer" class="project-link">
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
               <span>View Pipeline</span>
@@ -289,16 +330,24 @@
           </div>
         </div>
 
-        <!-- CRC-TME -->
-        <div class="glass-card project-card reveal" data-category="pipeline">
-          <img src="assets/project_img/crc-tme.webp" alt="CRC-TME Analysis" class="project-card-img" loading="lazy"/>
-          <div class="project-card-body">
+        <!-- Case Study 2: CRC-TME -->
+        <div class="glass-card case-study">
+          <img src="assets/project_img/crc-tme.webp" alt="CRC-TME Analysis" class="case-study-img" loading="lazy"/>
+          <div class="case-study-body">
             <div class="project-card-header">
               <span class="project-year">2024</span>
               <div class="project-tech"><span>scRNA-Seq</span><span>Scanpy</span><span>scVI</span></div>
             </div>
             <h3>CRC-TME: Tumor Heterogeneity Analysis</h3>
-            <p>Built a reproducible scRNA-seq pipeline (QC, normalization, scVI batch correction, clustering); processed 63,689 cells across CRC samples. Annotated 8 cell types across 31 clusters; identified elevated myeloid and exhausted T-cell signatures in tumor regions.</p>
+            <div class="case-study-detail">
+              <strong>Problem:</strong> Characterize the tumor microenvironment of colorectal cancer at single-cell resolution across batches.
+            </div>
+            <div class="case-study-detail">
+              <strong>Approach:</strong> Reproducible scRNA-seq pipeline — QC, normalization, scVI batch correction, Leiden clustering across 63,689 cells.
+            </div>
+            <div class="case-study-detail">
+              <strong>Result:</strong> Annotated 8 cell types across 31 clusters. Identified elevated myeloid and exhausted T-cell signatures in tumor regions.
+            </div>
             <a href="https://github.com/Bit-2310/colorectal-singlecell-rnaseq-pipeline" target="_blank" rel="noopener noreferrer" class="project-link">
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
               <span>View Analysis</span>
@@ -306,16 +355,24 @@
           </div>
         </div>
 
-        <!-- Yeast Stress -->
-        <div class="glass-card project-card reveal" data-category="pipeline">
-          <img src="assets/project_img/yeast-stress.webp" alt="Yeast Stress" class="project-card-img" loading="lazy"/>
-          <div class="project-card-body">
+        <!-- Case Study 3: Yeast Stress -->
+        <div class="glass-card case-study">
+          <img src="assets/project_img/yeast-stress.webp" alt="Yeast Stress" class="case-study-img" loading="lazy"/>
+          <div class="case-study-body">
             <div class="project-card-header">
               <span class="project-year">2024</span>
               <div class="project-tech"><span>Nextflow</span><span>NF-Core</span><span>Docker</span></div>
             </div>
             <h3>Yeast-Stress: Automated RNA-Seq Pipeline</h3>
-            <p>Designed a modular Nextflow bulk RNA-seq pipeline with automated QC, alignment (STAR), and DESeq2 DE analysis; identified 783 DEGs in the oxidative stress transcriptional response.</p>
+            <div class="case-study-detail">
+              <strong>Problem:</strong> Manual RNA-seq analysis was slow and error-prone for investigating yeast oxidative stress response.
+            </div>
+            <div class="case-study-detail">
+              <strong>Approach:</strong> Modular Nextflow pipeline — automated QC (FastQC/MultiQC), alignment (STAR), and DESeq2 differential expression.
+            </div>
+            <div class="case-study-detail">
+              <strong>Result:</strong> Identified 783 DEGs in the oxidative stress transcriptional response. Fully containerized with Docker.
+            </div>
             <a href="https://github.com/Bit-2310/yeast-oxidative-stress-analysis" target="_blank" rel="noopener noreferrer" class="project-link">
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
               <span>View Pipeline</span>
@@ -323,117 +380,46 @@
           </div>
         </div>
 
-        <!-- Pan-Cancer -->
-        <div class="glass-card project-card reveal" data-category="pipeline">
-          <img src="assets/project_img/cancer-rnaseq.webp" alt="Pan-Cancer RNA-Seq" class="project-card-img" loading="lazy"/>
-          <div class="project-card-body">
-            <div class="project-card-header">
-              <span class="project-year">2024</span>
-              <div class="project-tech"><span>R</span><span>DESeq2</span><span>TCGA</span></div>
-            </div>
-            <h3>Pan-Cancer Expression Profiling</h3>
-            <p>Standardized analysis workflow for five major cancer types (BRCA, KIRC, LUAD, COAD, PRAD). Automates normalization (DESeq2) and survival analysis to identify subtype-specific prognostic biomarkers.</p>
-            <a href="https://github.com/Bit-2310/cancer-rna-seq-analysis" target="_blank" rel="noopener noreferrer" class="project-link">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-              <span>View Workflow</span>
-            </a>
-          </div>
-        </div>
+      </div>
 
-        <!-- Gleason AI -->
-        <div class="glass-card project-card reveal" data-category="ml">
-          <img src="assets/project_img/gleason.webp" alt="Gleason Score Classifier" class="project-card-img" loading="lazy"/>
-          <div class="project-card-body">
-            <div class="project-card-header">
-              <span class="project-year">2023</span>
-              <div class="project-tech"><span>Computer Vision</span><span>PyTorch</span><span>ResNet</span></div>
-            </div>
-            <h3>Gleason AI: Histology Classifier</h3>
-            <p>Deep learning model for grading prostate cancer tissue. Trained a ResNet-50 CNN to identify Gleason patterns, using Grad-CAM to visualize the morphological features driving the diagnosis.</p>
-            <a href="https://github.com/Bit-2310/Gleason_Classifier" target="_blank" rel="noopener noreferrer" class="project-link">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-              <span>View Model</span>
-            </a>
-          </div>
+      <!-- === OTHER PROJECTS — compact grid === -->
+      <h3 class="other-projects-header">More Projects</h3>
+      <div class="compact-projects-grid">
+        <div class="glass-card compact-project">
+          <span class="project-year">2024</span>
+          <h4>Pan-Cancer Expression Profiling</h4>
+          <p>DESeq2 workflow for 5 cancer types (TCGA). Survival analysis and prognostic biomarker identification.</p>
+          <a href="https://github.com/Bit-2310/cancer-rna-seq-analysis" target="_blank" rel="noopener noreferrer" class="project-link"><span>View →</span></a>
         </div>
-
-        <!-- TinyVariant -->
-        <div class="glass-card project-card reveal" data-category="ml">
-          <img src="assets/project_img/tinyvariant.webp" alt="TinyVariant Model" class="project-card-img" loading="lazy"/>
-          <div class="project-card-body">
-            <div class="project-card-header">
-              <span class="project-year">2023</span>
-              <div class="project-tech"><span>ML</span><span>ClinVar</span><span>Benchmarking</span></div>
-            </div>
-            <h3>TinyVariant: Variant Pathogenicity Benchmarking</h3>
-            <p>Designed an ML model benchmarking pipeline on ~100k ClinVar variants; evaluated logistic regression vs. neural network on ROC-AUC, precision, and recall to assess pathogenicity classification trade-offs.</p>
-            <a href="https://github.com/Bit-2310/TinyVariant" target="_blank" rel="noopener noreferrer" class="project-link">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-              <span>View Project</span>
-            </a>
-          </div>
+        <div class="glass-card compact-project">
+          <span class="project-year">2023</span>
+          <h4>Gleason AI: Histology Classifier</h4>
+          <p>ResNet-50 CNN for prostate cancer grading with Grad-CAM interpretability.</p>
+          <a href="https://github.com/Bit-2310/Gleason_Classifier" target="_blank" rel="noopener noreferrer" class="project-link"><span>View →</span></a>
         </div>
-
-        <!-- SeqMorph -->
-        <div class="glass-card project-card reveal" data-category="tool">
-          <img src="assets/project_img/seqmorph.webp" alt="SeqMorph Tool" class="project-card-img" loading="lazy"/>
-          <div class="project-card-body">
-            <div class="project-card-header">
-              <span class="project-year">2024</span>
-              <div class="project-tech"><span>Python CLI</span><span>Simulation</span></div>
-            </div>
-            <h3>SeqMorph: Mutation Simulator</h3>
-            <p>CLI tool for injecting synthetic mutations into sequencing data. Designed to stress-test alignment algorithm sensitivity against edge cases like indels and structural variants.</p>
-            <a href="https://github.com/Bit-2310/SeqMorph" target="_blank" rel="noopener noreferrer" class="project-link">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-              <span>View Tool</span>
-            </a>
-          </div>
+        <div class="glass-card compact-project">
+          <span class="project-year">2023</span>
+          <h4>TinyVariant: Pathogenicity Benchmarking</h4>
+          <p>ML benchmarking on ~100k ClinVar variants — logistic regression vs. neural net comparison.</p>
+          <a href="https://github.com/Bit-2310/TinyVariant" target="_blank" rel="noopener noreferrer" class="project-link"><span>View →</span></a>
         </div>
-
-        <!-- CORE-seq -->
-        <div class="glass-card project-card reveal" data-category="tool">
-          <img src="assets/project_img/coreseq.webp" alt="CORE-seq Library" class="project-card-img" loading="lazy"/>
-          <div class="project-card-body">
-            <div class="project-card-header">
-              <span class="project-year">2023</span>
-              <div class="project-tech"><span>Algorithms</span><span>Optimization</span></div>
-            </div>
-            <h3>CORE-seq: Sequence Compression</h3>
-            <p>High-performance Python library for optimizing nucleotide storage. Reduces memory overhead during pre-processing of large-scale genomic datasets for machine learning ingestion.</p>
-            <a href="https://github.com/Bit-2310/compact-on-demand-rapid-encoding-of-sequences" target="_blank" rel="noopener noreferrer" class="project-link">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-              <span>View Library</span>
-            </a>
-          </div>
+        <div class="glass-card compact-project">
+          <span class="project-year">2024</span>
+          <h4>SeqMorph: Mutation Simulator</h4>
+          <p>CLI tool for injecting synthetic mutations to stress-test alignment algorithms.</p>
+          <a href="https://github.com/Bit-2310/SeqMorph" target="_blank" rel="noopener noreferrer" class="project-link"><span>View →</span></a>
         </div>
-
-        <!-- Antimicrobial -->
-        <div class="glass-card project-card reveal" data-category="research">
-          <img src="assets/project_img/antimicrobial.webp" alt="Antimicrobial Research" class="project-card-img" loading="lazy"/>
-          <div class="project-card-body">
-            <div class="project-card-header">
-              <span class="project-year">2021</span>
-              <div class="project-tech"><span>Wet Lab</span><span>Assay Dev</span></div>
-            </div>
-            <h3>Antimicrobial Assay Optimization</h3>
-            <p>Refined extraction protocols for <em>Biancaea sappan</em> to improve yield of bioactive compounds. Validated antioxidant and antibacterial efficacy against pathogens via zone-of-inhibition assays.</p>
-          </div>
+        <div class="glass-card compact-project">
+          <span class="project-year">2023</span>
+          <h4>CORE-seq: Sequence Compression</h4>
+          <p>High-performance library for optimizing nucleotide storage for ML pre-processing.</p>
+          <a href="https://github.com/Bit-2310/compact-on-demand-rapid-encoding-of-sequences" target="_blank" rel="noopener noreferrer" class="project-link"><span>View →</span></a>
         </div>
-
-        <!-- Nociception -->
-        <div class="glass-card project-card reveal" data-category="research">
-          <img src="assets/project_img/nociception.webp" alt="Nociception Study" class="project-card-img" loading="lazy"/>
-          <div class="project-card-body">
-            <div class="project-card-header">
-              <span class="project-year">2025</span>
-              <div class="project-tech"><span>In-Silico</span><span>Docking</span></div>
-            </div>
-            <h3>Nociception Study</h3>
-            <p>Investigating gut microbial metabolites in nociception pathways. Performed molecular docking simulations to map the binding affinity of secondary metabolites to host pain receptors.</p>
-          </div>
+        <div class="glass-card compact-project">
+          <span class="project-year">2025</span>
+          <h4>Nociception Study</h4>
+          <p>Molecular docking of gut microbial metabolites to host pain receptors.</p>
         </div>
-
       </div>
     </section>
 
@@ -533,6 +519,25 @@
       </form>
     </section>
   </main>
+
+  <!-- Marquee Banner Moved Above Footer -->
+  <div class="marquee-wrapper">
+    <div class="marquee-content">
+          <span>BIOINFORMATICS</span><span class="marquee-dot">●</span>
+          <span>SPATIAL TRANSCRIPTOMICS</span><span class="marquee-dot">●</span>
+          <span>NEXTFLOW</span><span class="marquee-dot">●</span>
+          <span>MACHINE LEARNING</span><span class="marquee-dot">●</span>
+          <span>RNA-SEQ</span><span class="marquee-dot">●</span>
+          <span>HPC SCALING</span><span class="marquee-dot">●</span>
+          <!-- Duplicate for seamless scroll -->
+          <span>BIOINFORMATICS</span><span class="marquee-dot">●</span>
+          <span>SPATIAL TRANSCRIPTOMICS</span><span class="marquee-dot">●</span>
+          <span>NEXTFLOW</span><span class="marquee-dot">●</span>
+          <span>MACHINE LEARNING</span><span class="marquee-dot">●</span>
+          <span>RNA-SEQ</span><span class="marquee-dot">●</span>
+          <span>HPC SCALING</span><span class="marquee-dot">●</span>
+    </div>
+  </div>
 
   <!-- ==================== FOOTER ==================== -->
   <footer class="footer">
