@@ -888,6 +888,26 @@ a, button, .filter-btn, .profile-btn, .btn, .project-link, .nav-link, .theme-tog
 }
 
 /* ==================== HERO V3: OVERLAPPING POSTER ==================== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--bg-page);
+}
+
+#hero-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
 .hero-poster-container {
   max-width: var(--container-max);
   margin: 0 auto;
@@ -905,7 +925,7 @@ a, button, .filter-btn, .profile-btn, .btn, .project-link, .nav-link, .theme-tog
 .hero-poster-text {
   font-family: var(--font-primary);
   /* Make it truly massive, bleeding edge to edge */
-  font-size: clamp(4rem, 12vw, 11rem);
+  font-size: clamp(3.5rem, 10vw, 9rem);
   font-weight: 800;
   line-height: 0.85;
   letter-spacing: -0.05em;
@@ -913,7 +933,7 @@ a, button, .filter-btn, .profile-btn, .btn, .project-link, .nav-link, .theme-tog
   display: flex;
   flex-direction: column;
   text-transform: uppercase;
-  margin-bottom: 2rem;
+  margin-bottom: 4.5rem; /* Fix: Account for tight line-height bleeding over the rows below */
   z-index: 0;
 }
 
@@ -933,75 +953,121 @@ a, button, .filter-btn, .profile-btn, .btn, .project-link, .nav-link, .theme-tog
   cursor: default; 
 }
 
-/* The Content Layer Overlapping the Text */
-.hero-poster-content {
+/* The Content Layer (Neat Layout) */
+.hero-neat-content {
   display: flex;
-  justify-content: space-between;
-  align-items: center; /* Vertically center so the avatar doesn't hug the bottom */
+  align-items: flex-start;
   position: relative;
   z-index: 2;
-  margin-top: -8rem; /* Pull it up over the giant text */
+  margin-top: -3rem; /* Less overlap, keeps name visible */
   padding: 0 2rem;
-  gap: 2rem;
+  gap: 3rem;
 }
 
-/* Left: Avatar & Role */
-.poster-left {
+.neat-left {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+}
+
+.neat-right {
+  flex: 1;
+  max-width: 350px;
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-  margin-top: 4rem; /* Push avatar down a bit within the center alignment */
 }
 
-.poster-avatar-wrapper {
+/* Custom Neo-Brutalist LinkedIn Card */
+.custom-li-card {
+  display: block;
+  text-decoration: none;
+  background: var(--bg-card);
+  border: var(--border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  box-shadow: 6px 6px 0 var(--ink);
+  transition: transform var(--transition-snappy), box-shadow var(--transition-snappy);
   position: relative;
+  z-index: 2;
+}
+.custom-li-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 10px 10px 0 var(--ink);
 }
 
-.poster-avatar {
-  width: 180px;
-  height: 180px;
+.li-cover {
+  height: 80px;
+  background: repeating-linear-gradient(
+    45deg,
+    var(--ink),
+    var(--ink) 10px,
+    var(--accent-teal) 10px,
+    var(--accent-teal) 20px
+  );
+  border-bottom: var(--border-thin);
+}
+
+.li-avatar {
+  width: 80px;
+  height: 80px;
   border-radius: 50%;
-  border: 4px solid var(--ink);
-  box-shadow: 8px 8px 0 var(--accent-teal);
-  object-fit: cover;
-  background: var(--bg-card);
-  transition: transform var(--transition-snappy);
-}
-.poster-avatar:hover { transform: scale(1.05) rotate(4deg); }
-
-.poster-badge {
-  position: absolute;
-  bottom: -10px;
-  right: -20px;
-  background: var(--ink);
-  color: var(--bg-page);
-  font-family: var(--font-mono);
-  font-weight: 700;
-  font-size: 0.8rem;
-  padding: 0.4rem 0.8rem;
-  border: 2px solid var(--ink);
-  box-shadow: 4px 4px 0 var(--accent-coral);
-  transform: rotate(-5deg);
-}
-
-.poster-socials { display: flex; gap: 1rem; }
-.poster-social-btn {
-  display: flex; align-items: center; justify-content: center;
-  width: 48px; height: 48px;
-  background: var(--bg-card);
   border: var(--border-thin);
-  border-radius: 50%;
-  box-shadow: 4px 4px 0 var(--ink);
-  transition: all var(--transition-snappy);
+  object-fit: cover;
+  position: absolute;
+  top: 40px;
+  left: 20px;
+  background: var(--bg-card);
 }
-.poster-social-btn:hover { background: var(--accent-amber); transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
 
-/* Right: The Objective Card */
-.poster-right {
-  flex: 1;
-  max-width: 650px; /* Slightly wider to give text more breathing room on desktop */
+.li-content {
+  padding: 3.5rem 1.5rem 1.5rem;
+}
+
+.li-name-row {
   display: flex;
-  justify-content: flex-end;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+}
+
+.li-name {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0;
+}
+
+.li-headline {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  margin: 0 0 1rem 0;
+  line-height: 1.4;
+}
+
+.li-action {
+  display: inline-block;
+  width: 100%;
+  text-align: center;
+  padding: 0.6rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--bg-page);
+  background: var(--ink);
+  border: var(--border-thin);
+  transition: background var(--transition-snappy);
+}
+.custom-li-card:hover .li-action {
+  background: var(--accent-blue);
+}
+
+.neat-socials {
+  margin-top: 0.5rem;
+  display: flex;
+  justify-content: center; 
+  gap: 2rem;
+  width: 100%;
 }
 
 .objective-card {
@@ -1057,61 +1123,56 @@ a, button, .filter-btn, .profile-btn, .btn, .project-link, .nav-link, .theme-tog
   gap: 1rem;
 }
 
-.mini-badge { padding: 0.5rem; box-shadow: 2px 2px 0 var(--ink); }
+.mini-badge { padding: 0.5rem; box-shadow: 2px 2px 0 var(--ink); background: var(--bg-page) }
 .poster-download { padding: 0.8rem 1.5rem; font-size: 0.95rem; }
 
-/* Floating Stats (Scattered around the edges) */
-.floating-stats {
-  position: absolute;
-  top: 10%;
-  right: 5%;
+/* Neat Stats Row Container */
+.neat-stats-row {
   display: flex;
-  flex-direction: column;
-  gap: 2.5rem;
-  pointer-events: none;
-  z-index: 3; /* Pull above the objective card so '63K+ Cells' isn't hidden */
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  padding: 0 2rem;
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+  position: relative;
+  z-index: 2;
 }
 
-.float-stat {
+.neat-stat {
   background: var(--bg-page);
   border: 2px solid var(--ink);
-  padding: 0.5rem 1rem;
+  padding: 0.6rem 1.2rem;
   font-family: var(--font-mono);
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   color: var(--ink);
-  box-shadow: 4px 4px 0 var(--ink);
   display: inline-flex;
-  gap: 0.5rem;
+  gap: 0.6rem;
+  align-items: center;
 }
-.float-stat strong { font-family: var(--font-primary); font-size: 1.2rem; color: var(--accent-coral); }
-.float-stat.s1 { transform: rotate(4deg) translateX(20px); box-shadow: 4px 4px 0 var(--accent-amber); }
-.float-stat.s2 { transform: rotate(-3deg) translateX(-40px); box-shadow: 4px 4px 0 var(--accent-teal); }
-.float-stat.s3 { transform: rotate(2deg) translateX(10px); box-shadow: 4px 4px 0 var(--accent-coral); }
+.neat-stat strong { font-family: var(--font-primary); font-size: 1.25rem; color: var(--accent-coral); }
+.neat-stat.s1 { box-shadow: 4px 4px 0 var(--accent-amber); transform: rotate(-1deg); }
+.neat-stat.s2 { box-shadow: 4px 4px 0 var(--accent-teal); transform: rotate(1deg); }
+.neat-stat.s3 { box-shadow: 4px 4px 0 var(--accent-coral); transform: rotate(-2deg); }
 
 /* Responsive Overlapping Poster */
 @media (max-width: 1024px) {
-  .hero-poster-content { margin-top: -4rem; gap: 2rem; }
-  .floating-stats { display: none; /* Hide floating stats on smaller screens to reduce clutter */ }
+  .hero-neat-content { flex-direction: column; }
+  .neat-stats-row { justify-content: flex-start; }
 }
 
 @media (max-width: 768px) {
   .hero-poster-container { min-height: auto; padding-top: 4rem; padding-bottom: 2rem; }
-  .hero-poster-content { 
-    flex-direction: column; 
-    align-items: flex-start; 
-    margin-top: -3rem; /* Still maintain a slight overlap on mobile */
-    padding: 0; 
+  .hero-neat-content { 
+    margin-top: 1rem; 
+    padding: 0 1rem; 
     gap: 1.5rem;
   }
-  .poster-left { margin-top: 0; }
-  .poster-avatar { width: 120px; height: 120px; border-width: 3px; }
-  .poster-badge { font-size: 0.7rem; padding: 0.3rem 0.6rem; bottom: -5px; right: -10px; }
-  .poster-right { max-width: 100%; justify-content: flex-start; }
+  .neat-right { max-width: 100%; }
   .objective-card { padding: 1.5rem; }
   .objective-text { font-size: 1.05rem; line-height: 1.6; }
   .poster-actions { flex-direction: column; align-items: stretch; margin-top: 0.5rem; }
-  .hero-poster-text { font-size: clamp(2.8rem, 13vw, 5rem); margin-bottom: 0; }
-  .shape-diamond { width: 300px; top: 5%; right: -5%; }
+  .hero-poster-text { font-size: clamp(2.5rem, 12vw, 5rem); margin-bottom: 0; }
+  .shape-diamond { width: 350px; height: 450px; top: 2%; right: -5%; z-index: 0; }
 }
 
 /* ==================== SKILLS SECTION ==================== */
@@ -2701,12 +2762,13 @@ html.dark .competency-tag:hover {
 
 .shape-diamond {
   top: 5%;
-  right: 15%;
-  width: 450px;
-  height: 550px; /* Explicit height for canvas */
+  right: 2%; /* Fix: Push to the far right edge so it isn't hidden behind the objective card on 1536px screens */
+  width: 500px;
+  height: 600px; /* Explicit height for canvas */
   opacity: 0.8;
   animation: floatBob 10s ease-in-out infinite;
   pointer-events: none;
+  z-index: 1; /* Elevate slightly to ensure it renders above the grid background properly */
 }
 
 html.dark .hero-shape {
@@ -2759,5 +2821,91 @@ html.dark .hero-shape {
 @media (prefers-reduced-motion: reduce) {
   .shape-asterisk, .shape-diamond, .marquee-content {
     animation-play-state: paused;
+  }
+}
+
+/* ==================== UI POLISH (Phase 7) ==================== */
+/* Back to Top Button */
+.scroll-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 50px;
+  height: 50px;
+  background: var(--bg-card);
+  border: var(--border);
+  border-radius: 50%;
+  box-shadow: var(--shadow-hard-sm);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 99;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  transition: all var(--transition-snappy);
+}
+.scroll-top.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.scroll-top:hover {
+  background: var(--accent-coral);
+  color: var(--bg-page);
+  transform: translateY(-5px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+/* ScrollSpy Active Link */
+.nav-links a.active {
+  color: var(--accent-coral);
+}
+.nav-links a.active::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+  background-color: var(--accent-coral);
+}
+
+/* ==================== MOBILE HOTFIXES (Phase 8) ==================== */
+@media (max-width: 768px) {
+  /* Fix giant typography overflow */
+  .hero-poster-text { 
+    font-size: clamp(2.3rem, 12vw, 4rem); 
+    margin-bottom: 2rem; 
+    word-break: break-word; 
+  }
+  
+  /* Give cards breathing room horizontally */
+  .hero-neat-content { 
+    padding: 0 1rem; 
+    gap: 1.5rem; 
+    margin-top: -1.5rem;
+  }
+  
+  /* Stack stats for smaller width */
+  .neat-stats-row { 
+    padding: 0 1rem; 
+    justify-content: flex-start;
+  }
+  
+  /* Reduce dense card padding */
+  .objective-card { 
+    padding: 1.5rem; 
+  }
+  
+  /* Make Custom LinkedIn card responsive */
+  .custom-li-card .li-content { 
+    padding: 3.5rem 1rem 1rem; 
+  }
+  
+  /* Ensure social buttons stack well */
+  .neat-socials {
+    flex-direction: column;
+    gap: 0.8rem;
   }
 }

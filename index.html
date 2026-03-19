@@ -99,8 +99,8 @@
   <main>
     <!-- ==================== HERO / ABOUT ==================== -->
     <section class="hero" id="about">
-      <!-- Dynamic Canvas DNA Animation -->
-      <canvas id="hero-canvas" class="hero-shape shape-diamond" aria-hidden="true"></canvas>
+      <!-- Dynamic Canvas DNA Animation (Neo-Brutalist Engine) -->
+      <canvas id="hero-canvas" aria-hidden="true"></canvas>
 
       <div class="hero-poster-container">
         <!-- Massive Background Graphic Text -->
@@ -109,31 +109,12 @@
           <span>UPPARLAPALLI</span>
         </h1>
 
-        <!-- The Content Layer -->
-        <div class="hero-poster-content">
-          
-          <!-- Left: Avatar & Badges -->
-          <div class="poster-left reveal-on-scroll" style="--delay: 1">
-            <div class="poster-avatar-wrapper">
-              <img src="assets/icons/profile.webp" alt="Pranava Upparlapalli" loading="eager" class="poster-avatar"/>
-              <div class="poster-badge poster-role">BIOINFORMATICS ANALYST</div>
-            </div>
-            
-            <div class="poster-socials">
-              <a href="https://linkedin.com/in/pranava-u" target="_blank" rel="noopener noreferrer" class="poster-social-btn" aria-label="LinkedIn">
-                <img src="assets/icons/linkedin.webp" alt="" width="20" height="20"/>
-              </a>
-              <a href="https://github.com/Bit-2310" target="_blank" rel="noopener noreferrer" class="poster-social-btn" aria-label="GitHub">
-                <img src="assets/icons/github.webp" alt="" width="20" height="20"/>
-              </a>
-              <a href="mailto:pxu.bioinfo@gmail.com" class="poster-social-btn" aria-label="Email">
-                <img src="assets/icons/email.webp" alt="" width="20" height="20"/>
-              </a>
-            </div>
-          </div>
 
-          <!-- Right: The Overlapping Objective Card -->
-          <div class="poster-right reveal-on-scroll" style="--delay: 2">
+        <!-- The Content Layer (Neat Grid) -->
+        <div class="hero-neat-content">
+          
+          <!-- Left: Objective & Actions -->
+          <div class="neat-left reveal-on-scroll" style="--delay: 2">
             <div class="objective-card glass-card">
               <div class="objective-header">
                 <div class="led-indicator"></div>
@@ -166,14 +147,35 @@
             </div>
           </div>
 
-        </div> <!-- /.hero-poster-content -->
+          <!-- Right: LinkedIn Badge & Socials -->
+          <div class="neat-right reveal-on-scroll" style="--delay: 2">
+            <!-- Custom Neo-Brutalist LinkedIn Card -->
+            <a href="https://linkedin.com/in/pranava-u" target="_blank" rel="noopener noreferrer" class="custom-li-card">
+              <div class="li-cover"></div>
+              <img src="assets/icons/profile.webp" alt="Pranava Upparlapalli" class="li-avatar" width="80" height="80" loading="eager"/>
+              <div class="li-content">
+                <div class="li-name-row">
+                  <h3 class="li-name">Pranava Upparlapalli</h3>
+                  <img src="assets/icons/linkedin.webp" alt="In" class="li-icon-small" width="16" height="16"/>
+                </div>
+                <p class="li-headline">Bioinformatics Analyst | Sc.M. '25</p>
+                <div class="li-action">View Profile</div>
+              </div>
+            </a>
 
-        <!-- Floating Stat Badges -->
-        <div class="floating-stats reveal-on-scroll" style="--delay: 3">
-          <div class="float-stat s1"><strong>1,100+</strong> Samples</div>
-          <div class="float-stat s2"><strong>10+</strong> Pipelines</div>
-          <div class="float-stat s3"><strong>63K+</strong> Cells</div>
-        </div>
+            <div class="poster-socials neat-socials">
+              <a href="https://github.com/Bit-2310" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="flex: 1;" aria-label="GitHub">
+                <img src="assets/icons/github.webp" alt="" width="20" height="20" style="margin-right: 0.4rem; vertical-align: middle;"/>
+                GitHub
+              </a>
+              <a href="mailto:pxu.bioinfo@gmail.com" class="btn btn-primary" style="flex: 1;" aria-label="Email">
+                <img src="assets/icons/email.webp" alt="" width="20" height="20" style="margin-right: 0.4rem; filter: brightness(0) invert(1); vertical-align: middle;"/>
+                Email
+              </a>
+            </div>
+          </div>
+
+        </div> <!-- /.hero-neat-content -->
       </div>
 
 

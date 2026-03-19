@@ -6,8 +6,8 @@
 document.addEventListener('DOMContentLoaded', () => {
   'use strict';
 
-  // ========== 0. HERO DNA CANVAS ANIMATION ==========
-  class DnaAnimation {
+  // ========== 0. HERO DNA CANVAS ANIMATION (NEO-BRUTALIST ENGINE) ==========
+  class BrutalistDnaAnimation {
     constructor(canvasId) {
       this.canvas = document.getElementById(canvasId);
       if (!this.canvas) return;
@@ -17,9 +17,16 @@ document.addEventListener('DOMContentLoaded', () => {
       this.resize();
       
       this.phase = 0;
-      this.numNodes = 30; // Number of base pairs
-      this.color1 = '#ff6b6b'; // coral
-      this.color2 = '#4ecdc4'; // teal
+      this.numRungs = window.innerWidth < 768 ? 15 : 24; // Less nodes on mobile
+      
+      // Neo-brutalist colors
+      this.colors = ['#ff6b6b', '#2ec4b6', '#fbbf24', '#a3e635'];
+      
+      // Pre-calculate random colors per rung so they are consistent
+      this.rungColors = Array.from({ length: this.numRungs }, () => [
+        this.colors[Math.floor(Math.random() * this.colors.length)],
+        this.colors[Math.floor(Math.random() * this.colors.length)]
+      ]);
       
       this.animate();
     }
@@ -32,51 +39,102 @@ document.addEventListener('DOMContentLoaded', () => {
       this.canvas.width = this.width * dpr;
       this.canvas.height = this.height * dpr;
       this.ctx.scale(dpr, dpr);
-      this.spacing = this.height / this.numNodes;
+      this.spacing = this.height / this.numRungs;
     }
     
     animate() {
       this.ctx.clearRect(0, 0, this.width, this.height);
-      this.phase += 0.012; // Modulate spin speed
+      this.phase += 0.015; // Animation speed
       
-      const centerX = this.width / 2;
-      const amplitude = this.width * 0.35;
+      // Shift DNA to the right on desktop to avoid cluttering the name
+      const centerX = window.innerWidth < 1024 ? this.width / 2 : this.width * 0.75;
+      const amplitude = Math.min(this.width * 0.25, 200); // 3D cylinder radius
       const isDark = document.documentElement.classList.contains('dark');
-      // Adaptive line colors
-      const lineColor = isDark ? 'rgba(255, 255, 255, 0.15)' : 'rgba(10, 10, 26, 0.1)';
       
-      for (let i = 0; i < this.numNodes; i++) {
-          const y = (i * this.spacing) + (this.spacing / 2);
-          const offset = i * 0.25; 
-          
-          const x1 = centerX + Math.sin(this.phase + offset) * amplitude;
-          const x2 = centerX + Math.sin(this.phase + offset + Math.PI) * amplitude;
-          
-          // Z-depth illusion scale
-          const scale1 = (Math.cos(this.phase + offset) + 1.5) * 2.5;
-          const scale2 = (Math.cos(this.phase + offset + Math.PI) + 1.5) * 2.5;
-          
-          this.ctx.beginPath();
-          this.ctx.moveTo(x1, y);
-          this.ctx.lineTo(x2, y);
-          this.ctx.strokeStyle = lineColor;
-          this.ctx.lineWidth = 1.5;
-          this.ctx.stroke();
-          
-          this.ctx.beginPath();
-          this.ctx.arc(x1, y, scale1, 0, Math.PI * 2);
-          this.ctx.fillStyle = this.color1;
-          this.ctx.fill();
-          
-          this.ctx.beginPath();
-          this.ctx.arc(x2, y, scale2, 0, Math.PI * 2);
-          this.ctx.fillStyle = this.color2;
-          this.ctx.fill();
+      // Brutalist strokes
+      const strokeColor = isDark ? '#ffffff' : '#1a1a2e';
+      const shadowColor = isDark ? 'rgba(255,255,255,0.2)' : 'rgba(26,26,46,0.3)';
+      const connectorColor = isDark ? 'rgba(255,255,255,0.4)' : 'rgba(26,26,46,0.5)';
+      
+      // Sort rungs by Z depth so front nodes draw over back nodes
+      let rungs = [];
+      for (let i = 0; i < this.numRungs; i++) {
+        const y = (i * this.spacing) + (this.spacing / 2);
+        // Twist offset
+        const theta = this.phase + (i * 0.4);
+        
+        // 3D projection
+        const z1 = Math.cos(theta);
+        const z2 = Math.cos(theta + Math.PI);
+        const x1 = centerX + Math.sin(theta) * amplitude;
+        const x2 = centerX + Math.sin(theta + Math.PI) * amplitude;
+        
+        rungs.push({ i, y, z1, z2, x1, x2 });
       }
+      
+      // Draw Connections (Rungs)
+      rungs.forEach(rung => {
+        // Draw thick connecting line
+        this.ctx.beginPath();
+        this.ctx.moveTo(rung.x1, rung.y);
+        this.ctx.lineTo(rung.x2, rung.y);
+        this.ctx.strokeStyle = connectorColor;
+        this.ctx.lineWidth = 4;
+        this.ctx.stroke();
+      });
+      
+      // Flatten all nodes and sort by Z index to draw back-to-front
+      let nodes = [];
+      rungs.forEach(rung => {
+        // Node 1
+        nodes.push({
+          x: rung.x1, y: rung.y, z: rung.z1, 
+          color: this.rungColors[rung.i][0],
+          size: (rung.z1 + 2) * 6 // Scales from 6px to 18px based on depth
+        });
+        // Node 2
+        nodes.push({
+          x: rung.x2, y: rung.y, z: rung.z2, 
+          color: this.rungColors[rung.i][1],
+          size: (rung.z2 + 2) * 6
+        });
+      });
+      
+      nodes.sort((a, b) => a.z - b.z); // Ascending Z (back to front)
+
+      // Apply harsh drop shadow to context
+      this.ctx.shadowOffsetX = 4;
+      this.ctx.shadowOffsetY = 4;
+      this.ctx.shadowColor = shadowColor;
+      
+      nodes.forEach(node => {
+        // Draw Brutalist square node
+        this.ctx.fillStyle = node.color;
+        this.ctx.strokeStyle = strokeColor;
+        this.ctx.lineWidth = 3;
+        
+        // Offset perfectly to center the square
+        const r = node.size;
+        this.ctx.fillRect(node.x - r, node.y - r, r*2, r*2);
+        
+        // Disable shadow temporarily to draw the crisp outline
+        const tempOffsetX = this.ctx.shadowOffsetX;
+        this.ctx.shadowOffsetX = 0;
+        this.ctx.shadowOffsetY = 0;
+        this.ctx.strokeRect(node.x - r, node.y - r, r*2, r*2);
+        this.ctx.shadowOffsetX = tempOffsetX;
+        this.ctx.shadowOffsetY = tempOffsetX;
+      });
+      
+      // Reset shadow for next frame clearance
+      this.ctx.shadowOffsetX = 0;
+      this.ctx.shadowOffsetY = 0;
+      this.ctx.shadowColor = "transparent";
+
       requestAnimationFrame(() => this.animate());
     }
   }
-  new DnaAnimation('hero-canvas');
+  new BrutalistDnaAnimation('hero-canvas');
 
 
   // ========== 1. THEME TOGGLE ==========
@@ -145,48 +203,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 50);
   }, { passive: true });
 
-  // ========== 4. TYPING EFFECT (Pure JS) ==========
-  const typedOutput = document.getElementById('typed-output');
-  if (typedOutput) {
-    const strings = [
-      'Building robust sequencing pipelines',
-      'Spatial transcriptomics & single-cell analysis',
-      'Linking genetics to expression and traits',
-      'Automating workflows for reproducible research',
-      'Writing clean code in Python and R',
-      'Translating data into biological insight'
-    ];
-    let stringIndex = 0;
-    let charIndex = 0;
-    let isDeleting = false;
-    let typingSpeed = 60;
-
-    function type() {
-      const current = strings[stringIndex];
-      if (isDeleting) {
-        typedOutput.textContent = current.substring(0, charIndex - 1);
-        charIndex--;
-        typingSpeed = 30;
-      } else {
-        typedOutput.textContent = current.substring(0, charIndex + 1);
-        charIndex++;
-        typingSpeed = 60;
-      }
-
-      if (!isDeleting && charIndex === current.length) {
-        typingSpeed = 2500;
-        isDeleting = true;
-      } else if (isDeleting && charIndex === 0) {
-        isDeleting = false;
-        stringIndex = (stringIndex + 1) % strings.length;
-        typingSpeed = 400;
-      }
-
-      setTimeout(type, typingSpeed);
-    }
-
-    setTimeout(type, 800);
-  }
+  // ========== 4. (Removed dead typing effect code) ==========
 
   // ========== 5. SCROLL REVEAL ==========
   const scrollReveal = new IntersectionObserver((entries) => {
