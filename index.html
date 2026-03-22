@@ -50,10 +50,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="styles.css?v=2.0">
+  <link rel="stylesheet" href="styles.css?v=5.1">
 
   <!-- Core Scripts -->
-  <script src="main.js?v=2.0" defer></script>
+  <script src="main.js?v=5.1" defer></script>
 
   <!-- Prevent FOUC: apply theme before paint -->
   <script>
@@ -74,6 +74,9 @@
 </head>
 
 <body>
+
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress-bar"></div>
 
   <!-- ==================== NAVIGATION ==================== -->
   <nav class="nav" id="main-nav">
@@ -113,6 +116,11 @@
         </h1>
 
 
+        <!-- Hero Typing Subtitle -->
+        <div class="hero-typing-row">
+          <span class="typing-prefix">// </span><span id="hero-typing-text"></span><span class="typing-cursor" aria-hidden="true">|</span>
+        </div>
+
         <!-- The Content Layer (Neat Grid) -->
         <div class="hero-neat-content">
           
@@ -121,7 +129,7 @@
             <div class="objective-card glass-card">
               <div class="objective-header">
                 <div class="led-indicator"></div>
-                <span class="objective-label">SYSTEM_OBJECTIVE.TXT</span>
+                <span class="objective-label">SYSTEM_OBJECTIVE.TXT</span><span class="terminal-blink" aria-hidden="true">_</span>
               </div>
               <p class="objective-text">
                 Bioinformatics Analyst & Engineer specializing in spatial transcriptomics, single-cell analysis, and reproducible Nextflow pipeline development at HPC scale.
@@ -173,7 +181,7 @@
                 <img src="assets/icons/github.webp" alt="" width="20" height="20" style="margin-right: 0.4rem; vertical-align: middle;"/>
                 GitHub
               </a>
-              <a href="/cdn-cgi/l/email-protection#73030b065d111a1c1a1d151c33141e121a1f5d101c1e" class="btn btn-primary" style="flex: 1;" aria-label="Email">
+              <a href="mailto:pxu.bioinfo@gmail.com" class="btn btn-primary" style="flex: 1;" aria-label="Email">
                 <img src="assets/icons/email.webp" alt="" width="20" height="20" style="margin-right: 0.4rem; filter: brightness(0) invert(1); vertical-align: middle;"/>
                 Email
               </a>
@@ -263,47 +271,96 @@
     <!-- ==================== EXPERIENCE ==================== -->
     <section class="section" id="experience">
       <div class="section-header">
+        <div class="brutal-shape shape-asterisk">✳</div>
         <h2 class="section-title">Work <span class="accent">Experience</span></h2>
         <div class="section-divider"></div>
       </div>
-      <div class="timeline">
-        <div class="timeline-item reveal">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content glass-card">
-            <div class="timeline-header">
-              <h3>Bioinformatics Analyst</h3>
-              <span class="timeline-date">Jan 2025 – May 2025</span>
+
+      <div class="experience-layout">
+        <!-- Left: Timeline -->
+        <div class="timeline">
+          <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content glass-card">
+              <div class="timeline-header">
+                <h3>Bioinformatics Analyst</h3>
+                <span class="timeline-date">Jan 2025 – May 2025</span>
+              </div>
+              <p class="timeline-org">University of Texas at Dallas · Richardson, TX</p>
+              <ul>
+                <li>Ran RNA-seq and TWAS pipelines across ~1,100 human samples on SLURM HPC; delivered cohort results on schedule</li>
+                <li>Debugged Nextflow failures (memory limits, malformed inputs, partial batches); reduced reruns and improved throughput</li>
+                <li>Built Python QC tooling using matplotlib/pandas to validate outputs, flag normalization issues, and audit runs</li>
+                <li>Communicated QC findings and pipeline outputs to research leads across multi-investigator projects</li>
+                <li>Maintained FAIR-compliant version-controlled pipelines and documentation using Git for full reproducibility and traceability across the cohort</li>
+              </ul>
             </div>
-            <p class="timeline-org">University of Texas at Dallas · Richardson, TX</p>
-            <ul>
-              <li>Ran RNA-seq and TWAS pipelines across ~1,100 human samples on SLURM HPC; delivered cohort results on schedule</li>
-              <li>Debugged Nextflow failures (memory limits, malformed inputs, partial batches); reduced reruns and improved throughput</li>
-              <li>Built Python QC tooling using matplotlib/pandas to validate outputs, flag normalization issues, and audit runs</li>
-              <li>Communicated QC findings and pipeline outputs to research leads across multi-investigator projects</li>
-              <li>Maintained FAIR-compliant version-controlled pipelines and documentation using Git for full reproducibility and traceability across the cohort</li>
-            </ul>
+          </div>
+          <div class="timeline-item reveal reveal-delay-2">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content glass-card">
+              <div class="timeline-header">
+                <h3>Microbiologist</h3>
+                <span class="timeline-date">Aug 2021 – Mar 2022</span>
+              </div>
+              <p class="timeline-org">Sree Vidyanikethan Degree College · Tirupathi, India</p>
+              <ul>
+                <li>Performed antimicrobial susceptibility assays per CLSI SOPs to characterize resistant strains and refine protocols</li>
+                <li>Centralized lab SOPs and records to improve consistency and reproducibility across experiments</li>
+              </ul>
+            </div>
           </div>
         </div>
-        <div class="timeline-item reveal reveal-delay-2">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content glass-card">
-            <div class="timeline-header">
-              <h3>Microbiologist</h3>
-              <span class="timeline-date">Aug 2021 – Mar 2022</span>
+
+        <!-- Right: Impact Sidebar -->
+        <div class="experience-sidebar reveal" style="--delay: 1">
+          <div class="glass-card impact-card">
+            <div class="brutal-tape tape-top"></div>
+            <div class="impact-header">
+              <span class="impact-label">⚡ KEY IMPACT</span>
             </div>
-            <p class="timeline-org">Sree Vidyanikethan Degree College · Tirupathi, India</p>
-            <ul>
-              <li>Performed antimicrobial susceptibility assays per CLSI SOPs to characterize resistant strains and refine protocols</li>
-              <li>Centralized lab SOPs and records to improve consistency and reproducibility across experiments</li>
-            </ul>
+            <div class="impact-stats">
+              <div class="impact-stat">
+                <span class="impact-num">~1,100</span>
+                <span class="impact-desc">Human samples processed on SLURM HPC</span>
+              </div>
+              <div class="impact-stat">
+                <span class="impact-num">10+</span>
+                <span class="impact-desc">Nextflow pipelines debugged & optimized</span>
+              </div>
+              <div class="impact-stat">
+                <span class="impact-num">63K+</span>
+                <span class="impact-desc">Single cells mapped & annotated</span>
+              </div>
+              <div class="impact-stat">
+                <span class="impact-num">783</span>
+                <span class="impact-desc">Differentially expressed genes identified</span>
+              </div>
+            </div>
+            <div class="impact-tools">
+              <span class="impact-tool-label">STACK</span>
+              <div class="impact-tool-tags">
+                <span>Nextflow</span><span>SLURM</span><span>Python</span>
+                <span>R</span><span>Docker</span><span>Git</span><span>AWS</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- ==================== MID-PAGE MARQUEE ==================== -->
+    <div class="brutal-marquee-container">
+      <div class="brutal-marquee">
+        <span>// BIOINFORMATICS PIPELINES // SPATIAL TRANSCRIPTOMICS // R SHINY DASHBOARDS // NEXTFLOW SCALING // DATA ENGINEERING // MACHINE LEARNING </span>
+        <span>// BIOINFORMATICS PIPELINES // SPATIAL TRANSCRIPTOMICS // R SHINY DASHBOARDS // NEXTFLOW SCALING // DATA ENGINEERING // MACHINE LEARNING </span>
+      </div>
+    </div>
+
     <!-- ==================== PROJECTS ==================== -->
     <section class="section" id="projects">
       <div class="section-header">
+        <div class="brutal-shape shape-asterisk">✳</div>
         <h2 class="section-title">Featured <span class="accent">Work</span></h2>
         <div class="section-divider"></div>
         <p class="section-subtitle">Deep dives into my most impactful projects — each one built to solve a real biological question.</p>
@@ -319,6 +376,7 @@
             <div class="project-card-header">
               <span class="project-year">2025</span>
               <div class="project-tech"><span>10x Visium</span><span>BayesSpace</span><span>R Shiny</span></div>
+              <div class="brutal-stamp">PIPELINE: ACTIVE</div>
             </div>
             <h3>Spatial Transcriptomics Cohort Pipeline</h3>
             <div class="case-study-detail">
@@ -344,6 +402,7 @@
             <div class="project-card-header">
               <span class="project-year">2024</span>
               <div class="project-tech"><span>scRNA-Seq</span><span>Scanpy</span><span>scVI</span></div>
+              <div class="brutal-stamp">DATASET: VALIDATED</div>
             </div>
             <h3>CRC-TME: Tumor Heterogeneity Analysis</h3>
             <div class="case-study-detail">
@@ -369,6 +428,7 @@
             <div class="project-card-header">
               <span class="project-year">2024</span>
               <div class="project-tech"><span>Nextflow</span><span>NF-Core</span><span>Docker</span></div>
+              <div class="brutal-stamp">AUTOMATION: 100%</div>
             </div>
             <h3>Yeast-Stress: Automated RNA-Seq Pipeline</h3>
             <div class="case-study-detail">
@@ -505,25 +565,66 @@
         <p class="section-subtitle">Open to opportunities in bioinformatics, computational biology, and data science. I also welcome collaborations on pipeline optimization and machine learning for genomics.</p>
       </div>
 
-      <form id="contact-form" action="https://formspree.io/f/xwpqrvjv" method="POST" class="contact-form" novalidate>
-        <div id="formMessage" class="form-message"></div>
-        <div class="form-row">
-          <label>Your Name
-            <input type="text" id="name" name="name" placeholder="Your Name" required autocomplete="name"/>
-            <span class="error-text" id="nameError">Please enter your name</span>
-          </label>
-          <label>Your Email
-            <input type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email"/>
-            <span class="error-text" id="emailError">Please enter a valid email</span>
-          </label>
+      <div class="contact-layout">
+        <!-- Left: Info Panel -->
+        <div class="contact-info-panel reveal">
+          <div class="glass-card contact-info-card">
+            <div class="contact-status">
+              <span class="status-dot available"></span>
+              <span class="status-text">Available &amp; actively looking</span>
+            </div>
+            <hr class="contact-divider"/>
+            <div class="contact-channels">
+              <a href="mailto:pxu.bioinfo@gmail.com" class="contact-channel-link">
+                <span class="channel-icon">📧</span>
+                <div>
+                  <span class="channel-label">Email</span>
+                  <span class="channel-value">pxu.bioinfo@gmail.com</span>
+                </div>
+              </a>
+              <a href="https://linkedin.com/in/pranava-upparlapalli" target="_blank" rel="noopener noreferrer" class="contact-channel-link">
+                <span class="channel-icon">💼</span>
+                <div>
+                  <span class="channel-label">LinkedIn</span>
+                  <span class="channel-value">in/pranava-upparlapalli</span>
+                </div>
+              </a>
+              <a href="https://github.com/Bit-2310" target="_blank" rel="noopener noreferrer" class="contact-channel-link">
+                <span class="channel-icon">💻</span>
+                <div>
+                  <span class="channel-label">GitHub</span>
+                  <span class="channel-value">github.com/Bit-2310</span>
+                </div>
+              </a>
+            </div>
+            <hr class="contact-divider"/>
+            <p class="contact-response-note">Typically responds within <strong>24 hours</strong>. Prefer a quick call? Mention it in your message.</p>
+          </div>
         </div>
-        <label>Your Message
-          <textarea id="message" name="message" placeholder="How can I help?" required></textarea>
-          <span class="error-text" id="messageError">Please enter a message</span>
-        </label>
-        <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off"/>
-        <button type="submit" class="contact-submit" id="submitBtn">Send Message</button>
-      </form>
+
+        <!-- Right: Form -->
+        <div class="contact-form-panel reveal" style="--delay: 1">
+          <form id="contact-form" action="https://formspree.io/f/xwpqrvjv" method="POST" class="contact-form" novalidate>
+            <div id="formMessage" class="form-message"></div>
+            <div class="form-row">
+              <label>Your Name
+                <input type="text" id="name" name="name" placeholder="Your Name" required autocomplete="name"/>
+                <span class="error-text" id="nameError">Please enter your name</span>
+              </label>
+              <label>Your Email
+                <input type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email"/>
+                <span class="error-text" id="emailError">Please enter a valid email</span>
+              </label>
+            </div>
+            <label>Your Message
+              <textarea id="message" name="message" placeholder="How can I help?" required></textarea>
+              <span class="error-text" id="messageError">Please enter a message</span>
+            </label>
+            <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off"/>
+            <button type="submit" class="contact-submit" id="submitBtn">Send Message</button>
+          </form>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -563,7 +664,7 @@
         <a href="https://github.com/Bit-2310" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="GitHub">
           <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
         </a>
-        <a href="/cdn-cgi/l/email-protection#0878707d266a616761666e67486f65696164266b6765" class="footer-social-link" aria-label="Email">
+        <a href="mailto:pxu.bioinfo@gmail.com" class="footer-social-link" aria-label="Email">
           <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
         </a>
       </div>

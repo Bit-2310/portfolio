@@ -6,27 +6,23 @@
 document.addEventListener('DOMContentLoaded', () => {
   'use strict';
 
-  // ========== 0. HERO DNA CANVAS ANIMATION (NEO-BRUTALIST ENGINE) ==========
+  // ========== 0. HERO DNA CANVAS ANIMATION (FLAWLESS SINE-WAVE ENGINE) ==========
   class BrutalistDnaAnimation {
     constructor(canvasId) {
       this.canvas = document.getElementById(canvasId);
       if (!this.canvas) return;
       this.ctx = this.canvas.getContext('2d');
       
-      window.addEventListener('resize', () => this.resize());
+      // Bind methods
+      this.resize = this.resize.bind(this);
+      this.animate = this.animate.bind(this);
+      
+      window.addEventListener('resize', this.resize);
       this.resize();
       
-      this.phase = 0;
-      this.numRungs = window.innerWidth < 768 ? 15 : 24; // Less nodes on mobile
-      
-      // Neo-brutalist colors
+      this.time = 0;
+      // Beautiful Neo-Brutalist palette
       this.colors = ['#ff6b6b', '#2ec4b6', '#fbbf24', '#a3e635'];
-      
-      // Pre-calculate random colors per rung so they are consistent
-      this.rungColors = Array.from({ length: this.numRungs }, () => [
-        this.colors[Math.floor(Math.random() * this.colors.length)],
-        this.colors[Math.floor(Math.random() * this.colors.length)]
-      ]);
       
       this.animate();
     }
@@ -36,102 +32,91 @@ document.addEventListener('DOMContentLoaded', () => {
       const rect = this.canvas.getBoundingClientRect();
       this.width = rect.width;
       this.height = rect.height;
+      
+      // Ensure crisp rendering on all displays
       this.canvas.width = this.width * dpr;
       this.canvas.height = this.height * dpr;
       this.ctx.scale(dpr, dpr);
-      this.spacing = this.height / this.numRungs;
     }
     
     animate() {
       this.ctx.clearRect(0, 0, this.width, this.height);
-      this.phase += 0.015; // Animation speed
+      this.time += 0.006; // Smooth, peaceful speed
       
-      // Shift DNA to the right on desktop to avoid cluttering the name
-      const centerX = window.innerWidth < 1024 ? this.width / 2 : this.width * 0.75;
-      const amplitude = Math.min(this.width * 0.25, 200); // 3D cylinder radius
       const isDark = document.documentElement.classList.contains('dark');
-      
-      // Brutalist strokes
       const strokeColor = isDark ? '#ffffff' : '#1a1a2e';
-      const shadowColor = isDark ? 'rgba(255,255,255,0.2)' : 'rgba(26,26,46,0.3)';
-      const connectorColor = isDark ? 'rgba(255,255,255,0.4)' : 'rgba(26,26,46,0.5)';
+      const rungColor = isDark ? 'rgba(255,255,255,0.4)' : 'rgba(26,26,46,0.6)';
       
-      // Sort rungs by Z depth so front nodes draw over back nodes
-      let rungs = [];
-      for (let i = 0; i < this.numRungs; i++) {
-        const y = (i * this.spacing) + (this.spacing / 2);
-        // Twist offset
-        const theta = this.phase + (i * 0.4);
+      // Positioning configuration
+      const centerX = window.innerWidth < 1024 ? this.width / 2 : this.width * 0.75;
+      const amplitude = Math.min(this.width * 0.2, 120); 
+      const frequency = 0.008; // Wave tightness
+      
+      const numRungs = window.innerWidth < 768 ? 20 : 36;
+      const spacing = this.height / numRungs;
+      
+      this.ctx.lineWidth = 3;
+      this.ctx.strokeStyle = strokeColor;
+      
+      // Calculate all points for this frame
+      let points = [];
+      for(let i = 0; i <= numRungs; i++) {
+        const y = i * spacing;
+        // Strand 1
+        const x1 = centerX + Math.sin(y * frequency + this.time) * amplitude;
+        const z1 = Math.cos(y * frequency + this.time);
         
-        // 3D projection
-        const z1 = Math.cos(theta);
-        const z2 = Math.cos(theta + Math.PI);
-        const x1 = centerX + Math.sin(theta) * amplitude;
-        const x2 = centerX + Math.sin(theta + Math.PI) * amplitude;
+        // Strand 2 (Offset by PI)
+        const x2 = centerX + Math.sin(y * frequency + this.time + Math.PI) * amplitude;
+        const z2 = Math.cos(y * frequency + this.time + Math.PI);
         
-        rungs.push({ i, y, z1, z2, x1, x2 });
+        points.push({ y, x1, z1, x2, z2, index: i });
+      }
+
+      // Draw Rungs
+      this.ctx.beginPath();
+      for(let i = 0; i < points.length; i++) {
+        this.ctx.moveTo(points[i].x1, points[i].y);
+        this.ctx.lineTo(points[i].x2, points[i].y);
+      }
+      this.ctx.strokeStyle = rungColor;
+      this.ctx.lineWidth = 2;
+      this.ctx.stroke();
+
+      // Draw Backbones (Continuous Lines)
+      this.ctx.beginPath();
+      this.ctx.moveTo(points[0].x1, points[0].y);
+      for(let i = 1; i < points.length; i++) this.ctx.lineTo(points[i].x1, points[i].y);
+      this.ctx.strokeStyle = strokeColor;
+      this.ctx.stroke();
+
+      this.ctx.beginPath();
+      this.ctx.moveTo(points[0].x2, points[0].y);
+      for(let i = 1; i < points.length; i++) this.ctx.lineTo(points[i].x2, points[i].y);
+      this.ctx.strokeStyle = strokeColor;
+      this.ctx.stroke();
+
+      // Draw Square Nodes
+      // We sort nodes by Z so strings crossing in front are drawn last to simulate pure mathematical depth
+      let allNodes = [];
+      for(let i = 0; i < points.length; i++) {
+        allNodes.push({ x: points[i].x1, y: points[i].y, z: points[i].z1, color: this.colors[i % 4] });
+        allNodes.push({ x: points[i].x2, y: points[i].y, z: points[i].z2, color: this.colors[(i + 2) % 4] });
+      }
+      allNodes.sort((a,b) => a.z - b.z);
+
+      for(let i = 0; i < allNodes.length; i++) {
+        const node = allNodes[i];
+        // Flat orthographic sizing — true brutalism doesn't use fake camera perspective
+        const size = 10; 
+        const r = size / 2;
+        
+        this.ctx.fillStyle = node.color;
+        this.ctx.fillRect(node.x - r, node.y - r, size, size);
+        this.ctx.strokeRect(node.x - r, node.y - r, size, size);
       }
       
-      // Draw Connections (Rungs)
-      rungs.forEach(rung => {
-        // Draw thick connecting line
-        this.ctx.beginPath();
-        this.ctx.moveTo(rung.x1, rung.y);
-        this.ctx.lineTo(rung.x2, rung.y);
-        this.ctx.strokeStyle = connectorColor;
-        this.ctx.lineWidth = 4;
-        this.ctx.stroke();
-      });
-      
-      // Flatten all nodes and sort by Z index to draw back-to-front
-      let nodes = [];
-      rungs.forEach(rung => {
-        // Node 1
-        nodes.push({
-          x: rung.x1, y: rung.y, z: rung.z1, 
-          color: this.rungColors[rung.i][0],
-          size: (rung.z1 + 2) * 6 // Scales from 6px to 18px based on depth
-        });
-        // Node 2
-        nodes.push({
-          x: rung.x2, y: rung.y, z: rung.z2, 
-          color: this.rungColors[rung.i][1],
-          size: (rung.z2 + 2) * 6
-        });
-      });
-      
-      nodes.sort((a, b) => a.z - b.z); // Ascending Z (back to front)
-
-      // Apply harsh drop shadow to context
-      this.ctx.shadowOffsetX = 4;
-      this.ctx.shadowOffsetY = 4;
-      this.ctx.shadowColor = shadowColor;
-      
-      nodes.forEach(node => {
-        // Draw Brutalist square node
-        this.ctx.fillStyle = node.color;
-        this.ctx.strokeStyle = strokeColor;
-        this.ctx.lineWidth = 3;
-        
-        // Offset perfectly to center the square
-        const r = node.size;
-        this.ctx.fillRect(node.x - r, node.y - r, r*2, r*2);
-        
-        // Disable shadow temporarily to draw the crisp outline
-        const tempOffsetX = this.ctx.shadowOffsetX;
-        this.ctx.shadowOffsetX = 0;
-        this.ctx.shadowOffsetY = 0;
-        this.ctx.strokeRect(node.x - r, node.y - r, r*2, r*2);
-        this.ctx.shadowOffsetX = tempOffsetX;
-        this.ctx.shadowOffsetY = tempOffsetX;
-      });
-      
-      // Reset shadow for next frame clearance
-      this.ctx.shadowOffsetX = 0;
-      this.ctx.shadowOffsetY = 0;
-      this.ctx.shadowColor = "transparent";
-
-      requestAnimationFrame(() => this.animate());
+      requestAnimationFrame(this.animate);
     }
   }
   new BrutalistDnaAnimation('hero-canvas');
@@ -481,5 +466,136 @@ document.addEventListener('DOMContentLoaded', () => {
   }, { threshold: 0.5 });
 
   document.querySelectorAll('.stat-number').forEach(el => statObserver.observe(el));
+
+  // ========== 12. SCROLL PROGRESS BAR ==========
+  const progressBar = document.getElementById('scroll-progress-bar');
+  if (progressBar) {
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docH > 0 ? (scrollTop / docH) * 100 : 0;
+      progressBar.style.width = pct + '%';
+    }, { passive: true });
+  }
+
+  // ========== 13. HERO TYPEWRITER — CYCLING SPECIALIZATIONS ==========
+  const typingEl = document.getElementById('hero-typing-text');
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isTouchDevice = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+
+  if (typingEl) {
+    const specializations = [
+      'Spatial Transcriptomics Pipeline Architect',
+      'Nextflow / nf-core Engineer',
+      'Single-Cell Analysis Specialist',
+      'Machine Learning for Genomics',
+      'HPC & Cloud Scale Data Engineering',
+      'Reproducible Omics Workflow Designer',
+    ];
+
+    if (prefersReducedMotion) {
+      // Static fallback for reduced-motion users
+      typingEl.textContent = specializations[0];
+    } else {
+      let specIdx = 0;
+      let charIdx = 0;
+      let isDeleting = false;
+      const TYPE_SPEED = 55;
+      const DELETE_SPEED = 28;
+      const PAUSE_FULL = 2200;
+      const PAUSE_EMPTY = 400;
+
+      function typeLoop() {
+        const current = specializations[specIdx];
+        if (isDeleting) {
+          typingEl.textContent = current.substring(0, charIdx - 1);
+          charIdx--;
+          if (charIdx === 0) {
+            isDeleting = false;
+            specIdx = (specIdx + 1) % specializations.length;
+            setTimeout(typeLoop, PAUSE_EMPTY);
+            return;
+          }
+          setTimeout(typeLoop, DELETE_SPEED);
+        } else {
+          typingEl.textContent = current.substring(0, charIdx + 1);
+          charIdx++;
+          if (charIdx === current.length) {
+            isDeleting = true;
+            setTimeout(typeLoop, PAUSE_FULL);
+            return;
+          }
+          setTimeout(typeLoop, TYPE_SPEED);
+        }
+      }
+      setTimeout(typeLoop, 800);
+    }
+  }
+
+  // ========== 14. 3D CARD TILT ON HOVER — Desktop only ==========
+  if (!isTouchDevice && !prefersReducedMotion) {
+    const tiltCards = document.querySelectorAll(
+      '.glass-card.case-study, .glass-card.skill-card, .glass-card.compact-project, .glass-card.impact-card, .glass-card.contact-info-card'
+    );
+
+    tiltCards.forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const cx = rect.width / 2;
+        const cy = rect.height / 2;
+        const rotateX = ((y - cy) / cy) * -6;
+        const rotateY = ((x - cx) / cx) * 6;
+        card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(4px)`;
+        card.style.transition = 'transform 0.08s linear, box-shadow 0.15s ease';
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+        card.style.transition = 'transform 0.4s ease, box-shadow 0.4s ease';
+      });
+    });
+  }
+
+  // ========== 15. MAGNETIC BUTTON EFFECT — Desktop only ==========
+  if (!isTouchDevice && !prefersReducedMotion) {
+    const magneticBtns = document.querySelectorAll('.btn-primary, .btn-outline, .contact-submit');
+    const MAGNET_RADIUS = 80;
+    const MAGNET_PULL = 0.35;
+
+    magneticBtns.forEach(btn => {
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const dx = e.clientX - cx;
+        const dy = e.clientY - cy;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < MAGNET_RADIUS) {
+          const tx = dx * MAGNET_PULL;
+          const ty = dy * MAGNET_PULL;
+          btn.style.transform = `translate(${tx}px, ${ty}px)`;
+          btn.style.transition = 'transform 0.15s ease';
+        }
+      });
+
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = '';
+        btn.style.transition = 'transform 0.4s cubic-bezier(0.34,1.56,0.64,1)';
+      });
+    });
+  }
+
+  // ========== 16. PERIODIC MICRO-GLITCH ON HERO NAME ==========
+  const heroPosterText = document.querySelector('.hero-poster-text');
+  if (heroPosterText && !prefersReducedMotion) {
+    // Set data-text from the visible text content so CSS pseudo-elements can use it
+    heroPosterText.setAttribute('data-text', heroPosterText.textContent.trim());
+    setInterval(() => {
+      heroPosterText.classList.add('glitch-active');
+      setTimeout(() => heroPosterText.classList.remove('glitch-active'), 520);
+    }, 9000);
+  }
 
 });
