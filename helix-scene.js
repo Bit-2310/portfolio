@@ -329,6 +329,9 @@ if (canvas && !reduceMotion) {
   const binaryHelix = new BinaryHelix();
   const curlElements = new CurlElements(binaryHelix);
   const clock = new THREE.Clock();
+  const hero = document.querySelector(".hero");
+  let heroVisible = true;
+  let helixRunning = false;
 
   scene.add(binaryHelix.mesh);
   binaryHelix.mesh.add(curlElements.mesh);
@@ -355,7 +358,40 @@ if (canvas && !reduceMotion) {
     renderer.render(scene, camera);
   };
 
+  const setHelixRunning = (shouldRun) => {
+    document.documentElement.classList.toggle("hero-animation-paused", !shouldRun);
+
+    if (shouldRun === helixRunning) return;
+    helixRunning = shouldRun;
+
+    if (shouldRun) {
+      clock.getDelta();
+      renderer.setAnimationLoop(frame);
+      return;
+    }
+
+    renderer.setAnimationLoop(null);
+  };
+
   window.addEventListener("resize", resize);
   resize();
-  renderer.setAnimationLoop(frame);
+
+  if ("IntersectionObserver" in window && hero) {
+    const heroObserver = new IntersectionObserver(
+      (entries) => {
+        const [entry] = entries;
+        heroVisible = entry.isIntersecting;
+        setHelixRunning(heroVisible && !document.hidden);
+      },
+      { threshold: 0.05 }
+    );
+
+    heroObserver.observe(hero);
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    setHelixRunning(heroVisible && !document.hidden);
+  });
+
+  setHelixRunning(true);
 }

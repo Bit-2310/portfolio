@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pranava Upparlapalli | Bioinformatics Engineer & Analyst</title>
-  <meta name="description" content="Pranava Upparlapalli is an early-career bioinformatics engineer and analyst who builds reliable NGS pipelines and interprets RNA-seq, TWAS, single-cell, spatial, ctDNA, and ML benchmark results.">
+  <title>Pranava Upparlapalli | Bioinformatics Engineer / Analyst</title>
+  <meta name="description" content="Pranava Upparlapalli is a Bioinformatics Engineer / Analyst who builds reliable NGS pipelines and interprets RNA-seq, TWAS, single-cell, spatial, ctDNA, and ML benchmark results.">
   <meta name="keywords" content="Pranava Upparlapalli, Bioinformatics Engineer, Bioinformatics Analyst, Computational Biology, Nextflow, RNA-seq, scRNA-seq, Spatial Transcriptomics, Python, R, SLURM">
   <meta name="author" content="Pranava Upparlapalli">
   <meta name="robots" content="index,follow">
@@ -14,7 +14,7 @@
   <link rel="icon" href="assets/icons/favicon.webp" type="image/webp">
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Pranava Upparlapalli | Bioinformatics Engineer & Analyst">
+  <meta property="og:title" content="Pranava Upparlapalli | Bioinformatics Engineer / Analyst">
   <meta property="og:description" content="Bioinformatics engineering and analysis portfolio with runnable projects, inspectable evidence, and careful scientific interpretation.">
   <meta property="og:url" content="https://bit-2310.github.io/portfolio/">
   <meta property="og:image" content="https://bit-2310.github.io/portfolio/assets/project_img/spatial-transcriptomics.png">
@@ -23,9 +23,16 @@
   <script>
     document.documentElement.classList.add("js");
     const savedTheme = localStorage.getItem("portfolio-theme");
+    let loaderSeen = false;
+    try {
+      loaderSeen = sessionStorage.getItem("portfolio-loader-seen") === "1";
+    } catch (error) {
+      loaderSeen = true;
+    }
     const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
     const initialTheme = savedTheme || (systemDark ? "dark" : "light");
     document.documentElement.dataset.theme = initialTheme;
+    document.documentElement.dataset.loader = loaderSeen ? "seen" : "new";
     document.documentElement.style.colorScheme = initialTheme;
   </script>
 
@@ -34,7 +41,7 @@
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Pranava Upparlapalli",
-    "jobTitle": "Bioinformatics Engineer / Bioinformatics Analyst",
+    "jobTitle": "Bioinformatics Engineer / Analyst",
     "url": "https://bit-2310.github.io/portfolio/",
     "email": "mailto:pxu.bioinfo@gmail.com",
     "telephone": "+1-945-527-5490",
@@ -163,6 +170,10 @@ float snoise(vec3 v){
 
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <div class="session-loader" id="session-loader" role="status" aria-live="polite" aria-label="Loading portfolio">
+    <div class="loader-mark" aria-hidden="true">PU</div>
+    <p>Loading portfolio</p>
+  </div>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
   <header class="site-nav" id="topbar">
@@ -188,9 +199,6 @@ float snoise(vec3 v){
 
   <main id="main">
     <section class="hero" id="home" aria-labelledby="hero-title">
-      <div class="hero-art parallax-layer" data-parallax-speed="-0.16" aria-hidden="true">
-        <img src="assets/project_img/spatial-transcriptomics.png" alt="">
-      </div>
       <canvas class="hero-helix parallax-layer" id="hero-helix" data-parallax-speed="0.055" aria-hidden="true"></canvas>
       <div class="hero-dna parallax-layer" data-parallax-speed="0.08" aria-hidden="true">
         <svg viewBox="0 0 900 1200" role="img" aria-hidden="true" focusable="false">
@@ -285,6 +293,7 @@ float snoise(vec3 v){
       <div class="meet-copy reveal">
         <p>My lane is the handoff between computation and biology: get the data moving, check the output, and explain the result plainly.</p>
         <p>At UT Dallas, I worked on RNA-seq and TWAS runs on SLURM, debugged Nextflow memory/input/batch failures, built Python status checks, and shared findings in reports and project meetings.</p>
+        <p>I am also interested in spatial transcriptomics methods development and PhD study, especially work that makes spatial results easier to validate and explain.</p>
         <p class="quiet-line">Earlier, I was closer to the bench: RNA-seq library prep, PCR, R/Bash scripts, antimicrobial assays, and SOP-driven microbiology. That background is why I care about both the system and the sample behind it.</p>
         <div class="meet-actions">
           <a href="#work" data-analytics-event="view_work">Selected work</a>
@@ -304,7 +313,7 @@ float snoise(vec3 v){
         <article class="resume-card reveal">
           <span>Jan 2025 - May 2025</span>
           <h3>Bioinformatics Analyst, University of Texas at Dallas</h3>
-          <p>Ran RNA-seq and TWAS across ~1,100 human brain cortex samples on Linux SLURM HPC. Debugged Nextflow memory, input, and batch failures; built Python checks with pandas and matplotlib; and communicated findings through reports and project meetings.</p>
+          <p>Ran RNA-seq and TWAS across ~1,100 human brain cortex samples on Linux SLURM HPC. Debugged three recurring Nextflow failure modes: memory limits, malformed inputs, and partial batches. Built Python checks with pandas and matplotlib, then communicated findings through reports and project meetings.</p>
           <ul>
             <li>RNA-seq / TWAS</li>
             <li>SLURM HPC</li>
@@ -315,7 +324,7 @@ float snoise(vec3 v){
         <article class="resume-card reveal">
           <span>Jun 2022 - May 2023</span>
           <h3>Bioinformatics Research Associate, Bharati Vidyapeeth University</h3>
-          <p>Prepared bulk RNA-seq libraries and PCR-amplified genomic targets, then analyzed expression data in R. Built reusable R and Bash scripts for quality control, normalization, differential expression, GSEA, and annotated R Markdown reporting.</p>
+          <p>Prepared bulk RNA-seq libraries and PCR-amplified genomic targets, then analyzed expression data in R. Built reusable R and Bash scripts across four analysis steps: quality control, normalization, differential expression, and GSEA, with annotated R Markdown reporting.</p>
           <ul>
             <li>Bulk RNA-seq</li>
             <li>R / Bash</li>
@@ -337,7 +346,7 @@ float snoise(vec3 v){
       </div>
     </section>
 
-    <section class="inspection-section" aria-labelledby="inspection-title">
+    <section class="inspection-section" id="method" aria-labelledby="inspection-title">
       <div class="inspection-head reveal">
         <span>Review guide</span>
         <h2 id="inspection-title">How to judge the work.</h2>
@@ -367,24 +376,6 @@ float snoise(vec3 v){
       </div>
     </section>
 
-    <section class="roles-section" id="method" aria-label="Professional method">
-      <article class="role-panel reveal">
-        <span>01</span>
-        <h2>Build</h2>
-        <p>Create the project shape: commands, parsers, reports, and outputs that make a run understandable after it finishes.</p>
-      </article>
-      <article class="role-panel reveal">
-        <span>02</span>
-        <h2>Analyze</h2>
-        <p>Check data quality, annotate results, compare outputs, and connect findings back to the biological question without skipping caveats.</p>
-      </article>
-      <article class="role-panel reveal">
-        <span>03</span>
-        <h2>Communicate</h2>
-        <p>Leave notes a teammate can use: what ran, what changed, what looks solid, and what deserves another pass.</p>
-      </article>
-    </section>
-
     <section class="work-section" id="work" aria-labelledby="work-title">
       <div class="section-intro reveal">
         <span>Selected work</span>
@@ -401,6 +392,7 @@ float snoise(vec3 v){
           <div class="work-copy">
             <span>Pipeline reliability / Python CLI</span>
             <h3>nf-core/rnaseq Run-Risk Predictor</h3>
+            <time class="project-date" datetime="2026-02">Feb 2026</time>
             <p>Built a Python CLI/package for nf-core/rnaseq triage. It reads trace/log telemetry, labels failed or resource-risky runs, trains interpretable logistic models, and writes JSON/Markdown reports.</p>
             <ul class="evidence-tags" aria-label="Run-risk evidence">
               <li>CLI package</li>
@@ -413,6 +405,7 @@ float snoise(vec3 v){
               <div><dt>Boundary</dt><dd>Proof-of-concept scope on 51 small test-profile runs</dd></div>
               <div><dt>Evidence</dt><dd>Telemetry parsing, null handling, tests, model card, and reports</dd></div>
             </dl>
+            <p class="project-reflection">With more real run history, I would test whether the risk labels stay useful outside small test-profile runs.</p>
             <a href="https://github.com/Bit-2310/nfcore-rnaseq-run-risk" target="_blank" rel="noopener noreferrer" data-analytics-event="project_outbound" data-analytics-label="nfcore_runrisk">Open repository</a>
           </div>
         </article>
@@ -425,6 +418,7 @@ float snoise(vec3 v){
           <div class="work-copy">
             <span>Spatial transcriptomics / Nextflow / R</span>
             <h3>Spatial Insights Cohort</h3>
+            <time class="project-date" datetime="2026-02">Feb 2026</time>
             <p>Designed a seven-step Nextflow/R pipeline for public DLPFC Visium data: spot filtering, normalization, domain detection, SVG ranking, neighborhood summaries, and Shiny/Plotly review.</p>
             <ul class="evidence-tags" aria-label="Spatial workflow evidence">
               <li>Nextflow/R</li>
@@ -437,6 +431,7 @@ float snoise(vec3 v){
               <div><dt>Boundary</dt><dd>Pipeline and dashboard engineering with descriptive interpretation</dd></div>
               <div><dt>Artifacts</dt><dd>Validation report, step summaries, per-sample outputs, and spatial quality artifacts</dd></div>
             </dl>
+            <p class="project-reflection">Next, I would add a true SpaceRanger ingest path only if raw 10x inputs are available.</p>
             <a href="https://github.com/Bit-2310/Spatial_Insights_Cohort" target="_blank" rel="noopener noreferrer" data-analytics-event="project_outbound" data-analytics-label="spatial_insights">Open repository</a>
           </div>
         </article>
@@ -449,6 +444,7 @@ float snoise(vec3 v){
           <div class="work-copy">
             <span>ML evaluation / ClinVar</span>
             <h3>TinyVariant Benchmark</h3>
+            <time class="project-date" datetime="2025-10">Oct 2025</time>
             <p>Built a reproducible ClinVar missense benchmark around a Tiny Recursive Model fork, then documented the important result: logistic regression remained stronger than the neural approach.</p>
             <ul class="evidence-tags" aria-label="TinyVariant evidence">
               <li>Leakage checks</li>
@@ -461,6 +457,7 @@ float snoise(vec3 v){
               <div><dt>Signal</dt><dd>Evaluation discipline over model hype</dd></div>
               <div><dt>Checks</dt><dd>Preprocessing, leakage tests, ablations, sweep summary, and interpretation</dd></div>
             </dl>
+            <p class="project-reflection">What surprised me was that the simpler baseline stayed stronger, which made the negative result more useful than a cleaner model story.</p>
             <a href="https://github.com/Bit-2310/TinyVariant" target="_blank" rel="noopener noreferrer" data-analytics-event="project_outbound" data-analytics-label="tinyvariant">Open repository</a>
           </div>
         </article>
@@ -473,12 +470,14 @@ float snoise(vec3 v){
           <div class="work-copy">
             <span>Single-cell analysis</span>
             <h3>CRC TME scRNA-seq</h3>
+            <time class="project-date" datetime="2026-01">Jan 2026</time>
             <p>Processed public colorectal cancer single-cell data through quality filtering, integration, clustering, marker-informed annotation, and tumor-normal composition visualization.</p>
             <ul class="evidence-tags" aria-label="CRC single-cell evidence">
               <li>63,689 cells</li>
               <li>Scanpy/scVI</li>
               <li>UMAPs</li>
             </ul>
+            <p class="project-reflection">With more time, I would make the annotation step less manual and keep intermediate tables beside the figures.</p>
             <a href="https://github.com/Bit-2310/colorectal-singlecell-rnaseq-pipeline" target="_blank" rel="noopener noreferrer" data-analytics-event="project_outbound" data-analytics-label="crc_singlecell">Open repository</a>
           </div>
         </article>
@@ -491,6 +490,7 @@ float snoise(vec3 v){
           <div class="work-copy">
             <span>Variant review</span>
             <h3>ctDNA KRAS workflow</h3>
+            <time class="project-date" datetime="2025-11">Nov 2025</time>
             <p>Built a KRAS ctDNA notebook set for one selected patient case, reporting depth, alt counts, VAF, and visual summaries across three plasma timepoints.</p>
             <ul class="evidence-tags" aria-label="ctDNA KRAS evidence">
               <li>FASTQ QC</li>
@@ -498,6 +498,7 @@ float snoise(vec3 v){
               <li>VAF + depth</li>
               <li>Conservative readout</li>
             </ul>
+            <p class="project-reflection">The next improvement would be clearer confidence thresholds so low-frequency signal is easier to explain without overcalling it.</p>
             <a href="https://github.com/Bit-2310/gtm_ctdna_takehome" target="_blank" rel="noopener noreferrer" data-analytics-event="project_outbound" data-analytics-label="ctdna_kras">Open repository</a>
           </div>
         </article>
@@ -512,26 +513,31 @@ float snoise(vec3 v){
           <a href="https://github.com/Bit-2310/yeast-oxidative-stress-analysis" target="_blank" rel="noopener noreferrer" data-analytics-event="project_outbound" data-analytics-label="yeast_stress">
             <span>RNA-seq pipeline</span>
             <strong>Yeast oxidative stress</strong>
+            <time class="project-date" datetime="2025-11">Nov 2025</time>
             <small>Nextflow, nf-core, Docker, DESeq2</small>
           </a>
           <a href="https://github.com/Bit-2310/cancer-rna-seq-analysis" target="_blank" rel="noopener noreferrer" data-analytics-event="project_outbound" data-analytics-label="pan_cancer_rnaseq">
             <span>Expression profiling</span>
             <strong>Pan-cancer RNA-seq</strong>
+            <time class="project-date" datetime="2025-06">Jun 2025</time>
             <small>DESeq2, TCGA, survival-style summaries</small>
           </a>
           <a href="https://github.com/Bit-2310/Gleason_Classifier" target="_blank" rel="noopener noreferrer" data-analytics-event="project_outbound" data-analytics-label="gleason_classifier">
             <span>Medical image ML</span>
             <strong>Gleason classifier</strong>
+            <time class="project-date" datetime="2025-01">Jan 2025</time>
             <small>ResNet-50, Grad-CAM, prostate histology</small>
           </a>
           <a href="https://github.com/Bit-2310/SeqMorph" target="_blank" rel="noopener noreferrer" data-analytics-event="project_outbound" data-analytics-label="seqmorph">
             <span>Sequence simulation</span>
             <strong>SeqMorph</strong>
+            <time class="project-date" datetime="2025-09">Sep 2025</time>
             <small>Mutation injection, CLI tooling</small>
           </a>
           <a href="https://github.com/Bit-2310/compact-on-demand-rapid-encoding-of-sequences" target="_blank" rel="noopener noreferrer" data-analytics-event="project_outbound" data-analytics-label="coreseq">
             <span>Sequence encoding</span>
             <strong>CORE-seq</strong>
+            <time class="project-date" datetime="2025-09">Sep 2025</time>
             <small>Nucleotide storage, ML preprocessing</small>
           </a>
           <div>
@@ -552,12 +558,12 @@ float snoise(vec3 v){
         <article class="stack-card reveal">
           <span><img src="assets/icons/pipeline.webp" alt="">01</span>
           <h3>Pipeline systems</h3>
-          <p>Nextflow, nf-core, Snakemake, Docker, Singularity, Conda, Git, GitHub Actions, pytest, and documentation for repeatable runs.</p>
+          <p>Nextflow, nf-core, Snakemake, CellRanger, SpaceRanger, Docker, Singularity, Conda, Git, GitHub Actions, pytest, and documentation for repeatable runs.</p>
         </article>
         <article class="stack-card reveal">
           <span><img src="assets/icons/NGS.webp" alt="">02</span>
           <h3>Sequencing data</h3>
-          <p>RNA-seq, TWAS, scRNA-seq, snRNA-seq, ATAC-seq, 10x Visium, FASTQ/BAM/VCF/H5AD, GEO, SRA, and TCGA-style public datasets.</p>
+          <p>RNA-seq, TWAS, scRNA-seq, snRNA-seq, ATAC-seq, 10x Visium, FASTQ/BAM/VCF/H5AD, 10x outputs, GEO, SRA, and TCGA-style public datasets.</p>
         </article>
         <article class="stack-card reveal">
           <span><img src="assets/icons/DS.webp" alt="">03</span>
@@ -588,7 +594,7 @@ float snoise(vec3 v){
 
   <footer class="footer">
     <span>Pranava Upparlapalli</span>
-    <span>Bioinformatics Engineer / Bioinformatics Analyst</span>
+    <span>Bioinformatics Engineer / Analyst</span>
   </footer>
 </body>
 </html>

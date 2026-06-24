@@ -5,9 +5,50 @@
   const navMenu = document.getElementById("nav-menu");
   const scrollProgress = document.getElementById("scroll-progress");
   const themeToggle = document.getElementById("theme-toggle");
+  const skipLink = document.querySelector(".skip-link");
+  const sessionLoader = document.getElementById("session-loader");
   const themeColorMeta = document.querySelector("meta[name='theme-color']");
   const themeQuery = window.matchMedia("(prefers-color-scheme: dark)");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const parallaxQuery = window.matchMedia("(min-width: 700px)");
+
+  if (sessionLoader) {
+    let hasSeenLoader = false;
+    let loaderClosed = false;
+
+    try {
+      hasSeenLoader = sessionStorage.getItem("portfolio-loader-seen") === "1";
+    } catch (error) {
+      hasSeenLoader = true;
+    }
+
+    const closeLoader = () => {
+      if (loaderClosed) return;
+      loaderClosed = true;
+
+      try {
+        sessionStorage.setItem("portfolio-loader-seen", "1");
+      } catch (error) {
+        // Storage can fail in private modes, but the page should keep moving.
+      }
+
+      document.documentElement.dataset.loader = "seen";
+      sessionLoader.classList.add("is-done");
+      window.setTimeout(() => sessionLoader.remove(), 380);
+    };
+
+    if (hasSeenLoader) {
+      sessionLoader.remove();
+    } else {
+      window.setTimeout(closeLoader, 820);
+      window.addEventListener("load", () => window.setTimeout(closeLoader, 120), { once: true });
+    }
+  }
+
+  if (skipLink) {
+    skipLink.addEventListener("focus", () => skipLink.classList.add("is-visible"));
+    skipLink.addEventListener("blur", () => skipLink.classList.remove("is-visible"));
+  }
 
   const setTheme = (theme, persist = false) => {
     document.documentElement.dataset.theme = theme;
@@ -120,9 +161,6 @@
     if (topbar) topbar.classList.toggle("is-scrolled", scrollTop > 10);
   };
 
-  window.addEventListener("scroll", updateScroll, { passive: true });
-  updateScroll();
-
   const revealItems = Array.from(document.querySelectorAll(".reveal"));
   const markVisibleRevealItems = () => {
     revealItems.forEach((item) => {
@@ -150,8 +188,6 @@
     revealItems.forEach((item) => revealObserver.observe(item));
   }
 
-  window.addEventListener("scroll", markVisibleRevealItems, { passive: true });
-  window.addEventListener("resize", markVisibleRevealItems);
   window.setTimeout(markVisibleRevealItems, 250);
 
   const sections = Array.from(document.querySelectorAll("main section[id]"));
@@ -173,14 +209,12 @@
     });
   };
 
-  window.addEventListener("scroll", updateActiveNav, { passive: true });
-  updateActiveNav();
-
   const parallaxLayers = Array.from(document.querySelectorAll(".parallax-layer"));
   const workImages = Array.from(document.querySelectorAll(".work-image"));
-  let ticking = false;
 
   const updateParallax = () => {
+    if (reduceMotion) return;
+
     const scrollTop = window.scrollY || document.documentElement.scrollTop;
 
     parallaxLayers.forEach((layer) => {
@@ -188,26 +222,40 @@
       layer.style.setProperty("--parallax-y", `${scrollTop * speed}px`);
     });
 
-    workImages.forEach((image) => {
+    if (!parallaxQuery.matches) {
+      workImages.forEach((image) => image.style.removeProperty("--image-lift"));
+      return;
+    }
+
+    const viewportCenter = window.innerHeight / 2;
+    const imageLifts = workImages.map((image) => {
       const rect = image.getBoundingClientRect();
-      const viewportCenter = window.innerHeight / 2;
       const distance = rect.top + rect.height / 2 - viewportCenter;
-      const lift = Math.max(Math.min(distance * -0.035, 18), -18);
-      image.style.setProperty("--image-lift", `${lift}px`);
+      return [image, Math.max(Math.min(distance * -0.035, 18), -18)];
     });
 
-    ticking = false;
+    imageLifts.forEach(([image, lift]) => {
+      image.style.setProperty("--image-lift", `${lift}px`);
+    });
   };
 
-  const requestParallax = () => {
-    if (ticking) return;
-    window.requestAnimationFrame(updateParallax);
-    ticking = true;
+  let scrollTicking = false;
+
+  const updateScrollFrame = () => {
+    updateScroll();
+    updateActiveNav();
+    updateParallax();
+    markVisibleRevealItems();
+    scrollTicking = false;
   };
 
-  if (!reduceMotion && (parallaxLayers.length || workImages.length)) {
-    window.addEventListener("scroll", requestParallax, { passive: true });
-    window.addEventListener("resize", requestParallax);
-    requestParallax();
-  }
+  const requestScrollFrame = () => {
+    if (scrollTicking) return;
+    window.requestAnimationFrame(updateScrollFrame);
+    scrollTicking = true;
+  };
+
+  window.addEventListener("scroll", requestScrollFrame, { passive: true });
+  window.addEventListener("resize", requestScrollFrame);
+  updateScrollFrame();
 })();
