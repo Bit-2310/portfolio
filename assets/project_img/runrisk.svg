@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" role="img" aria-labelledby="title desc">
+  <title id="title">nf-core rnaseq run-risk workflow preview</title>
+  <desc id="desc">A designed pipeline telemetry board showing nf-core rnaseq traces parsed into features, models, and a risk report.</desc>
+  <rect width="1200" height="780" fill="#101412"/>
+  <g opacity=".22" stroke="#d8e7da" stroke-width="1">
+    <path d="M0 80h1200M0 160h1200M0 240h1200M0 320h1200M0 400h1200M0 480h1200M0 560h1200M0 640h1200M0 720h1200"/>
+    <path d="M80 0v780M160 0v780M240 0v780M320 0v780M400 0v780M480 0v780M560 0v780M640 0v780M720 0v780M800 0v780M880 0v780M960 0v780M1040 0v780M1120 0v780"/>
+  </g>
+  <rect x="54" y="54" width="1092" height="672" rx="28" fill="#f9f5ea" stroke="#d8d0bf" stroke-width="3"/>
+  <text x="92" y="118" fill="#25312c" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" font-weight="700">nf-core/rnaseq run-risk</text>
+  <text x="92" y="154" fill="#617066" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18">Nextflow telemetry -> parsed features -> interpretable risk report</text>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <rect x="92" y="218" width="230" height="150" rx="18" fill="#25312c"/>
+    <text x="120" y="268" fill="#f9f5ea" font-size="22" font-weight="700">trace.tsv</text>
+    <text x="120" y="306" fill="#b9c6bd" font-size="17">task counts</text>
+    <text x="120" y="336" fill="#b9c6bd" font-size="17">retries</text>
+
+    <rect x="92" y="420" width="230" height="150" rx="18" fill="#25312c"/>
+    <text x="120" y="470" fill="#f9f5ea" font-size="22" font-weight="700">nextflow.log</text>
+    <text x="120" y="508" fill="#b9c6bd" font-size="17">OOM signatures</text>
+    <text x="120" y="538" fill="#b9c6bd" font-size="17">timeouts</text>
+
+    <rect x="432" y="278" width="255" height="230" rx="22" fill="#2e7d68"/>
+    <text x="466" y="334" fill="#fffdf7" font-size="24" font-weight="700">runrisk parse</text>
+    <text x="466" y="382" fill="#d7f0e7" font-size="17">features.csv</text>
+    <text x="466" y="416" fill="#d7f0e7" font-size="17">labels.csv</text>
+    <text x="466" y="450" fill="#d7f0e7" font-size="17">pressure ratios</text>
+
+    <rect x="790" y="214" width="285" height="360" rx="24" fill="#fffdf7" stroke="#d8d0bf" stroke-width="3"/>
+    <text x="826" y="272" fill="#25312c" font-size="24" font-weight="700">Risk Report</text>
+    <rect x="826" y="318" width="212" height="64" rx="14" fill="#c57a25"/>
+    <text x="858" y="359" fill="#fffdf7" font-size="22" font-weight="700">MED RISK</text>
+    <text x="826" y="436" fill="#617066" font-size="17">failure model</text>
+    <rect x="826" y="454" width="198" height="14" rx="7" fill="#e6ded0"/>
+    <rect x="826" y="454" width="132" height="14" rx="7" fill="#b95648"/>
+    <text x="826" y="512" fill="#617066" font-size="17">resource model</text>
+    <rect x="826" y="530" width="198" height="14" rx="7" fill="#e6ded0"/>
+    <rect x="826" y="530" width="156" height="14" rx="7" fill="#2e7d68"/>
+  </g>
+
+  <g fill="none" stroke="#25312c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M322 293h84"/>
+    <path d="M322 495h84"/>
+    <path d="M406 293c20 0 20 50 44 50"/>
+    <path d="M406 495c20 0 20-48 44-48"/>
+    <path d="M687 393h80"/>
+    <path d="M752 374l24 19-24 19"/>
+  </g>
+
+  <g fill="#b95648">
+    <circle cx="344" cy="293" r="7"/>
+    <circle cx="344" cy="495" r="7"/>
+    <circle cx="710" cy="393" r="7"/>
+  </g>
+</svg>

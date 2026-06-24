@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://bit-2310.github.io/sitemap.xml
+Sitemap: https://bit-2310.github.io/portfolio/sitemap.xml

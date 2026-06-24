@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="620" viewBox="0 0 960 620" role="img" aria-labelledby="title desc">
+  <title id="title">ctDNA KRAS workflow preview</title>
+  <desc id="desc">A portfolio workflow board showing FASTQ quality control, alignment, KRAS pileup extraction, VAF and depth review, and conservative ctDNA interpretation.</desc>
+  <defs>
+    <linearGradient id="paper" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#fbfaf4"/>
+      <stop offset="1" stop-color="#ece7dc"/>
+    </linearGradient>
+    <linearGradient id="inkPanel" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#22241f"/>
+      <stop offset="1" stop-color="#34362e"/>
+    </linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0H0V36" fill="none" stroke="#d8d1c3" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="960" height="620" rx="34" fill="url(#paper)"/>
+  <rect width="960" height="620" rx="34" fill="url(#grid)" opacity="0.5"/>
+  <rect x="34" y="34" width="892" height="552" rx="24" fill="none" stroke="#cdc4b4" stroke-width="2"/>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <text x="66" y="84" fill="#23241f" font-size="27" font-weight="700">ctDNA KRAS workflow</text>
+    <text x="66" y="116" fill="#6c6c63" font-size="15">FASTQ QC to alignment to KRAS pileup to VAF + depth review</text>
+    <text x="754" y="82" fill="#6c6c63" font-size="13" font-weight="700">3 PLASMA TIMEPOINTS</text>
+  </g>
+
+  <g transform="translate(66 154)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <g fill="#23241f">
+      <circle cx="18" cy="32" r="9"/>
+      <circle cx="176" cy="32" r="9"/>
+      <circle cx="334" cy="32" r="9"/>
+      <circle cx="492" cy="32" r="9"/>
+      <circle cx="650" cy="32" r="9"/>
+    </g>
+    <g stroke="#23241f" stroke-width="2" stroke-linecap="round">
+      <path d="M28 32H166"/>
+      <path d="M186 32H324"/>
+      <path d="M344 32H482"/>
+      <path d="M502 32H640"/>
+    </g>
+
+    <g font-size="13" font-weight="700" fill="#23241f">
+      <text x="0" y="76">FASTQ QC</text>
+      <text x="144" y="76">ALIGNMENT</text>
+      <text x="292" y="76">KRAS PILEUP</text>
+      <text x="454" y="76">VAF + DEPTH</text>
+      <text x="608" y="76">READOUT</text>
+    </g>
+    <g font-size="12" fill="#6c6c63">
+      <text x="0" y="99">read quality</text>
+      <text x="144" y="99">BAM review</text>
+      <text x="292" y="99">exon focus</text>
+      <text x="454" y="99">plots</text>
+      <text x="608" y="99">cautious notes</text>
+    </g>
+  </g>
+
+  <g transform="translate(66 284)">
+    <rect width="470" height="238" rx="18" fill="url(#inkPanel)"/>
+    <g stroke="#4c5348" stroke-width="1">
+      <path d="M42 54H424"/>
+      <path d="M42 100H424"/>
+      <path d="M42 146H424"/>
+      <path d="M42 192H424"/>
+      <path d="M96 34V204"/>
+      <path d="M166 34V204"/>
+      <path d="M236 34V204"/>
+      <path d="M306 34V204"/>
+      <path d="M376 34V204"/>
+    </g>
+    <polyline points="42,178 82,168 122,171 162,132 202,127 242,104 282,112 322,74 362,88 402,70" fill="none" stroke="#f7f2e8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="42,204 82,197 122,188 162,181 202,173 242,158 282,152 322,132 362,124 402,111" fill="none" stroke="#9aa79a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="322" cy="74" r="12" fill="#f7f2e8"/>
+    <circle cx="322" cy="74" r="5" fill="#23241f"/>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+      <text x="42" y="232" fill="#f7f2e8" font-size="15" font-weight="700">KRAS exon window: depth trace + allele fraction</text>
+    </g>
+  </g>
+
+  <g transform="translate(566 278)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <rect width="322" height="112" rx="16" fill="#fbfaf4" stroke="#cdc4b4" stroke-width="2"/>
+    <text x="22" y="35" fill="#23241f" font-size="15" font-weight="700">Engineer side</text>
+    <text x="22" y="65" fill="#66695f" font-size="13">QC checkpoints</text>
+    <text x="22" y="88" fill="#66695f" font-size="13">alignment and pileup artifacts</text>
+
+    <rect y="128" width="322" height="112" rx="16" fill="#fbfaf4" stroke="#cdc4b4" stroke-width="2"/>
+    <text x="22" y="163" fill="#23241f" font-size="15" font-weight="700">Analyst side</text>
+    <text x="22" y="193" fill="#66695f" font-size="13">VAF and depth interpretation</text>
+    <text x="22" y="216" fill="#66695f" font-size="13">low-signal caveats</text>
+  </g>
+
+  <g transform="translate(614 166)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <rect width="64" height="64" rx="32" fill="#23241f"/>
+    <rect x="86" width="64" height="64" rx="32" fill="#23241f" opacity="0.72"/>
+    <rect x="172" width="64" height="64" rx="32" fill="#23241f" opacity="0.44"/>
+    <text x="21" y="40" fill="#fbfaf4" font-size="14" font-weight="700">T0</text>
+    <text x="107" y="40" fill="#fbfaf4" font-size="14" font-weight="700">T1</text>
+    <text x="193" y="40" fill="#fbfaf4" font-size="14" font-weight="700">T2</text>
+  </g>
+</svg>
