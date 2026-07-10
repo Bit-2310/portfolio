@@ -75,7 +75,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=portfolio-refine-20260708">
   <script type="importmap">
     {
       "imports": {
@@ -230,6 +230,11 @@ float snoise(vec3 v){
         <p class="overline">Bioinformatics Engineer / Analyst</p>
         <h1 id="hero-title">Omics pipelines that hold up after the <em>first run</em>.</h1>
         <p class="hero-objective">I’m Pranava. I turn messy sequencing projects into runnable pipelines, quality checks, and cautious biological readouts that collaborators can review.</p>
+        <div class="hero-actions" aria-label="Primary actions">
+          <a href="#work" data-analytics-event="view_work" data-analytics-label="hero">Inspect projects</a>
+          <a href="mailto:pxu.bioinfo@gmail.com" data-analytics-event="email_click" data-analytics-label="hero">Email me</a>
+          <a href="assets/Pranava_Upparlapalli_Bioinformatics_Engineer.pdf" download data-analytics-event="download_resume" data-analytics-label="hero_resume">Resume PDF</a>
+        </div>
       </div>
 
       <div class="hero-bottom reveal">
@@ -237,9 +242,9 @@ float snoise(vec3 v){
         <div class="proof-row" aria-label="Featured proof">
           <span>Proof points</span>
           <strong>~1,100 samples</strong>
+          <strong>51 mapped rules</strong>
           <strong>63,689 cells</strong>
           <strong>AUC 0.959</strong>
-          <strong>Engineer + analyst</strong>
         </div>
       </div>
     </section>
@@ -248,7 +253,9 @@ float snoise(vec3 v){
       <p class="reveal">Evidence in:</p>
       <div class="proof-track reveal">
         <span>RNA-seq/TWAS on SLURM</span>
+        <span>OpenVax Nextflow port</span>
         <span>Python reporting</span>
+        <span>Docker mini-runtime validation</span>
         <span>Nextflow failure triage</span>
         <span>Single-cell annotation</span>
         <span>Visium review</span>
@@ -412,6 +419,32 @@ float snoise(vec3 v){
 
         <article class="work-item reveal">
           <span class="work-index">02</span>
+          <div class="work-image workflow-image">
+            <img src="assets/project_img/openvax-v12-clear-workflow.png" alt="OpenVax Nextflow v1.2 workflow diagram">
+          </div>
+          <div class="work-copy">
+            <span>Nextflow port / workflow engineering</span>
+            <h3>OpenVax Nextflow Port</h3>
+            <time class="project-date" datetime="2026-07">Jul 2026</time>
+            <p>Ported the public OpenVax neoantigen vaccine pipeline shape from Snakemake into a Nextflow DSL2 implementation, keeping the first pass close to the original command logic before modernization.</p>
+            <ul class="evidence-tags" aria-label="OpenVax Nextflow evidence">
+              <li>51/51 rules mapped</li>
+              <li>Docker image</li>
+              <li>Patient manifests</li>
+              <li>Mini runtime</li>
+            </ul>
+            <dl>
+              <div><dt>Proof</dt><dd>Connected faithful_port workflow, startup validation, run metadata, reports, and manifests</dd></div>
+              <div><dt>Runtime</dt><dd>Two-patient Docker mini run with 106 succeeded Nextflow tasks</dd></div>
+              <div><dt>Boundary</dt><dd>Rule-level parity and local Docker validation, not clinical or cloud runtime validation</dd></div>
+            </dl>
+            <p class="project-reflection">The useful part was keeping the biological logic conservative while making execution, resources, and outputs easier to review.</p>
+            <a href="https://github.com/Bit-2310/neoantigen-vaccine-pipeline-scalable" target="_blank" rel="noopener noreferrer" data-analytics-event="project_outbound" data-analytics-label="openvax_nextflow">Open repository</a>
+          </div>
+        </article>
+
+        <article class="work-item reveal">
+          <span class="work-index">03</span>
           <div class="work-image">
             <img src="assets/project_img/spatial-transcriptomics.png" alt="Spatial transcriptomics workflow preview">
           </div>
@@ -437,7 +470,7 @@ float snoise(vec3 v){
         </article>
 
         <article class="work-item reveal">
-          <span class="work-index">03</span>
+          <span class="work-index">04</span>
           <div class="work-image">
             <img src="assets/project_img/tinyvariant.webp" alt="TinyVariant benchmark preview">
           </div>
@@ -463,7 +496,7 @@ float snoise(vec3 v){
         </article>
 
         <article class="work-item compact reveal">
-          <span class="work-index">04</span>
+          <span class="work-index">05</span>
           <div class="work-image">
             <img src="assets/project_img/crc-tme.webp" alt="Colorectal cancer single-cell analysis preview">
           </div>
@@ -479,27 +512,6 @@ float snoise(vec3 v){
             </ul>
             <p class="project-reflection">With more time, I would make the annotation step less manual and keep intermediate tables beside the figures.</p>
             <a href="https://github.com/Bit-2310/colorectal-singlecell-rnaseq-pipeline" target="_blank" rel="noopener noreferrer" data-analytics-event="project_outbound" data-analytics-label="crc_singlecell">Open repository</a>
-          </div>
-        </article>
-
-        <article class="work-item compact reveal">
-          <span class="work-index">05</span>
-          <div class="work-image">
-            <img src="assets/project_img/ctdna-kras.svg" alt="ctDNA KRAS analysis preview">
-          </div>
-          <div class="work-copy">
-            <span>Variant review</span>
-            <h3>ctDNA KRAS workflow</h3>
-            <time class="project-date" datetime="2025-11">Nov 2025</time>
-            <p>Built a KRAS ctDNA notebook set for one selected patient case, reporting depth, alt counts, VAF, and visual summaries across three plasma timepoints.</p>
-            <ul class="evidence-tags" aria-label="ctDNA KRAS evidence">
-              <li>FASTQ QC</li>
-              <li>KRAS pileup</li>
-              <li>VAF + depth</li>
-              <li>Conservative readout</li>
-            </ul>
-            <p class="project-reflection">The next improvement would be clearer confidence thresholds so low-frequency signal is easier to explain without overcalling it.</p>
-            <a href="https://github.com/Bit-2310/gtm_ctdna_takehome" target="_blank" rel="noopener noreferrer" data-analytics-event="project_outbound" data-analytics-label="ctdna_kras">Open repository</a>
           </div>
         </article>
       </div>
@@ -539,6 +551,18 @@ float snoise(vec3 v){
             <strong>CORE-seq</strong>
             <time class="project-date" datetime="2025-09">Sep 2025</time>
             <small>Nucleotide storage, ML preprocessing</small>
+          </a>
+          <a href="https://github.com/Bit-2310/SeqOps" target="_blank" rel="noopener noreferrer" data-analytics-event="project_outbound" data-analytics-label="seqops">
+            <span>Genomics data ops</span>
+            <strong>SeqOps</strong>
+            <time class="project-date" datetime="2026-06">Jun 2026</time>
+            <small>Scanner, index-readiness checks, dry-run recommendations</small>
+          </a>
+          <a href="https://github.com/Bit-2310/gtm_ctdna_takehome" target="_blank" rel="noopener noreferrer" data-analytics-event="project_outbound" data-analytics-label="ctdna_kras_archive">
+            <span>Variant review</span>
+            <strong>ctDNA KRAS workflow</strong>
+            <time class="project-date" datetime="2025-11">Nov 2025</time>
+            <small>Depth, alt counts, VAF summaries, conservative readout</small>
           </a>
           <div>
             <span>Docking study</span>

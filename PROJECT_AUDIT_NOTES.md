@@ -42,6 +42,27 @@ Best portfolio language:
 Avoid:
 > Large cohort biological discovery engine.
 
+## OpenVax Nextflow Port
+
+Public positioning: a faithful first-pass Nextflow DSL2 port of the public OpenVax neoantigen vaccine pipeline, with Docker-ready local validation and patient-keyed outputs.
+
+Evidence reviewed:
+- `README.md`, `TODO.md`, `main.nf`, `workflows/faithful_port.nf`, process modules, profile config, Docker/container docs
+- `docs/faithful_port_completion_report.md`, `docs/v1_deep_dive_audit.md`, `docs/v1.2_local_validation.md`, `docs/benchmark_mapping.md`
+- Local repo metadata and GitHub remote
+
+Critical read:
+- Strong pipeline engineering evidence: all `51 / 51` source Snakemake rules are mapped to Nextflow implementation paths, the connected `faithful_port` workflow exists, and outputs are patient-isolated.
+- v1.2 local Docker validation is the honest public milestone: published compatibility image, startup checks, resource labels, run metadata, output index, patient manifests, Nextflow trace/report outputs.
+- The two-patient Docker mini runtime passed with `106` succeeded tasks and created Vaxrank reports/QC summaries for `mini` and `mini2`.
+- Claims must stay inside rule-level parity plus local Docker mini-runtime validation. HPC, AWS Batch, Google Batch, larger cohorts, and clinical use are still not runtime-validated.
+
+Best portfolio language:
+> Ported the public OpenVax pipeline shape from Snakemake into Nextflow DSL2, with 51/51 source rules mapped, patient-keyed outputs, run metadata, manifests, and a two-patient Docker mini runtime.
+
+Avoid:
+> Clinically validated neoantigen vaccine pipeline or fully cloud-validated production workflow.
+
 ## Colorectal Cancer TME Single-Cell Analysis
 
 Public positioning: reproducible Scanpy/scVI single-cell analysis with visual outputs.
@@ -83,6 +104,25 @@ Best portfolio language:
 
 Avoid:
 > Neural model outperformed classical ML.
+
+## SeqOps
+
+Public positioning: a lightweight genomics data-operations CLI for scanning standard sequencing files, checking index readiness, and generating dry-run recommendations.
+
+Evidence reviewed:
+- `README.md`, `CHANGELOG.md`, `src/seqops/scanner.py`, `src/seqops/recommendations.py`, `src/seqops/report.py`
+- `tests/test_recommendations.py`, `tests/test_realistic_dataset_generator.py`, realistic dataset evaluation docs
+
+Critical read:
+- Good supporting project for operational bioinformatics tooling: FASTA/FASTQ/BAM/CRAM/VCF/VCF.gz detection, index-readiness checks, TSV export, safely quoted dry-run recommendation strings.
+- v0.2 validation is synthetic/public-safe: classification accuracy `21/21`, index dependency accuracy `21/21`, recommendation accuracy `12/12`, and `69` tests passed in project docs.
+- Public copy should emphasize dry-run recommendations and local evaluation. Do not imply it modifies genomic files, replaces samtools/bgzip/tabix, or handles clinical data.
+
+Best portfolio language:
+> Built a dry-run genomics data-operations CLI that scans sequencing files, evaluates index readiness, and writes explainable recommendations without modifying data.
+
+Avoid:
+> Clinical genomics data manager or replacement for established genomics tools.
 
 ## ctDNA KRAS Variant Analysis
 
