@@ -1,624 +1,837 @@
-<!DOCTYPE html>
+<!doctype html>
+
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pranava Upparlapalli | Bioinformatics Engineer / Analyst</title>
-  <meta name="description" content="Pranava Upparlapalli is a Bioinformatics Engineer / Analyst who builds reliable NGS pipelines and interprets RNA-seq, TWAS, single-cell, spatial, ctDNA, and ML benchmark results.">
-  <meta name="keywords" content="Pranava Upparlapalli, Bioinformatics Engineer, Bioinformatics Analyst, Computational Biology, Nextflow, RNA-seq, scRNA-seq, Spatial Transcriptomics, Python, R, SLURM">
-  <meta name="author" content="Pranava Upparlapalli">
-  <meta name="robots" content="index,follow">
-  <meta name="ga4-measurement-id" content="G-EK911H0RT5">
-  <meta name="theme-color" content="#e8e8e5">
-  <link rel="canonical" href="https://bit-2310.github.io/portfolio/">
-  <link rel="icon" href="assets/icons/favicon.webp" type="image/webp">
-
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Pranava Upparlapalli | Bioinformatics Engineer / Analyst">
-  <meta property="og:description" content="Bioinformatics engineering and analysis portfolio with runnable projects, inspectable evidence, and careful scientific interpretation.">
-  <meta property="og:url" content="https://bit-2310.github.io/portfolio/">
-  <meta property="og:image" content="https://bit-2310.github.io/portfolio/assets/project_img/spatial-transcriptomics.png">
-  <meta name="twitter:card" content="summary_large_image">
-
-  <script>
-    document.documentElement.classList.add("js");
-    const savedTheme = localStorage.getItem("portfolio-theme");
-    let loaderSeen = false;
-    try {
-      loaderSeen = sessionStorage.getItem("portfolio-loader-seen") === "1";
-    } catch (error) {
-      loaderSeen = true;
-    }
-    const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const initialTheme = savedTheme || (systemDark ? "dark" : "light");
-    document.documentElement.dataset.theme = initialTheme;
-    document.documentElement.dataset.loader = loaderSeen ? "seen" : "new";
-    document.documentElement.style.colorScheme = initialTheme;
-  </script>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Pranava Upparlapalli",
-    "jobTitle": "Bioinformatics Engineer / Analyst",
-    "url": "https://bit-2310.github.io/portfolio/",
-    "email": "mailto:pxu.bioinfo@gmail.com",
-    "telephone": "+1-945-527-5490",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Leesburg",
-      "addressRegion": "VA",
-      "addressCountry": "US"
-    },
-    "sameAs": [
-      "https://github.com/Bit-2310",
-      "https://linkedin.com/in/pranava-upparlapalli"
-    ],
-    "alumniOf": [
-      {"@type": "CollegeOrUniversity", "name": "University of Texas at Dallas"},
-      {"@type": "CollegeOrUniversity", "name": "Sri Venkateshwara University"}
-    ],
-    "knowsAbout": [
-      "Bioinformatics",
-      "Nextflow",
-      "RNA-seq",
-      "Single-cell RNA-seq",
-      "Spatial transcriptomics",
-      "SLURM HPC",
-      "Python",
-      "R"
-    ]
-  }
-  </script>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=portfolio-refine-20260708">
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://unpkg.com/three@0.181.0/build/three.module.js",
-        "three/addons/": "https://unpkg.com/three@0.181.0/examples/jsm/"
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <title>
+      Pranava Upparlapalli — Bioinformatics &amp; Scientific Software
+    </title>
+    <meta
+      content="Pranava Upparlapalli builds bioinformatics workflows and scientific software. Explore Nextflow engineering, spatial and single-cell analysis, and evidence-led research."
+      name="description"
+    />
+    <meta content="#f3f2e9" name="theme-color" />
+    <meta content="G-EK911H0RT5" name="ga4-measurement-id" />
+    <link href="https://bit-2310.github.io/portfolio/" rel="canonical" />
+    <link href="assets/icons/favicon.webp" rel="icon" type="image/webp" />
+    <meta content="website" property="og:type" />
+    <meta
+      content="Pranava Upparlapalli — Bioinformatics &amp; Scientific Software"
+      property="og:title"
+    />
+    <meta
+      content="From biological data to inspectable workflows. Selected engineering and computational biology projects."
+      property="og:description"
+    />
+    <meta content="https://bit-2310.github.io/portfolio/" property="og:url" />
+    <meta
+      content="https://bit-2310.github.io/portfolio/assets/icons/profile.webp"
+      property="og:image"
+    />
+    <meta content="summary" name="twitter:card" />
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link href="styles.css?v=20260927" rel="stylesheet" />
+    <script defer="" src="main.js?v=20260927"></script>
+    <script defer="" src="analytics.js"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Pranava Upparlapalli",
+        "url": "https://bit-2310.github.io/portfolio/",
+        "email": "mailto:pxu.bioinfo@gmail.com",
+        "sameAs": [
+          "https://github.com/Bit-2310",
+          "https://www.linkedin.com/in/pranava-upparlapalli/"
+        ],
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "University of Texas at Dallas"
+        },
+        "knowsAbout": [
+          "Bioinformatics",
+          "Nextflow",
+          "RNA-seq",
+          "Scientific software",
+          "Spatial transcriptomics"
+        ]
       }
-    }
-  </script>
-  <script>
-    const noise = `
-// Simplex 3D Noise
-// by Ian McEwan, Stefan Gustavson (https://github.com/stegu/webgl-noise)
-//
-vec4 permute(vec4 x){return mod(((x*34.0)+1.0)*x, 289.0);}
-vec4 taylorInvSqrt(vec4 r){return 1.79284291400159 - 0.85373472095314 * r;}
-
-float snoise(vec3 v){
-  const vec2  C = vec2(1.0/6.0, 1.0/3.0) ;
-  const vec4  D = vec4(0.0, 0.5, 1.0, 2.0);
-
-// First corner
-  vec3 i  = floor(v + dot(v, C.yyy) );
-  vec3 x0 =   v - i + dot(i, C.xxx) ;
-
-// Other corners
-  vec3 g = step(x0.yzx, x0.xyz);
-  vec3 l = 1.0 - g;
-  vec3 i1 = min( g.xyz, l.zxy );
-  vec3 i2 = max( g.xyz, l.zxy );
-
-  //  x0 = x0 - 0. + 0.0 * C
-  vec3 x1 = x0 - i1 + 1.0 * C.xxx;
-  vec3 x2 = x0 - i2 + 2.0 * C.xxx;
-  vec3 x3 = x0 - 1. + 3.0 * C.xxx;
-
-// Permutations
-  i = mod(i, 289.0 );
-  vec4 p = permute( permute( permute(
-             i.z + vec4(0.0, i1.z, i2.z, 1.0 ))
-           + i.y + vec4(0.0, i1.y, i2.y, 1.0 ))
-           + i.x + vec4(0.0, i1.x, i2.x, 1.0 ));
-
-// Gradients
-// ( N*N points uniformly over a square, mapped onto an octahedron.)
-  float n_ = 1.0/7.0; // N=7
-  vec3  ns = n_ * D.wyz - D.xzx;
-
-  vec4 j = p - 49.0 * floor(p * ns.z *ns.z);  //  mod(p,N*N)
-
-  vec4 x_ = floor(j * ns.z);
-  vec4 y_ = floor(j - 7.0 * x_ );    // mod(j,N)
-
-  vec4 x = x_ *ns.x + ns.yyyy;
-  vec4 y = y_ *ns.x + ns.yyyy;
-  vec4 h = 1.0 - abs(x) - abs(y);
-
-  vec4 b0 = vec4( x.xy, y.xy );
-  vec4 b1 = vec4( x.zw, y.zw );
-
-  vec4 s0 = floor(b0)*2.0 + 1.0;
-  vec4 s1 = floor(b1)*2.0 + 1.0;
-  vec4 sh = -step(h, vec4(0.0));
-
-  vec4 a0 = b0.xzyw + s0.xzyw*sh.xxyy ;
-  vec4 a1 = b1.xzyw + s1.xzyw*sh.zzww ;
-
-  vec3 p0 = vec3(a0.xy,h.x);
-  vec3 p1 = vec3(a0.zw,h.y);
-  vec3 p2 = vec3(a1.xy,h.z);
-  vec3 p3 = vec3(a1.zw,h.w);
-
-//Normalise gradients
-  vec4 norm = taylorInvSqrt(vec4(dot(p0,p0), dot(p1,p1), dot(p2, p2), dot(p3,p3)));
-  p0 *= norm.x;
-  p1 *= norm.y;
-  p2 *= norm.z;
-  p3 *= norm.w;
-
-// Mix final noise value
-  vec4 m = max(0.6 - vec4(dot(x0,x0), dot(x1,x1), dot(x2,x2), dot(x3,x3)), 0.0);
-  m = m * m;
-  return 42.0 * dot( m*m, vec4( dot(p0,x0), dot(p1,x1),
-                                dot(p2,x2), dot(p3,x3) ) );
-}
-    `;
-    window.helixNoise = noise;
-  </script>
-  <script src="main.js?v=parallax-dna-20260623" defer></script>
-  <script src="helix-scene.js?v=white-binary-helix-20260623" type="module"></script>
-  <script src="analytics.js" defer></script>
-</head>
-
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <div class="session-loader" id="session-loader" role="status" aria-live="polite" aria-label="Loading portfolio">
-    <div class="loader-mark" aria-hidden="true">PU</div>
-    <p>Loading portfolio</p>
-  </div>
-  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
-
-  <header class="site-nav" id="topbar">
-    <a class="wordmark" href="#home" aria-label="Pranava Upparlapalli home">Pranava <em>Upparlapalli</em></a>
-
-    <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
-      <span></span>
-      <span></span>
-    </button>
-
-    <nav class="nav-menu" id="nav-menu" aria-label="Primary navigation">
-      <a href="#work">Work</a>
-      <a href="#fit">Fit</a>
-      <a href="#method">Method</a>
-      <a href="#stack">Stack</a>
-      <a href="#contact">Contact</a>
-      <a href="assets/Pranava_Upparlapalli_Bioinformatics_Engineer.pdf" download data-analytics-event="download_resume" data-analytics-label="nav_resume">Resume</a>
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
-        <span class="theme-toggle-icon" aria-hidden="true"></span>
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header wrap">
+      <a aria-label="Pranava Upparlapalli, home" class="wordmark" href="#home"
+        ><span class="monogram">pu<span>.</span></span
+        ><span>PRANAVA<br />UPPARLAPALLI</span></a
+      >
+      <button
+        aria-controls="navigation"
+        aria-expanded="false"
+        class="menu-toggle"
+        hidden=""
+      >
+        Menu <span aria-hidden="true">+</span>
       </button>
-    </nav>
-  </header>
-
-  <main id="main">
-    <section class="hero" id="home" aria-labelledby="hero-title">
-      <canvas class="hero-helix parallax-layer" id="hero-helix" data-parallax-speed="0.055" aria-hidden="true"></canvas>
-      <div class="hero-dna parallax-layer" data-parallax-speed="0.08" aria-hidden="true">
-        <svg viewBox="0 0 900 1200" role="img" aria-hidden="true" focusable="false">
-          <defs>
-            <filter id="soft-dna" x="-20%" y="-20%" width="140%" height="140%">
-              <feGaussianBlur in="SourceGraphic" stdDeviation="1.4"></feGaussianBlur>
-            </filter>
-          </defs>
-          <g filter="url(#soft-dna)" fill="none" stroke-linecap="round">
-            <path class="dna-back" d="M622 -60 C390 110 386 280 585 450 C786 622 760 804 506 994 C392 1078 336 1160 332 1260"></path>
-            <path class="dna-front" d="M310 -70 C558 112 560 278 360 456 C150 642 188 828 444 1000 C556 1074 608 1168 608 1260"></path>
-            <g class="dna-rungs">
-              <path d="M382 92 L542 92"></path>
-              <path d="M318 188 L604 188"></path>
-              <path d="M310 296 L602 296"></path>
-              <path d="M368 408 L538 408"></path>
-              <path d="M292 520 L620 520"></path>
-              <path d="M242 642 L676 642"></path>
-              <path d="M286 770 L630 770"></path>
-              <path d="M390 906 L520 906"></path>
-              <path d="M338 1030 L574 1030"></path>
-              <path d="M314 1140 L596 1140"></path>
+      <nav aria-label="Main navigation" id="navigation">
+        <a href="#work">Selected work</a><a href="#experience">Experience</a
+        ><a href="#about">About</a
+        ><a class="nav-contact" href="#contact"
+          >Let’s connect <span aria-hidden="true">↗</span></a
+        >
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+      <section aria-labelledby="hero-title" class="hero wrap" id="home">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="status-dot"></span> BIOINFORMATICS / SCIENTIFIC
+            SOFTWARE
+          </p>
+          <h1 id="hero-title">
+            Nextflow workflows.<br />Transcriptomics.<br /><em
+              >From data to insight.</em
+            >
+          </h1>
+          <p class="hero-intro">
+            I’m Pranava Upparlapalli, a bioinformatics engineer and analyst. I
+            build Nextflow pipelines and Python/R tools for RNA-seq,
+            single-cell, and spatial analysis—with clear QC, documented methods,
+            and inspectable results.
+          </p>
+          <div class="actions">
+            <a class="button primary" href="#work"
+              >Explore my work <span aria-hidden="true">↓</span></a
+            ><a
+              class="text-link"
+              download=""
+              href="assets/Pranava_Upparlapalli_Bioinformatics_Engineer.pdf"
+              >Engineering CV <span aria-hidden="true">↗</span></a
+            >
+          </div>
+          <p class="hero-location">
+            Hyderabad, India <span>•</span> M.S., Bioinformatics &amp;
+            Computational Biology
+          </p>
+        </div>
+        <figure class="hero-figure">
+          <div class="figure-top mono">
+            <span>FIELD NOTES / 001</span><span>SEQUENCE → SIGNAL</span>
+          </div>
+          <svg
+            aria-labelledby="sequence-title sequence-desc"
+            class="sequence-art"
+            role="img"
+            viewbox="0 0 460 440"
+          >
+            <title id="sequence-title">
+              From sequences to an inspectable analysis
+            </title>
+            <desc id="sequence-desc">
+              An illustrative double helix connects to a workflow and a cluster
+              of data points. This is a conceptual drawing, not experimental
+              data.
+            </desc>
+            <defs>
+              <pattern
+                height="23"
+                id="grid"
+                patternunits="userSpaceOnUse"
+                width="23"
+              >
+                <path
+                  d="M 23 0 L 0 0 0 23"
+                  fill="none"
+                  stroke="#244d3f"
+                  stroke-opacity=".09"
+                ></path>
+              </pattern>
+            </defs>
+            <rect fill="url(#grid)" height="440" width="460"></rect>
+            <g class="helix" fill="none" stroke-width="2">
+              <path
+                d="M180.00 42 L179.86 44 L179.44 46 L178.74 48 L177.76 50 L176.52 52 L175.02 54 L173.26 56 L171.26 58 L169.03 60 L166.59 62 L163.94 64 L161.10 66 L158.09 68 L154.93 70 L151.64 72 L148.22 74 L144.72 76 L141.14 78 L137.50 80 L133.84 82 L130.16 84 L126.50 86 L122.86 88 L119.28 90 L115.78 92 L112.36 94 L109.07 96 L105.91 98 L102.90 100 L100.06 102 L97.41 104 L94.97 106 L92.74 108 L90.74 110 L88.98 112 L87.48 114 L86.24 116 L85.26 118 L84.56 120 L84.14 122 L84.00 124 L84.14 126 L84.56 128 L85.26 130 L86.24 132 L87.48 134 L88.98 136 L90.74 138 L92.74 140 L94.97 142 L97.41 144 L100.06 146 L102.90 148 L105.91 150 L109.07 152 L112.36 154 L115.78 156 L119.28 158 L122.86 160 L126.50 162 L130.16 164 L133.84 166 L137.50 168 L141.14 170 L144.72 172 L148.22 174 L151.64 176 L154.93 178 L158.09 180 L161.10 182 L163.94 184 L166.59 186 L169.03 188 L171.26 190 L173.26 192 L175.02 194 L176.52 196 L177.76 198 L178.74 200 L179.44 202 L179.86 204 L180.00 206 L179.86 208 L179.44 210 L178.74 212 L177.76 214 L176.52 216 L175.02 218 L173.26 220 L171.26 222 L169.03 224 L166.59 226 L163.94 228 L161.10 230 L158.09 232 L154.93 234 L151.64 236 L148.22 238 L144.72 240 L141.14 242 L137.50 244 L133.84 246 L130.16 248 L126.50 250 L122.86 252 L119.28 254 L115.78 256 L112.36 258 L109.07 260 L105.91 262 L102.90 264 L100.06 266 L97.41 268 L94.97 270 L92.74 272 L90.74 274 L88.98 276 L87.48 278 L86.24 280 L85.26 282 L84.56 284 L84.14 286 L84.00 288 L84.14 290 L84.56 292 L85.26 294 L86.24 296 L87.48 298 L88.98 300 L90.74 302 L92.74 304 L94.97 306 L97.41 308 L100.06 310 L102.90 312 L105.91 314 L109.07 316 L112.36 318 L115.78 320 L119.28 322 L122.86 324 L126.50 326 L130.16 328 L133.84 330 L137.50 332 L141.14 334 L144.72 336 L148.22 338 L151.64 340 L154.93 342 L158.09 344 L161.10 346 L163.94 348 L166.59 350 L169.03 352 L171.26 354 L173.26 356 L175.02 358 L176.52 360 L177.76 362 L178.74 364 L179.44 366 L179.86 368 L180.00 370 L179.86 372 L179.44 374 L178.74 376 L177.76 378 L176.52 380 L175.02 382 L173.26 384 L171.26 386 L169.03 388 L166.59 390 L163.94 392 L161.10 394 L158.09 396 L154.93 398"
+                stroke="#214f40"
+              ></path>
+              <path
+                d="M84.00 42 L84.14 44 L84.56 46 L85.26 48 L86.24 50 L87.48 52 L88.98 54 L90.74 56 L92.74 58 L94.97 60 L97.41 62 L100.06 64 L102.90 66 L105.91 68 L109.07 70 L112.36 72 L115.78 74 L119.28 76 L122.86 78 L126.50 80 L130.16 82 L133.84 84 L137.50 86 L141.14 88 L144.72 90 L148.22 92 L151.64 94 L154.93 96 L158.09 98 L161.10 100 L163.94 102 L166.59 104 L169.03 106 L171.26 108 L173.26 110 L175.02 112 L176.52 114 L177.76 116 L178.74 118 L179.44 120 L179.86 122 L180.00 124 L179.86 126 L179.44 128 L178.74 130 L177.76 132 L176.52 134 L175.02 136 L173.26 138 L171.26 140 L169.03 142 L166.59 144 L163.94 146 L161.10 148 L158.09 150 L154.93 152 L151.64 154 L148.22 156 L144.72 158 L141.14 160 L137.50 162 L133.84 164 L130.16 166 L126.50 168 L122.86 170 L119.28 172 L115.78 174 L112.36 176 L109.07 178 L105.91 180 L102.90 182 L100.06 184 L97.41 186 L94.97 188 L92.74 190 L90.74 192 L88.98 194 L87.48 196 L86.24 198 L85.26 200 L84.56 202 L84.14 204 L84.00 206 L84.14 208 L84.56 210 L85.26 212 L86.24 214 L87.48 216 L88.98 218 L90.74 220 L92.74 222 L94.97 224 L97.41 226 L100.06 228 L102.90 230 L105.91 232 L109.07 234 L112.36 236 L115.78 238 L119.28 240 L122.86 242 L126.50 244 L130.16 246 L133.84 248 L137.50 250 L141.14 252 L144.72 254 L148.22 256 L151.64 258 L154.93 260 L158.09 262 L161.10 264 L163.94 266 L166.59 268 L169.03 270 L171.26 272 L173.26 274 L175.02 276 L176.52 278 L177.76 280 L178.74 282 L179.44 284 L179.86 286 L180.00 288 L179.86 290 L179.44 292 L178.74 294 L177.76 296 L176.52 298 L175.02 300 L173.26 302 L171.26 304 L169.03 306 L166.59 308 L163.94 310 L161.10 312 L158.09 314 L154.93 316 L151.64 318 L148.22 320 L144.72 322 L141.14 324 L137.50 326 L133.84 328 L130.16 330 L126.50 332 L122.86 334 L119.28 336 L115.78 338 L112.36 340 L109.07 342 L105.91 344 L102.90 346 L100.06 348 L97.41 350 L94.97 352 L92.74 354 L90.74 356 L88.98 358 L87.48 360 L86.24 362 L85.26 364 L84.56 366 L84.14 368 L84.00 370 L84.14 372 L84.56 374 L85.26 376 L86.24 378 L87.48 380 L88.98 382 L90.74 384 L92.74 386 L94.97 388 L97.41 390 L100.06 392 L102.90 394 L105.91 396 L109.07 398"
+                stroke="#ad6548"
+              ></path>
+              <path
+                d="M180.00 42H84.00 M171.26 58H92.74 M148.22 74H115.78 M119.28 90H144.72 M94.97 106H169.03 M84.14 122H179.86 M90.74 138H173.26 M112.36 154H151.64 M141.14 170H122.86 M166.59 186H97.41 M179.44 202H84.56 M175.02 218H88.98 M154.93 234H109.07 M126.50 250H137.50 M100.06 266H163.94 M85.26 282H178.74 M87.48 298H176.52 M105.91 314H158.09 M133.84 330H130.16 M161.10 346H102.90 M177.76 362H86.24 M177.76 378H86.24 M161.10 394H102.90"
+                stroke="#688a77"
+                stroke-width="1.3"
+              ></path>
             </g>
-          </g>
-        </svg>
-      </div>
-
-      <div class="hero-center reveal">
-        <p class="overline">Bioinformatics Engineer / Analyst</p>
-        <h1 id="hero-title">Omics pipelines that hold up after the <em>first run</em>.</h1>
-        <p class="hero-objective">I’m Pranava. I turn messy sequencing projects into runnable pipelines, quality checks, and cautious biological readouts that collaborators can review.</p>
-        <div class="hero-actions" aria-label="Primary actions">
-          <a href="#work" data-analytics-event="view_work" data-analytics-label="hero">Inspect projects</a>
-          <a href="mailto:pxu.bioinfo@gmail.com" data-analytics-event="email_click" data-analytics-label="hero">Email me</a>
-          <a href="assets/Pranava_Upparlapalli_Bioinformatics_Engineer.pdf" download data-analytics-event="download_resume" data-analytics-label="hero_resume">Resume PDF</a>
-        </div>
-      </div>
-
-      <div class="hero-bottom reveal">
-        <p>Looking for roles where I can help teams move from raw sequencing data to checked outputs, clear reports, and well-scoped conclusions.</p>
-        <div class="proof-row" aria-label="Featured proof">
-          <span>Proof points</span>
-          <strong>~1,100 samples</strong>
-          <strong>51 mapped rules</strong>
-          <strong>63,689 cells</strong>
-          <strong>AUC 0.959</strong>
-        </div>
-      </div>
-    </section>
-
-    <section class="proof-marquee" aria-label="Portfolio proof channels">
-      <p class="reveal">Evidence in:</p>
-      <div class="proof-track reveal">
-        <span>RNA-seq/TWAS on SLURM</span>
-        <span>OpenVax Nextflow port</span>
-        <span>Python reporting</span>
-        <span>Docker mini-runtime validation</span>
-        <span>Nextflow failure triage</span>
-        <span>Single-cell annotation</span>
-        <span>Visium review</span>
-        <span>ClinVar benchmarking</span>
-      </div>
-    </section>
-
-    <section class="market-section" id="fit" aria-labelledby="fit-title">
-      <div class="section-intro reveal">
-        <span>What I bring</span>
-        <h2 id="fit-title">I sit between the run log and the biological question.</h2>
-        <p>The work has two sides: did the computation finish cleanly, and does the result support the story being told?</p>
-      </div>
-      <div class="market-grid">
-        <article class="market-card reveal">
-          <span>01</span>
-          <h3>Make runs easier to trust</h3>
-          <p>Ran RNA-seq and TWAS across ~1,100 human brain cortex samples on SLURM, resolved Nextflow memory/input/batch issues, and built Python checks for run status.</p>
-        </article>
-        <article class="market-card reveal">
-          <span>02</span>
-          <h3>Keep interpretation grounded</h3>
-          <p>Across RNA-seq, spatial, single-cell, and ctDNA work, I separate observed signal from what the dataset cannot prove.</p>
-        </article>
-        <article class="market-card reveal">
-          <span>03</span>
-          <h3>Package the handoff</h3>
-          <p>I write reports, dashboards, notebooks, and notes that leave the next person with the method, output, caveats, and next checks.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="meet-section" aria-labelledby="meet-title">
-      <div class="meet-title reveal">
-        <span>Meet</span>
-        <h2 id="meet-title">Pranava</h2>
-      </div>
-      <figure class="portrait-panel reveal">
-        <img src="assets/icons/profile.webp" alt="Pranava Upparlapalli headshot">
-        <figcaption>M.S. Bioinformatics & Computational Biology, UT Dallas.</figcaption>
-      </figure>
-      <div class="meet-copy reveal">
-        <p>My lane is the handoff between computation and biology: get the data moving, check the output, and explain the result plainly.</p>
-        <p>At UT Dallas, I worked on RNA-seq and TWAS runs on SLURM, debugged Nextflow memory/input/batch failures, built Python status checks, and shared findings in reports and project meetings.</p>
-        <p>I am also interested in spatial transcriptomics methods development and PhD study, especially work that makes spatial results easier to validate and explain.</p>
-        <p class="quiet-line">Earlier, I was closer to the bench: RNA-seq library prep, PCR, R/Bash scripts, antimicrobial assays, and SOP-driven microbiology. That background is why I care about both the system and the sample behind it.</p>
-        <div class="meet-actions">
-          <a href="#work" data-analytics-event="view_work">Selected work</a>
-          <a href="mailto:pxu.bioinfo@gmail.com" data-analytics-event="email_click" data-analytics-label="meet">Email</a>
-          <a href="assets/Pranava_Upparlapalli_Bioinformatics_Engineer.pdf" download data-analytics-event="download_resume" data-analytics-label="meet_resume">Resume</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="resume-section" aria-labelledby="resume-title">
-      <div class="section-intro reveal">
-        <span>Experience</span>
-        <h2 id="resume-title">The work history behind the projects.</h2>
-        <p>Condensed resume evidence: HPC execution, R/Python scripting, quality reporting, and biology-facing documentation.</p>
-      </div>
-      <div class="resume-grid">
-        <article class="resume-card reveal">
-          <span>Jan 2025 - May 2025</span>
-          <h3>Bioinformatics Analyst, University of Texas at Dallas</h3>
-          <p>Ran RNA-seq and TWAS across ~1,100 human brain cortex samples on Linux SLURM HPC. Debugged three recurring Nextflow failure modes: memory limits, malformed inputs, and partial batches. Built Python checks with pandas and matplotlib, then communicated findings through reports and project meetings.</p>
-          <ul>
-            <li>RNA-seq / TWAS</li>
-            <li>SLURM HPC</li>
-            <li>Nextflow debugging</li>
-            <li>Python status checks</li>
-          </ul>
-        </article>
-        <article class="resume-card reveal">
-          <span>Jun 2022 - May 2023</span>
-          <h3>Bioinformatics Research Associate, Bharati Vidyapeeth University</h3>
-          <p>Prepared bulk RNA-seq libraries and PCR-amplified genomic targets, then analyzed expression data in R. Built reusable R and Bash scripts across four analysis steps: quality control, normalization, differential expression, and GSEA, with annotated R Markdown reporting.</p>
-          <ul>
-            <li>Bulk RNA-seq</li>
-            <li>R / Bash</li>
-            <li>DE analysis</li>
-            <li>R Markdown</li>
-          </ul>
-        </article>
-        <article class="resume-card reveal">
-          <span>Education</span>
-          <h3>M.S. Bioinformatics & Computational Biology</h3>
-          <p>University of Texas at Dallas, May 2025. Earlier training includes a B.S. in Microbiology, Biochemistry & Chemistry from Sri Venkateshwara University, plus microbiology experience in antimicrobial susceptibility testing and SOP documentation.</p>
-          <ul>
-            <li>UT Dallas</li>
-            <li>Microbiology foundation</li>
-            <li>CLSI-style assays</li>
-            <li>Reproducible records</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <section class="inspection-section" id="method" aria-labelledby="inspection-title">
-      <div class="inspection-head reveal">
-        <span>Review guide</span>
-        <h2 id="inspection-title">How to judge the work.</h2>
-      </div>
-      <div class="inspection-list">
-        <article class="inspection-item reveal">
-          <span>01</span>
-          <div>
-            <h3>Can it be rerun?</h3>
-            <p>Look for command-line entry points, parser tests, summaries, model cards, and notes. Those details matter more than a polished figure alone.</p>
-          </div>
-        </article>
-        <article class="inspection-item reveal">
-          <span>02</span>
-          <div>
-            <h3>Are the claims bounded?</h3>
-            <p>The spatial, single-cell, and ctDNA projects include biological context, but the conclusions stay proportional to the data and validation available.</p>
-          </div>
-        </article>
-        <article class="inspection-item reveal">
-          <span>03</span>
-          <div>
-            <h3>Are baselines visible?</h3>
-            <p>TinyVariant and run-risk show the habit I want to keep: start simple, check leakage, document limits, and explain the result even when the simpler method wins.</p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="work-section" id="work" aria-labelledby="work-title">
-      <div class="section-intro reveal">
-        <span>Selected work</span>
-        <h2 id="work-title">Start with these projects.</h2>
-        <p>They show my preferred pattern: make the process observable, produce a concrete artifact, and document the boundary.</p>
-      </div>
-
-      <div class="work-list">
-        <article class="work-item reveal">
-          <span class="work-index">01</span>
-          <div class="work-image">
-            <img src="assets/project_img/runrisk.svg" alt="nf-core rnaseq run-risk workflow diagram">
-          </div>
-          <div class="work-copy">
-            <span>Pipeline reliability / Python CLI</span>
-            <h3>nf-core/rnaseq Run-Risk Predictor</h3>
-            <time class="project-date" datetime="2026-02">Feb 2026</time>
-            <p>Built a Python CLI/package for nf-core/rnaseq triage. It reads trace/log telemetry, labels failed or resource-risky runs, trains interpretable logistic models, and writes JSON/Markdown reports.</p>
-            <ul class="evidence-tags" aria-label="Run-risk evidence">
-              <li>CLI package</li>
-              <li>Parser tests</li>
-              <li>Model card</li>
-              <li>Risk reports</li>
-            </ul>
-            <dl>
-              <div><dt>Proof</dt><dd>make-runs, parse, train, predict, mega-run commands</dd></div>
-              <div><dt>Boundary</dt><dd>Proof-of-concept scope on 51 small test-profile runs</dd></div>
-              <div><dt>Evidence</dt><dd>Telemetry parsing, null handling, tests, model card, and reports</dd></div>
-            </dl>
-            <p class="project-reflection">With more real run history, I would test whether the risk labels stay useful outside small test-profile runs.</p>
-            <a href="https://github.com/Bit-2310/nfcore-rnaseq-run-risk" target="_blank" rel="noopener noreferrer" data-analytics-event="project_outbound" data-analytics-label="nfcore_runrisk">Open repository</a>
-          </div>
-        </article>
-
-        <article class="work-item reveal">
-          <span class="work-index">02</span>
-          <div class="work-image workflow-image">
-            <img src="assets/project_img/openvax-v12-clear-workflow.png" alt="OpenVax Nextflow v1.2 workflow diagram">
-          </div>
-          <div class="work-copy">
-            <span>Nextflow port / workflow engineering</span>
-            <h3>OpenVax Nextflow Port</h3>
-            <time class="project-date" datetime="2026-07">Jul 2026</time>
-            <p>Ported the public OpenVax neoantigen vaccine pipeline shape from Snakemake into a Nextflow DSL2 implementation, keeping the first pass close to the original command logic before modernization.</p>
-            <ul class="evidence-tags" aria-label="OpenVax Nextflow evidence">
-              <li>51/51 rules mapped</li>
-              <li>Docker image</li>
-              <li>Patient manifests</li>
-              <li>Mini runtime</li>
-            </ul>
-            <dl>
-              <div><dt>Proof</dt><dd>Connected faithful_port workflow, startup validation, run metadata, reports, and manifests</dd></div>
-              <div><dt>Runtime</dt><dd>Two-patient Docker mini run with 106 succeeded Nextflow tasks</dd></div>
-              <div><dt>Boundary</dt><dd>Rule-level parity and local Docker validation, not clinical or cloud runtime validation</dd></div>
-            </dl>
-            <p class="project-reflection">The useful part was keeping the biological logic conservative while making execution, resources, and outputs easier to review.</p>
-            <a href="https://github.com/Bit-2310/neoantigen-vaccine-pipeline-scalable" target="_blank" rel="noopener noreferrer" data-analytics-event="project_outbound" data-analytics-label="openvax_nextflow">Open repository</a>
-          </div>
-        </article>
-
-        <article class="work-item reveal">
-          <span class="work-index">03</span>
-          <div class="work-image">
-            <img src="assets/project_img/spatial-transcriptomics.png" alt="Spatial transcriptomics workflow preview">
-          </div>
-          <div class="work-copy">
-            <span>Spatial transcriptomics / Nextflow / R</span>
-            <h3>Spatial Insights Cohort</h3>
-            <time class="project-date" datetime="2026-02">Feb 2026</time>
-            <p>Designed a seven-step Nextflow/R pipeline for public DLPFC Visium data: spot filtering, normalization, domain detection, SVG ranking, neighborhood summaries, and Shiny/Plotly review.</p>
-            <ul class="evidence-tags" aria-label="Spatial workflow evidence">
-              <li>Nextflow/R</li>
-              <li>Spot filters</li>
-              <li>BayesSpace</li>
-              <li>Shiny/Plotly</li>
-            </ul>
-            <dl>
-              <div><dt>Scale</dt><dd>2 Visium samples, 7,783 spots</dd></div>
-              <div><dt>Boundary</dt><dd>Pipeline and dashboard engineering with descriptive interpretation</dd></div>
-              <div><dt>Artifacts</dt><dd>Validation report, step summaries, per-sample outputs, and spatial quality artifacts</dd></div>
-            </dl>
-            <p class="project-reflection">Next, I would add a true SpaceRanger ingest path only if raw 10x inputs are available.</p>
-            <a href="https://github.com/Bit-2310/Spatial_Insights_Cohort" target="_blank" rel="noopener noreferrer" data-analytics-event="project_outbound" data-analytics-label="spatial_insights">Open repository</a>
-          </div>
-        </article>
-
-        <article class="work-item reveal">
-          <span class="work-index">04</span>
-          <div class="work-image">
-            <img src="assets/project_img/tinyvariant.webp" alt="TinyVariant benchmark preview">
-          </div>
-          <div class="work-copy">
-            <span>ML evaluation / ClinVar</span>
-            <h3>TinyVariant Benchmark</h3>
-            <time class="project-date" datetime="2025-10">Oct 2025</time>
-            <p>Built a reproducible ClinVar missense benchmark around a Tiny Recursive Model fork, then documented the important result: logistic regression remained stronger than the neural approach.</p>
-            <ul class="evidence-tags" aria-label="TinyVariant evidence">
-              <li>Leakage checks</li>
-              <li>Baseline first</li>
-              <li>Sweep tooling</li>
-              <li>AUC report</li>
-            </ul>
-            <dl>
-              <div><dt>Result</dt><dd>Logistic regression AUC 0.959 vs best TRM AUC 0.951</dd></div>
-              <div><dt>Signal</dt><dd>Evaluation discipline over model hype</dd></div>
-              <div><dt>Checks</dt><dd>Preprocessing, leakage tests, ablations, sweep summary, and interpretation</dd></div>
-            </dl>
-            <p class="project-reflection">What surprised me was that the simpler baseline stayed stronger, which made the negative result more useful than a cleaner model story.</p>
-            <a href="https://github.com/Bit-2310/TinyVariant" target="_blank" rel="noopener noreferrer" data-analytics-event="project_outbound" data-analytics-label="tinyvariant">Open repository</a>
-          </div>
-        </article>
-
-        <article class="work-item compact reveal">
-          <span class="work-index">05</span>
-          <div class="work-image">
-            <img src="assets/project_img/crc-tme.webp" alt="Colorectal cancer single-cell analysis preview">
-          </div>
-          <div class="work-copy">
-            <span>Single-cell analysis</span>
-            <h3>CRC TME scRNA-seq</h3>
-            <time class="project-date" datetime="2026-01">Jan 2026</time>
-            <p>Processed public colorectal cancer single-cell data through quality filtering, integration, clustering, marker-informed annotation, and tumor-normal composition visualization.</p>
-            <ul class="evidence-tags" aria-label="CRC single-cell evidence">
-              <li>63,689 cells</li>
-              <li>Scanpy/scVI</li>
-              <li>UMAPs</li>
-            </ul>
-            <p class="project-reflection">With more time, I would make the annotation step less manual and keep intermediate tables beside the figures.</p>
-            <a href="https://github.com/Bit-2310/colorectal-singlecell-rnaseq-pipeline" target="_blank" rel="noopener noreferrer" data-analytics-event="project_outbound" data-analytics-label="crc_singlecell">Open repository</a>
-          </div>
-        </article>
-      </div>
-
-      <div class="archive-block reveal" aria-labelledby="archive-title">
+            <path
+              d="M184 168H244V116H273 M244 168V228H273 M244 168H273"
+              fill="none"
+              stroke="#829084"
+            ></path>
+            <g fill="#f3f2e9" stroke="#214f40">
+              <rect height="34" rx="2" width="137" x="273" y="99"></rect>
+              <rect height="34" rx="2" width="137" x="273" y="151"></rect>
+              <rect height="34" rx="2" width="137" x="273" y="211"></rect>
+            </g>
+            <g fill="#214f40" font-family="monospace" font-size="10">
+              <text x="288" y="120">01 / QUALITY</text>
+              <text x="288" y="172">02 / WORKFLOW</text>
+              <text x="288" y="232">03 / INTERPRET</text>
+              <text font-size="9" x="282" y="380">
+                OBSERVE. CHECK. EXPLAIN.
+              </text>
+            </g>
+            <path
+              d="M341 246V275"
+              stroke="#829084"
+              stroke-dasharray="3 4"
+            ></path>
+            <g fill="#214f40">
+              <circle cx="297" cy="303" r="4"></circle>
+              <circle cx="309" cy="310" r="3"></circle>
+              <circle cx="319" cy="295" r="4"></circle>
+              <circle cx="320" cy="319" r="3"></circle>
+              <circle cx="292" cy="324" r="3"></circle>
+              <circle cx="304" cy="336" r="4"></circle>
+              <circle cx="332" cy="309" r="3"></circle>
+              <circle cx="323" cy="337" r="3"></circle>
+              <circle cx="285" cy="313" r="2"></circle>
+            </g>
+            <g fill="#ad6548">
+              <circle cx="352" cy="322" r="4"></circle>
+              <circle cx="361" cy="303" r="3"></circle>
+              <circle cx="374" cy="318" r="4"></circle>
+              <circle cx="389" cy="309" r="3"></circle>
+              <circle cx="385" cy="337" r="4"></circle>
+              <circle cx="364" cy="342" r="3"></circle>
+              <circle cx="399" cy="328" r="2"></circle>
+              <circle cx="343" cy="337" r="2"></circle>
+            </g>
+            <g fill="#809684">
+              <circle cx="336" cy="287" r="3"></circle>
+              <circle cx="349" cy="292" r="3"></circle>
+              <circle cx="367" cy="282" r="3"></circle>
+              <circle cx="383" cy="289" r="2"></circle>
+            </g>
+          </svg>
+          <figcaption>
+            <span
+              >Biology informs the question.<br />Engineering makes it
+              traceable.</span
+            ><span class="mono">CONCEPTUAL<br />ILLUSTRATION</span>
+          </figcaption>
+        </figure>
+      </section>
+      <div
+        aria-label="Selected experience and project scale"
+        class="proof-band wrap"
+      >
         <div>
-          <span>Supporting work</span>
-          <h3 id="archive-title">Additional Projects</h3>
+          <strong>~1,100</strong
+          ><span>human samples<br />RNA-seq / TWAS experience</span>
         </div>
-        <div class="archive-grid">
-          <a href="https://github.com/Bit-2310/yeast-oxidative-stress-analysis" target="_blank" rel="noopener noreferrer" data-analytics-event="project_outbound" data-analytics-label="yeast_stress">
-            <span>RNA-seq pipeline</span>
-            <strong>Yeast oxidative stress</strong>
-            <time class="project-date" datetime="2025-11">Nov 2025</time>
-            <small>Nextflow, nf-core, Docker, DESeq2</small>
-          </a>
-          <a href="https://github.com/Bit-2310/cancer-rna-seq-analysis" target="_blank" rel="noopener noreferrer" data-analytics-event="project_outbound" data-analytics-label="pan_cancer_rnaseq">
-            <span>Expression profiling</span>
-            <strong>Pan-cancer RNA-seq</strong>
-            <time class="project-date" datetime="2025-06">Jun 2025</time>
-            <small>DESeq2, TCGA, survival-style summaries</small>
-          </a>
-          <a href="https://github.com/Bit-2310/Gleason_Classifier" target="_blank" rel="noopener noreferrer" data-analytics-event="project_outbound" data-analytics-label="gleason_classifier">
-            <span>Medical image ML</span>
-            <strong>Gleason classifier</strong>
-            <time class="project-date" datetime="2025-01">Jan 2025</time>
-            <small>ResNet-50, Grad-CAM, prostate histology</small>
-          </a>
-          <a href="https://github.com/Bit-2310/SeqMorph" target="_blank" rel="noopener noreferrer" data-analytics-event="project_outbound" data-analytics-label="seqmorph">
-            <span>Sequence simulation</span>
-            <strong>SeqMorph</strong>
-            <time class="project-date" datetime="2025-09">Sep 2025</time>
-            <small>Mutation injection, CLI tooling</small>
-          </a>
-          <a href="https://github.com/Bit-2310/compact-on-demand-rapid-encoding-of-sequences" target="_blank" rel="noopener noreferrer" data-analytics-event="project_outbound" data-analytics-label="coreseq">
-            <span>Sequence encoding</span>
-            <strong>CORE-seq</strong>
-            <time class="project-date" datetime="2025-09">Sep 2025</time>
-            <small>Nucleotide storage, ML preprocessing</small>
-          </a>
-          <a href="https://github.com/Bit-2310/SeqOps" target="_blank" rel="noopener noreferrer" data-analytics-event="project_outbound" data-analytics-label="seqops">
-            <span>Genomics data ops</span>
-            <strong>SeqOps</strong>
-            <time class="project-date" datetime="2026-06">Jun 2026</time>
-            <small>Scanner, index-readiness checks, dry-run recommendations</small>
-          </a>
-          <a href="https://github.com/Bit-2310/gtm_ctdna_takehome" target="_blank" rel="noopener noreferrer" data-analytics-event="project_outbound" data-analytics-label="ctdna_kras_archive">
-            <span>Variant review</span>
-            <strong>ctDNA KRAS workflow</strong>
-            <time class="project-date" datetime="2025-11">Nov 2025</time>
-            <small>Depth, alt counts, VAF summaries, conservative readout</small>
-          </a>
+        <div>
+          <strong>51</strong
+          ><span>source rules mapped<br />OpenVax workflow port</span>
+        </div>
+        <div>
+          <strong>7,783</strong
+          ><span>spots across two sections<br />Visium analysis project</span>
+        </div>
+      </div>
+      <section aria-labelledby="work-title" class="work wrap section" id="work">
+        <div class="section-heading">
           <div>
-            <span>Docking study</span>
-            <strong>Nociception study</strong>
-            <small>Gut microbial metabolites and receptor-target exploration</small>
+            <p class="eyebrow">01 / SELECTED WORK</p>
+            <h2 id="work-title">
+              Two ways into<br /><em>better research.</em>
+            </h2>
+          </div>
+          <p>
+            Building the workflows. Exploring the biology. Selected projects
+            across both.
+          </p>
+        </div>
+        <div class="stories-grid">
+          <article class="story-card" id="spatial">
+            <div class="story-intro">
+              <p class="eyebrow">01 / TRANSCRIPTOMICS</p>
+              <h3>Make spatial analysis<br /><em>easier to explore.</em></h3>
+              <p class="story-question">
+                How do analysis choices change the spatial patterns we see?
+              </p>
+              <p class="story-contribution">
+                I built a Nextflow/R workflow and Shiny views to connect Visium
+                quality checks, spatial domains, and neighborhood summaries.
+              </p>
+            </div>
+            <div class="story-result">
+              <strong>7,783 spots</strong
+              ><span>processed across two Visium sections.</span>
+            </div>
+            <p class="story-tools">Nextflow · R · SpatialExperiment · Shiny</p>
+            <a
+              class="text-link story-repo"
+              href="https://github.com/Bit-2310/Spatial_Insights_Cohort"
+              rel="noopener noreferrer"
+              target="_blank"
+              >Explore spatial workflow <span aria-hidden="true">↗</span></a
+            >
+            <details class="story-details">
+              <summary>
+                Methods, results &amp; scope <span aria-hidden="true">+</span>
+              </summary>
+              <div class="detail-body">
+                <p>
+                  I connected normalization, integration, spatial domains, and
+                  neighborhood summaries. Pairwise adjusted Rand agreement
+                  compares cluster settings; it is not accuracy against ground
+                  truth. Some cohort summaries contain only one section, so
+                  per-section outputs remain important.
+                </p>
+                <a
+                  href="https://github.com/Bit-2310/Spatial_Insights_Cohort/blob/2033818094dc9b337bcae22fe4097225f2d5553c/outputs.zip"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >Inspect recorded outputs ↗</a
+                >
+                <figure class="project-visual spatial-visual evidence-panel">
+                  <p class="visual-label mono">
+                    SPATIAL ANALYSIS / SAVED RESULTS
+                  </p>
+                  <table class="agreement-table">
+                    <caption>
+                      Adjusted Rand agreement
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Settings</th>
+                        <th scope="col">BC_01</th>
+                        <th scope="col">BC_02</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">6 vs 7</th>
+                        <td>0.695</td>
+                        <td>0.804</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">6 vs 8</th>
+                        <td>0.660</td>
+                        <td>0.630</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">7 vs 8</th>
+                        <td>0.911</td>
+                        <td>0.694</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <a
+                    aria-label="Open full-size spatial domain agreement chart"
+                    class="chart-link"
+                    href="assets/evidence/spatial-domain-agreement.svg"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                    ><img
+                      alt="Pairwise adjusted Rand agreement. BC_01: 0.695 for q 6 vs 7, 0.660 for 6 vs 8, 0.911 for 7 vs 8. BC_02: 0.804, 0.630, and 0.694 respectively."
+                      height="365"
+                      src="assets/evidence/spatial-domain-agreement.svg"
+                      width="700"
+                  /></a>
+                  <figcaption>
+                    <span
+                      >Replotted from saved per-section CSVs. Agreement between
+                      cluster settings, not ground-truth accuracy.</span
+                    >
+                    <div class="evidence-links">
+                      <a download="" href="assets/evidence/BC_01_stability.csv"
+                        >BC_01 data ↓</a
+                      ><a download="" href="assets/evidence/BC_02_stability.csv"
+                        >BC_02 data ↓</a
+                      >
+                    </div>
+                  </figcaption>
+                </figure>
+              </div>
+            </details>
+          </article>
+          <article class="story-card" id="openvax">
+            <div class="story-intro">
+              <p class="eyebrow">02 / WORKFLOW ENGINEERING</p>
+              <h3>Bring a complex workflow<br /><em>into Nextflow.</em></h3>
+              <p class="story-question">
+                A workflow port needs to preserve the science and make its
+                outputs traceable.
+              </p>
+              <p class="story-contribution">
+                I ported OpenVax’s Snakemake workflow into modular Nextflow
+                DSL2, with patient-keyed outputs, resource controls, and run
+                manifests.
+              </p>
+            </div>
+            <div class="story-result">
+              <strong>51 source rules</strong
+              ><span>mapped into the Nextflow implementation.</span>
+            </div>
+            <p class="story-tools">Nextflow DSL2 · Docker · Python</p>
+            <a
+              class="text-link story-repo"
+              href="https://github.com/Bit-2310/neoantigen-vaccine-pipeline-scalable"
+              rel="noopener noreferrer"
+              target="_blank"
+              >Explore OpenVax port <span aria-hidden="true">↗</span></a
+            >
+            <details class="story-details">
+              <summary>
+                Methods, results &amp; scope <span aria-hidden="true">+</span>
+              </summary>
+              <div class="detail-body">
+                <p>
+                  The implementation connects DNA/RNA processing, variant
+                  analysis, and Vaxrank reporting. Docker packaging and patient
+                  manifests make run outputs easier to review.
+                </p>
+                <p>
+                  The reduced local runtime checks workflow connectivity. It
+                  does not establish clinical validity, cloud execution, or
+                  performance on larger real cohorts.
+                </p>
+                <a
+                  href="https://github.com/Bit-2310/neoantigen-vaccine-pipeline-scalable/blob/d6d32c7dac626ca442c48dc7ad668bf3ae68c552/docs/v1.2_local_validation.md"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >Read the validation notes ↗</a
+                >
+                <figure class="project-visual workflow-visual evidence-panel">
+                  <p class="visual-label mono">
+                    OPENVAX / DOCUMENTED LOCAL VALIDATION
+                  </p>
+                  <div class="validation-excerpt">
+                    <p class="evidence-kicker">
+                      v1.2 · Two-patient mini runtime
+                    </p>
+                    <blockquote>
+                      “The v1.2 run completed with
+                      <strong>106</strong> succeeded tasks.”
+                    </blockquote>
+                    <dl class="validation-facts">
+                      <div>
+                        <dt>Environment</dt>
+                        <dd>Local Docker</dd>
+                      </div>
+                      <div>
+                        <dt>Inputs</dt>
+                        <dd>Two-patient toy dataset</dd>
+                      </div>
+                      <div>
+                        <dt>Check</dt>
+                        <dd>Workflow connectivity</dd>
+                      </div>
+                    </dl>
+                    <p class="evidence-note">
+                      The validation document lists patient reports, QC files,
+                      run metadata, and manifests as expected outputs.
+                    </p>
+                  </div>
+                  <figcaption>
+                    <a
+                      href="https://github.com/Bit-2310/neoantigen-vaccine-pipeline-scalable/blob/d6d32c7dac626ca442c48dc7ad668bf3ae68c552/docs/v1.2_local_validation.md#two-patient-mini-runtime"
+                      rel="noopener noreferrer"
+                      target="_blank"
+                      >Read the source report ↗</a
+                    ><span>Documentation excerpt; not a new run.</span>
+                  </figcaption>
+                </figure>
+              </div>
+            </details>
+          </article>
+          <article class="story-card" id="runrisk">
+            <div class="story-intro">
+              <p class="eyebrow">03 / WORKFLOW RELIABILITY</p>
+              <h3>Understand why<br /><em>a run struggled.</em></h3>
+              <p class="story-question">
+                Completed workflow logs contain useful clues about failures and
+                resource pressure.
+              </p>
+              <p class="story-contribution">
+                I built a Python CLI that parses nf-core/rnaseq telemetry and
+                produces interpretable reports for retrospective run triage.
+              </p>
+            </div>
+            <div class="story-result">
+              <strong>51 small runs</strong
+              ><span>in the documented test-profile proof of concept.</span>
+            </div>
+            <p class="story-tools">Python · nf-core · scikit-learn</p>
+            <a
+              class="text-link story-repo"
+              href="https://github.com/Bit-2310/nfcore-rnaseq-run-risk"
+              rel="noopener noreferrer"
+              target="_blank"
+              >Explore run triage <span aria-hidden="true">↗</span></a
+            >
+            <details class="story-details">
+              <summary>
+                Methods, results &amp; scope <span aria-hidden="true">+</span>
+              </summary>
+              <div class="detail-body">
+                <p>
+                  I built telemetry parsers, feature and label construction,
+                  logistic-regression analysis, and JSON/Markdown reporting.
+                  Labels and features draw on completed runs, so this is
+                  retrospective triage rather than validated early warning.
+                </p>
+                <p>
+                  The reported run count comes from project documentation; raw
+                  run datasets and trained models are not committed.
+                </p>
+                <figure class="project-visual telemetry-visual evidence-panel">
+                  <p class="visual-label mono">
+                    RUN-RISK / EXPERIMENT CONFIGURATION
+                  </p>
+                  <div class="scenario-preview">
+                    <p class="evidence-kicker">
+                      nf-core/rnaseq 3.14.0 · test,docker
+                    </p>
+                    <ul>
+                      <li>Baseline <code>good</code></li>
+                      <li>Memory pressure <code>oom_lowmem</code></li>
+                      <li>Time limit <code>timeout_lowtime</code></li>
+                      <li>
+                        Input checks <code>malformed_samplesheet</code
+                        ><code>missing_reference</code><code>bad_params</code>
+                      </li>
+                    </ul>
+                  </div>
+                  <figcaption>
+                    <a
+                      href="https://github.com/Bit-2310/nfcore-rnaseq-run-risk/blob/f15f7991dbc35d1a8ee3fe00f15e2cd9be84d0c3/run_matrix.yaml"
+                      rel="noopener noreferrer"
+                      target="_blank"
+                      >Inspect run_matrix.yaml ↗</a
+                    ><span
+                      >Actual configured scenarios. Saved run reports are not
+                      included in the repository.</span
+                    >
+                  </figcaption>
+                </figure>
+              </div>
+            </details>
+          </article>
+          <article class="story-card" id="tinyvariant">
+            <div class="story-intro">
+              <p class="eyebrow">04 / MODEL EVALUATION</p>
+              <h3>Let the comparison<br /><em>guide the conclusion.</em></h3>
+              <p class="story-question">
+                Does a recursive neural model improve on a simpler classifier?
+              </p>
+              <p class="story-contribution">
+                I adapted Samsung SAIT Montreal’s Tiny Recursive Models
+                architecture for ClinVar classification and compared it with
+                logistic regression.
+              </p>
+            </div>
+            <div class="story-result">
+              <strong>The baseline scored higher</strong
+              ><span
+                >0.959 vs 0.951 recorded ROC AUC on a random variant
+                split.</span
+              >
+            </div>
+            <p class="story-tools">PyTorch · ClinVar · Model comparison</p>
+            <a
+              class="text-link story-repo"
+              href="https://github.com/Bit-2310/TinyVariant"
+              rel="noopener noreferrer"
+              target="_blank"
+              >Explore TinyVariant <span aria-hidden="true">↗</span></a
+            >
+            <details class="story-details">
+              <summary>
+                Methods, results &amp; scope <span aria-hidden="true">+</span>
+              </summary>
+              <div class="detail-body">
+                <p>
+                  I added data preparation, model sweeps, and
+                  phenotype/provenance ablations. This comparison is a proof of
+                  concept, without external or gene-held-out validation.
+                </p>
+                <div class="benchmark-data">
+                  <p class="eyebrow">RECORDED ROC AUC / RANDOM VARIANT SPLIT</p>
+                  <div class="score-row">
+                    <span>Logistic regression</span><strong>0.959</strong>
+                  </div>
+                  <div class="bar"><span style="width: 95.9%"></span></div>
+                  <div class="score-row">
+                    <span>Recursive model</span><strong>0.951</strong>
+                  </div>
+                  <div class="bar muted">
+                    <span style="width: 95.1%"></span>
+                  </div>
+                  <p class="caption">
+                    The simpler model scored higher in the recorded comparison.
+                    This is a proof of concept, without external or
+                    gene-held-out validation.
+                  </p>
+                </div>
+              </div>
+            </details>
+          </article>
+        </div>
+        <div class="more-work">
+          <p class="eyebrow">MORE FROM THE WORKBENCH</p>
+          <a
+            href="https://github.com/Bit-2310/SeqMorph"
+            rel="noopener noreferrer"
+            target="_blank"
+            ><strong>SeqMorph</strong
+            ><span
+              >Python / FastAPI sequence toolkit and seeded mutation
+              simulation</span
+            ><span aria-hidden="true">↗</span></a
+          ><a
+            href="https://github.com/Bit-2310/compact-on-demand-rapid-encoding-of-sequences"
+            rel="noopener noreferrer"
+            target="_blank"
+            ><strong>CORE-seq</strong
+            ><span
+              >Experimental sequence storage, indexed access, and round-trip
+              tests</span
+            ><span aria-hidden="true">↗</span></a
+          ><a
+            href="https://github.com/Bit-2310/colorectal-singlecell-rnaseq-pipeline"
+            rel="noopener noreferrer"
+            target="_blank"
+            ><strong>Colorectal single-cell</strong
+            ><span
+              >Scanpy / scVI integration and exploratory cell-composition
+              analysis</span
+            ><span aria-hidden="true">↗</span></a
+          ><a
+            href="https://github.com/Bit-2310/yeast-oxidative-stress-analysis"
+            rel="noopener noreferrer"
+            target="_blank"
+            ><strong>Yeast RNA-seq</strong
+            ><span>Six samples, Nextflow, HISAT2, featureCounts, and edgeR</span
+            ><span aria-hidden="true">↗</span></a
+          >
+        </div>
+      </section>
+      <section
+        aria-labelledby="experience-title"
+        class="experience-section"
+        id="experience"
+      >
+        <div class="wrap section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">02 / EXPERIENCE</p>
+              <h2 id="experience-title">
+                A foundation in<br /><em>biology and computation.</em>
+              </h2>
+            </div>
+            <a class="text-link" href="#cv"
+              >Find the right CV <span aria-hidden="true">↗</span></a
+            >
+          </div>
+          <div class="timeline">
+            <article>
+              <p class="mono">AUG 2025 — JUL 2026</p>
+              <div>
+                <h3>Biotechnology Analyst <span>· Volunteer</span></h3>
+                <p class="organization">Community Dreams Foundation</p>
+                <p>
+                  Analyzed biological and environmental datasets with Python, R,
+                  and SQL. Created research reports and Tableau/Power BI
+                  dashboards for interdisciplinary health-monitoring research.
+                </p>
+              </div>
+            </article>
+            <article>
+              <p class="mono">AUG 2024 — MAY 2025</p>
+              <div>
+                <h3>Bioinformatics Analyst</h3>
+                <p class="organization">University of Texas at Dallas</p>
+                <p>
+                  Executed RNA-seq and TWAS workflows across approximately 1,100
+                  human samples on SLURM HPC. Built Python QC tools and queried
+                  model data with R/DBI and SQLite to support gene-association
+                  analysis.
+                </p>
+              </div>
+            </article>
+            <article>
+              <p class="mono">JAN 2025 — JUN 2025</p>
+              <div>
+                <h3>Microbial sequence analysis</h3>
+                <p class="organization">
+                  Dr. Kelli Palmer Laboratory · UT Dallas
+                </p>
+                <p>
+                  Analyzed probiotic microbial 16S rRNA sequences using BLAST
+                  and sequence alignment. Searched species and strain records
+                  for reported secondary metabolites in a nociception study.
+                </p>
+              </div>
+            </article>
+            <article>
+              <p class="mono">JUN 2022 — APR 2023</p>
+              <div>
+                <h3>Bioinformatics Research Assistant</h3>
+                <p class="organization">Bharati Vidyapeeth University</p>
+                <p>
+                  Prepared bulk RNA-seq libraries with Illumina TruSeq kits,
+                  performed PCR amplification, and analyzed expression patterns
+                  in R.
+                </p>
+              </div>
+            </article>
+            <article>
+              <p class="mono">AUG 2021 — MAY 2022</p>
+              <div>
+                <h3>Microbiologist</h3>
+                <p class="organization">Sree Vidyanikethan Degree College</p>
+                <p>
+                  Conducted antimicrobial susceptibility testing with broth
+                  microdilution and automated spectrophotometry under CLSI SOPs,
+                  and organized laboratory records.
+                </p>
+              </div>
+            </article>
           </div>
         </div>
+      </section>
+      <section
+        aria-labelledby="about-title"
+        class="about wrap section"
+        id="about"
+      >
+        <div class="portrait">
+          <img
+            alt="Pranava Upparlapalli at his University of Texas at Dallas graduation"
+            height="400"
+            loading="lazy"
+            src="assets/icons/profile.webp"
+            width="400"
+          />
+          <p class="mono">PRANAVA UPPARLAPALLI<br />HYDERABAD, INDIA</p>
+        </div>
+        <div class="about-copy">
+          <p class="eyebrow">03 / THE PERSON BEHIND THE WORK</p>
+          <h2 id="about-title">
+            Curious about the biology.<br /><em>Careful with the evidence.</em>
+          </h2>
+          <p>
+            My path started at the bench, with microbiology and RNA-seq library
+            preparation. It now runs through scientific software,
+            transcriptomics, and the practical work of making analysis easier to
+            check.
+          </p>
+          <p>
+            I’m interested in bioinformatics engineering and computational
+            biology research, including PhD work in spatial transcriptomics
+            methods. I value clear comparisons, documented assumptions, and
+            results that can be traced back to their source.
+          </p>
+          <div class="education">
+            <p>
+              <strong>M.S. Bioinformatics &amp; Computational Biology</strong
+              ><span>University of Texas at Dallas · 2023–2025</span>
+            </p>
+            <p>
+              <strong>Advanced Diploma in Bioinformatics</strong
+              ><span>Bharati Vidyapeeth University · Awarded 2023</span>
+            </p>
+            <p>
+              <strong>B.S. Microbiology, Biochemistry &amp; Chemistry</strong
+              ><span>Sri Venkateshwara University · 2019–2022</span>
+            </p>
+          </div>
+        </div>
+      </section>
+      <div class="toolkit wrap">
+        <div>
+          <p class="eyebrow">BUILD</p>
+          <p>Python · Nextflow · Bash<br />Docker · Linux · SLURM · Git</p>
+        </div>
+        <div>
+          <p class="eyebrow">ANALYZE</p>
+          <p>R · SQL · Scanpy · scVI<br />edgeR · SpatialExperiment</p>
+        </div>
+        <div>
+          <p class="eyebrow">COMMUNICATE</p>
+          <p>Shiny · Plotly · ggplot2<br />Jupyter · R Markdown</p>
+        </div>
       </div>
-    </section>
-
-    <section class="stack-section" id="stack" aria-labelledby="stack-title">
-      <div class="section-intro reveal">
-        <span>Stack</span>
-        <h2 id="stack-title">The stack behind the work.</h2>
-      </div>
-      <div class="stack-grid">
-        <article class="stack-card reveal">
-          <span><img src="assets/icons/pipeline.webp" alt="">01</span>
-          <h3>Pipeline systems</h3>
-          <p>Nextflow, nf-core, Snakemake, CellRanger, SpaceRanger, Docker, Singularity, Conda, Git, GitHub Actions, pytest, and documentation for repeatable runs.</p>
-        </article>
-        <article class="stack-card reveal">
-          <span><img src="assets/icons/NGS.webp" alt="">02</span>
-          <h3>Sequencing data</h3>
-          <p>RNA-seq, TWAS, scRNA-seq, snRNA-seq, ATAC-seq, 10x Visium, FASTQ/BAM/VCF/H5AD, 10x outputs, GEO, SRA, and TCGA-style public datasets.</p>
-        </article>
-        <article class="stack-card reveal">
-          <span><img src="assets/icons/DS.webp" alt="">03</span>
-          <h3>Analysis libraries</h3>
-          <p>Scanpy, Seurat, scVI, SpatialExperiment, BayesSpace, Moran's I, DESeq2, edgeR, limma, Harmony, and CellChat.</p>
-        </article>
-        <article class="stack-card reveal">
-          <span><img src="assets/icons/ML.webp" alt="">04</span>
-          <h3>Evaluation and reporting</h3>
-          <p>scikit-learn, PyTorch, logistic baselines, ROC AUC, leakage checks, R Shiny, Plotly, dashboards, and reports.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="contact-section" id="contact" aria-labelledby="contact-title">
-      <div class="contact-copy reveal">
-        <span>Contact</span>
-        <h2 id="contact-title">Open to roles where pipelines and omics interpretation meet.</h2>
-      </div>
-      <div class="contact-links reveal">
-        <a href="mailto:pxu.bioinfo@gmail.com" data-analytics-event="email_click" data-analytics-label="contact">pxu.bioinfo@gmail.com</a>
-        <a href="https://github.com/Bit-2310" target="_blank" rel="noopener noreferrer" data-analytics-event="outbound_click" data-analytics-label="github">GitHub</a>
-        <a href="https://linkedin.com/in/pranava-upparlapalli" target="_blank" rel="noopener noreferrer" data-analytics-event="outbound_click" data-analytics-label="linkedin">LinkedIn</a>
-        <a href="assets/Pranava_Upparlapalli_Bioinformatics_Engineer.pdf" download data-analytics-event="download_resume" data-analytics-label="contact_resume">Resume PDF</a>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <span>Pranava Upparlapalli</span>
-    <span>Bioinformatics Engineer / Analyst</span>
-  </footer>
-</body>
+      <section
+        aria-labelledby="contact-title"
+        class="contact-section"
+        id="contact"
+      >
+        <div class="wrap section">
+          <p class="eyebrow">04 / WHAT COMES NEXT</p>
+          <div class="contact-top">
+            <h2 id="contact-title">
+              Good questions deserve<br /><em>thoughtful work.</em>
+            </h2>
+            <div>
+              <p>
+                Have a workflow to build, a dataset to explore,<br />or a
+                research opportunity to discuss?
+              </p>
+              <a class="contact-email" href="mailto:pxu.bioinfo@gmail.com"
+                >pxu.bioinfo@gmail.com <span aria-hidden="true">↗</span></a
+              >
+              <div class="social-links">
+                <a
+                  href="https://github.com/Bit-2310"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >GitHub ↗</a
+                ><a
+                  href="https://www.linkedin.com/in/pranava-upparlapalli/"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >LinkedIn ↗</a
+                >
+              </div>
+            </div>
+          </div>
+          <div class="cv-section" id="cv">
+            <p class="eyebrow">
+              TAKE A CLOSER LOOK / CVS UPDATED SEPTEMBER 2026
+            </p>
+            <div class="cv-links">
+              <a
+                download=""
+                href="assets/Pranava_Upparlapalli_Bioinformatics_Engineer.pdf"
+                ><span>01</span><strong>Engineering CV</strong
+                ><span>PDF ↓</span></a
+              ><a
+                download=""
+                href="assets/Pranava_Upparlapalli_Bioinformatics_Analyst.pdf"
+                ><span>02</span><strong>Analyst CV</strong><span>PDF ↓</span></a
+              ><a download="" href="assets/Pranava_Upparlapalli_Research_CV.pdf"
+                ><span>03</span><strong>Research CV</strong
+                ><span>PDF ↓</span></a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <span>© 2026 Pranava Upparlapalli</span
+      ><span class="mono">BIOLOGY × CODE × CURIOSITY</span
+      ><a href="#home">Back to top ↑</a>
+    </footer>
+  </body>
 </html>

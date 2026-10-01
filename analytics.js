@@ -3,7 +3,8 @@
 
   var measurementMeta = document.querySelector('meta[name="ga4-measurement-id"]');
   var measurementId = measurementMeta ? measurementMeta.getAttribute("content").trim() : "";
-  var validMeasurementId = /^G-[A-Z0-9]+$/i.test(measurementId);
+  var isLocalPreview = ["localhost", "127.0.0.1", "[::1]", ""].includes(window.location.hostname);
+  var validMeasurementId = /^G-[A-Z0-9]+$/i.test(measurementId) && !isLocalPreview;
 
   function loadScript(src, onload) {
     var script = document.createElement("script");
@@ -51,6 +52,7 @@
   function classifyLink(link) {
     var href = link.getAttribute("href") || "";
     if (link.dataset.analyticsEvent) return link.dataset.analyticsEvent;
+    if (link.hasAttribute("download") && /\.pdf$/i.test(href)) return "download_resume";
     if (link.hasAttribute("download") || /\.(pdf|docx?|zip)$/i.test(href)) return "download";
     if (href.indexOf("mailto:") === 0) return "email_click";
     if (link.hostname && link.hostname !== window.location.hostname) return "outbound_click";

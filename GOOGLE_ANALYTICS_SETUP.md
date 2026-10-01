@@ -1,30 +1,7 @@
-# Google Analytics Setup
+# Google Analytics
 
-This portfolio is already wired for GA4 through `analytics.js`.
+The homepage retains the existing GA4 measurement ID `G-EK911H0RT5` in its `ga4-measurement-id` meta tag. `analytics.js` tracks page and section views, CV downloads (`download_resume`), email clicks, outbound links, and internal navigation.
 
-## What Is Tracked
+Localhost, loopback, and file previews do not load Google Analytics or send events. The self-contained 404 page does not load analytics.
 
-- Page views
-- Section views for portfolio sections with IDs
-- Resume downloads
-- Email clicks
-- Outbound project/GitHub links
-- Internal navigation clicks
-
-## To Enable
-
-1. Create a GA4 web data stream in Google Analytics.
-2. Copy the Measurement ID, which looks like `G-XXXXXXXXXX`.
-3. Replace the placeholder meta tag value in both `index.html` and `404.html`:
-
-```html
-<meta name="ga4-measurement-id" content="G-XXXXXXXXXX">
-```
-
-Current placeholder:
-
-```html
-<meta name="ga4-measurement-id" content="GA4_MEASUREMENT_ID_PLACEHOLDER">
-```
-
-While the placeholder is present, `analytics.js` stays in no-op mode and does not load Google Tag Manager.
+To change the production data stream, update the meta tag in `index.html`. Invalid or missing IDs leave tracking disabled. The existing analytics account and data-stream configuration have not been changed by this overhaul.

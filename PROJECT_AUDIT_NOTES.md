@@ -1,5 +1,7 @@
 # Project Audit Notes
 
+> Historical notes from July 2026. The September 2026 portfolio uses the newer audit in `../Curriculum Vitae/evidence/github-audit.md`. In particular, the newer source narrows run-risk to retrospective analysis, identifies ambiguity in spatial dataset provenance, and clarifies the OpenVax toy-runtime scope. See `OVERHAUL_NOTES.md` for the current presentation decisions.
+
 These notes summarize the code-and-results review behind the public portfolio copy.
 
 ## nf-core/rnaseq Run-Risk Predictor
