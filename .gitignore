@@ -1,0 +1,11 @@
+# Generated visual review output and local source snapshots.
+.taste-skill/before/
+.taste-skill/after/
+.taste-skill/inspect/
+.impeccable/review/
+.impeccable/site-before/
+.impeccable/motion-before/
+.impeccable/questions/
+.impeccable/three-source/
+.impeccable/three-*.tgz
+.impeccable/retired/

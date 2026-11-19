@@ -1,0 +1,170 @@
+---
+name: Pranava Upparlapalli — Central DNA
+description: A scientific portfolio anchored by a scroll-driven molecular stage.
+colors:
+  cyan: "#86e6eb"
+  cyan-hover: "#b0f4f4"
+  night: "#07111f"
+  night-ink: "#f1f6ff"
+  night-muted: "#b3c7de"
+  panel: "#0e2033"
+  panel-border: "#365269"
+  evidence: "#eaf2f8"
+  evidence-ink: "#152c43"
+  evidence-muted: "#3d566e"
+  blue: "#184bd6"
+  blue-dark: "#123ba8"
+  validation: "#1539a4"
+  comparison-blue: "#7191d1"
+  surface: "#e9eef5"
+  paper: "#f5f7fa"
+  ink: "#172334"
+  muted: "#4b5c70"
+  white: "#ffffff"
+  chapter-highlight: "#f2c274"
+  helix-ice: "#a6f0f1"
+  helix-blue: "#487bdc"
+typography:
+  display:
+    fontFamily: '"Bricolage Grotesque", sans-serif'
+    fontSize: "clamp(46px, 4.5vw, 72px)"
+    fontWeight: 500
+    lineHeight: 1.04
+    letterSpacing: "-0.04em"
+  headline:
+    fontFamily: '"Bricolage Grotesque", sans-serif'
+    fontSize: "clamp(32px, 3vw, 48px)"
+    fontWeight: 500
+    lineHeight: 1.1
+    letterSpacing: "-0.035em"
+  title:
+    fontFamily: '"Bricolage Grotesque", sans-serif'
+    fontSize: "clamp(28px, 2.5vw, 40px)"
+    fontWeight: 500
+    lineHeight: 1.1
+    letterSpacing: "-0.035em"
+  body:
+    fontFamily: '"Public Sans", sans-serif'
+    fontSize: "16px"
+    fontWeight: 400
+    lineHeight: 1.65
+  lead:
+    fontFamily: '"Public Sans", sans-serif'
+    fontSize: "20px"
+    fontWeight: 400
+    lineHeight: 1.6
+  label:
+    fontFamily: '"Public Sans", sans-serif'
+    fontSize: "14px"
+    fontWeight: 400
+rounded:
+  square: "0px"
+  orbit: "50%"
+spacing:
+  compact: "8px"
+  base: "16px"
+  inset: "24px"
+  evidence: "28px"
+  method: "30px"
+  group: "32px"
+components:
+  button-primary:
+    backgroundColor: "{colors.cyan}"
+    textColor: "{colors.night}"
+    typography: "{typography.body}"
+    rounded: "{rounded.square}"
+    padding: "17px 22px"
+  button-primary-hover:
+    backgroundColor: "{colors.cyan-hover}"
+  lens:
+    backgroundColor: "transparent"
+    textColor: "{colors.night-muted}"
+    padding: "8px 10px"
+    height: "44px"
+  lens-selected:
+    backgroundColor: "{colors.cyan}"
+    textColor: "{colors.night}"
+  method-panel:
+    backgroundColor: "{colors.panel}"
+    textColor: "{colors.night-ink}"
+    padding: "30px"
+    rounded: "{rounded.square}"
+  artifact:
+    backgroundColor: "{colors.evidence}"
+    textColor: "{colors.evidence-ink}"
+    padding: "28px"
+    rounded: "{rounded.square}"
+  cv-link:
+    backgroundColor: "{colors.panel}"
+    textColor: "{colors.night-ink}"
+    padding: "20px"
+---
+
+# Design System: Pranava Upparlapalli
+
+## Overview
+
+**Creative North Star: "Central DNA"**
+
+A large lit DNA helix anchors a deep navy scientific environment. Direct typography, dark method panels, pale evidence surfaces, and restrained orbital geometry connect biological training to computational practice. Engineering and research share the same visual authority. The implementation is static HTML, CSS, and JavaScript.
+
+**Key Characteristics:**
+- A central molecular stage with scroll-driven chapter poses.
+- Contribution, recorded evidence, attribution, and limitations stay together.
+- Square reading surfaces, cyan actions, and two locally hosted font families.
+
+## Colors
+
+Cyan identifies primary actions, selected discipline controls, chapter links, and active method-panel edges. Navy is the continuous environment; night ink and muted blue-gray establish its reading hierarchy. Dark panels keep methods legible while pale evidence panels make recorded comparisons easy to inspect. Validation uses a saturated blue inverse panel. Chart blue and comparison blue distinguish recorded series with redundant labels and numeric tables.
+
+Ice and blue define the molecular strands; amber highlights one conceptual project quarter at a time. These colors do not encode experimental sequence annotations.
+
+**The Evidence Color Rule.** Chart colors distinguish recorded series; labels and values carry the meaning independently.
+
+## Typography
+
+Bricolage Grotesque supplies identity, section headings, chapter titles, and large recorded values. Public Sans handles prose, navigation, limitations, and controls. Fonts are locally hosted. Ordinary code uses the system monospace stack.
+
+The display role uses the desktop identity scale; compact identity type becomes `clamp(44px,8vw,64px)`. Project titles become 34px on compact screens. Body text remains 16px; methods and source notes use 13–14px. Large values use tabular numerals and remain stationary while reading. Descriptions are bounded by their reading panels rather than stretched across the molecular stage.
+
+## Layout
+
+The journey contains a full-viewport sticky central stage (`100svh`) with an equal negative bottom margin, and content flowing above it. Desktop composition uses three columns: methods or identity on the left, a generous open molecular center, and evidence or introduction on the right. The grid is `minmax(0,1fr) minmax(300px,1.1fr) minmax(0,1fr)` with 32px gaps. Content margins begin at 40px and center a 1440px field; above 1800px they center 1560px. At 901–1190px, margins become 28px, the central minimum becomes 250px, gaps become 20px, and panels use 22px padding.
+
+Project chapters occupy at least 110svh with 100px vertical padding. Method panels sit left; evidence is offset 100px down on the right. Experience reads on the left; the personal profile reads on the right. The central chapter caption and chapter anchors sit beneath the model. The desktop model viewport reserves 220px for this caption region.
+
+At 900px and below, the model occupies the upper 44svh and its compact caption starts at 46svh. Chapter summaries, chapter anchors, and scene provenance are hidden in that compact caption. The content becomes one column with opaque reading panels flowing over the persistent stage. Project content begins after 53svh of breathing room; evidence follows methods with a 20px gap. Side margins become 24px, then 16px at 360px. The navigation menu collapses at 760px. These are native document sections, without captured wheel gestures.
+
+Print removes the molecular stage and enhancement controls, uses a single reading column, and converts reading surfaces and text to white and black.
+
+## Elevation & Depth
+
+Depth comes from a real lit WebGL helix, a restrained radial light field, fine circular orbital traces, and opaque reading surfaces. The model is centered in the reserved stage, while typography stays crisp above it. Panels use tonal separation and thin functional borders rather than drop shadows. The active method border and its short connector turn cyan. Camera fitting projects the actual transformed geometry vertices for all eight chapter poses and transition midpoints, includes their depth, and adds a 6% margin. Results are cached by viewport aspect ratio.
+
+## Shapes
+
+Buttons, method panels, evidence panels, download blocks, and disclosures remain square. Circular orbital geometry and 10px plot dots are intentional exceptions. Icons are inline 16px SVG strokes. Method panels have a one-pixel border; chapter navigation uses a bottom rule. Native disclosure markers retain their ordinary keyboard behavior.
+
+## Components
+
+- **Primary action:** cyan with navy text, 52px minimum height and `17px 22px` padding; pale cyan hover and `scale(.98)` press feedback.
+- **Discipline lens:** three 44px minimum-height buttons on a dark shared surface; selected cyan with `aria-pressed`. All four projects remain available when the order changes.
+- **Method panel:** dark opaque surface, 30px desktop inset, thin blue-gray border, and cyan active edge. At compact widths the inset is 28px, then 20px at 360px.
+- **Evidence panel:** pale opaque surface, 28px inset, dark values, source links, and visible scope notes. The local validation variant is inverse blue; its 106 succeeded tasks remain explicitly scoped to a two-patient toy local runtime.
+- **Disclosure:** native `details` and `summary`, underlined label, 44px minimum summary height, and ordinary keyboard interaction.
+- **Navigation and downloads:** main links have 44px minimum heights; chapter links have 40px minimum heights and cyan current state. CV blocks stack in one column with dark surfaces and visible PDF labels. The compact menu exposes `aria-expanded` and supports Escape.
+- **Central DNA:** a local Three.js model of tubes, spheres, and paired cylinders, with eight chapters: introduction, OpenVax, Spatial Insights, TinyVariant, run triage, experience, about, and contact. The four project quarters highlight amber. The model is an authored conceptual representation.
+- **Scroll motion:** each chapter interval holds its pose for 65%, then travels through a 35% smoothstep transition. Pause freezes pose travel while chapter labels and highlights keep updating. Reduced motion fixes the introductory pose while preserving current chapter emphasis. No idle spin. Updates are event-driven, capped near 30fps, with device pixel ratio capped at 1.5; rendering stops when hidden. A static DNA SVG remains when scripts or WebGL are unavailable.
+- **Other motion and focus:** identity and selected headings use one-time reveal masks; project copy and scientific values stay still. Pointer reordering bridges over 240ms; keyboard reordering is instant. Focus uses a 3px outline offset 6px, cyan within the journey. Reduced motion removes CSS animation and transitions.
+
+## Do's and Don'ts
+
+- **Do** keep the DNA large and central with readable content on opaque surfaces.
+- **Do** place recorded artifacts, attribution, and meaningful limitations together.
+- **Do** give engineering and research equal access and retain all four projects when changing emphasis.
+- **Do** preserve readable labels, keyboard focus, reduced motion, pause, and no-JavaScript content.
+- **Don't** replace the central molecular stage with a small side guide.
+- **Don't** fabricate evidence or imply toy validation establishes clinical or production performance.
+- **Don't** animate scientific values continuously or imply highlighted DNA quarters are experimental annotations.
+- **Don't** capture wheel scrolling or introduce continuous idle rotation.
+
