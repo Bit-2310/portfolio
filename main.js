@@ -65,7 +65,13 @@
         observer.unobserve(entry.target);
       }
     }, { threshold: 0.08 });
-    document.querySelectorAll(".spatial-artifact").forEach(element => observer.observe(element));
+    document.querySelectorAll(".spatial-artifact,.hic-artifact").forEach(element => observer.observe(element));
+    const path = document.querySelector(".interest-path");
+    if (path) new IntersectionObserver((entries, pathObserver) => {
+      if (!entries[0].isIntersecting) return;
+      path.classList.add("is-revealed");
+      pathObserver.disconnect();
+    }, {threshold: .35}).observe(path);
   }
   const pairControls = document.querySelector(".comparison-controls");
   const pairStatus = document.querySelector(".comparison-status");

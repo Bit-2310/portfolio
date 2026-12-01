@@ -168,3 +168,18 @@ Buttons, method panels, evidence panels, download blocks, and disclosures remain
 - **Don't** animate scientific values continuously or imply highlighted DNA quarters are experimental annotations.
 - **Don't** capture wheel scrolling or introduce continuous idle rotation.
 
+
+## Revision — Cinematic column (1 December 2026)
+
+Supersedes the Central DNA, Scroll motion and Do/Don't motion notes above where they conflict.
+
+- **Column, not object.** The helix is a 7-turn conceptual B-DNA column (≈10.5 bp/turn, strands offset 2.4 rad so major/minor grooves read) that runs past the stage edges and dissolves into a CSS mask. The camera is fitted by width (≈24% of desktop width, 280–470px; ≈56% on compact), never by total height.
+- **Rendering.** Strands are high-resolution tubes; nucleotides and rungs are two `InstancedMesh`es (7 draw calls total with particles). Clearcoat `MeshPhysicalMaterial` lit by a procedural PMREM studio. DPR up to 2 (1.75 compact), stepping down automatically if frames average slower than 40fps.
+- **Motion.** 60fps, frame-rate-independent damping toward chapter poses; slow axial drift (0.085 rad/s) and a small scroll-inertia tilt (≤0.05 rad). One orchestrated load moment: the helix zips upward from the visible base. Chapter highlights blend amber over the visible quarter of the column for each project.
+- **Parallax.** Three GPU particle depths (far dust, mid glints around the helix, near bokeh) at real z positions, so scroll and desktop pointer movement produce true perspective parallax. Orbital rings answer the pointer in CSS.
+- **Guardrails kept.** Reduced motion: static pose, no intro, drift, particles motion or parallax. Pause freezes pose travel and drift. Rendering sleeps when settled, hidden or off-screen. SVG fallback remains. Debug handles (`window.__renderer__`) exist only on localhost.
+- **Panels.** One dark glass panel (`--glass`, `--glass-border`, `--pad` 28/24/20px) and one pale evidence panel. Amber left edge marks only the Hi-C research thread. Side columns share the grid track width so all panel edges align.
+- **Research interests** are a variant → regulation → expression → cell state → disease pathway with glyphs; it reveals once when scrolled into view.
+- **No pause control (user decision, 1 Dec 2026).** Ambient motion (drift, particles) runs only while the visitor scrolls, moves the pointer or touches, plus 3.5 s, then eases to rest and rendering stops (0 frames idle). This satisfies WCAG 2.2.2 without an on-screen button; reduced motion still disables it entirely. The scene provenance line was removed too.
+- **Split sections.** "More analyses" (with real repository figures on white figure paper) sits left; "Tools" (text cards) sits right, offset lower. About splits story + portrait (left) from Education + Skills (right).
+- **Research interests** follow the statement of purpose as four questions: prioritize variants → test regulation → cell and tissue context → disease.

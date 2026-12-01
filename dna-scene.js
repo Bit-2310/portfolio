@@ -1,175 +1,392 @@
+// Central DNA stage: a conceptual B-DNA helix floating in a layered particle field.
+// Scroll moves it between chapter poses; depth layers give true perspective parallax.
 import {
-  WebGLRenderer, Scene, PerspectiveCamera, Group, Vector3, CatmullRomCurve3,
-  TubeGeometry, SphereGeometry, CylinderGeometry, Mesh, MeshStandardMaterial,
-  HemisphereLight, DirectionalLight, SRGBColorSpace, ACESFilmicToneMapping
+  WebGLRenderer, Scene, PerspectiveCamera, Group, Vector3, Quaternion, Matrix4, Color,
+  CatmullRomCurve3, TubeGeometry, SphereGeometry, CylinderGeometry, PlaneGeometry, BufferGeometry,
+  Float32BufferAttribute, Mesh, InstancedMesh, Points, MeshPhysicalMaterial, MeshBasicMaterial,
+  ShaderMaterial, HemisphereLight, DirectionalLight, PMREMGenerator, BackSide, AdditiveBlending,
+  SRGBColorSpace, ACESFilmicToneMapping
 } from "./assets/vendor/three/three.bundle.min.js";
 
 const host = document.querySelector(".research-scene");
 const canvas = document.querySelector("#dna-canvas");
 const viewport = host?.querySelector(".scene-viewport");
 const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
+const compact = matchMedia("(max-width: 900px)").matches;
+
+// Conceptual B-DNA proportions: ~10.5 base pairs per turn, strands offset to open a minor groove.
+// The column is deliberately taller than the stage: it runs through the centre and dissolves at the edges.
+const TURNS = 7, PAIRS = 74, RADIUS = .72, HEIGHT = 10.4, GROOVE = 2.4, BASE_TILT = -.05;
+// Matches the CSS palette tokens: ice, signal, amber; base-pair tones are tints between them.
+const COLORS = {ice: 0x8fe3e8, blue: 0x6f97f2, pairA: 0x7fd3d6, pairB: 0xc2d3f2, amber: 0xf0bf6e};
+
+const smoothstep = (a, b, x) => {const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t);};
+const damp = (current, target, rate, dt) => current + (target - current) * (1 - Math.exp(-rate * dt));
+const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
+
 let renderer;
 try {
   if (!canvas || !host || !viewport) throw new Error("DNA stage unavailable");
-  renderer = new WebGLRenderer({canvas, alpha:true, antialias:true, powerPreference:"low-power", preserveDrawingBuffer:true});
+  renderer = new WebGLRenderer({canvas, alpha: true, antialias: true, powerPreference: "high-performance"});
   renderer.setClearColor(0x07111f, 0);
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
+  let pixelRatio = Math.min(devicePixelRatio || 1, compact ? 1.75 : 2);
+  renderer.setPixelRatio(pixelRatio);
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.toneMapping = ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.1;
+  renderer.toneMappingExposure = 1.08;
+
   const world = new Scene();
-  const camera = new PerspectiveCamera(36, 1, .1, 50);
-  camera.position.set(0, 0, 8.1); camera.lookAt(0,0,0);
-  const helix = new Group();
-  helix.rotation.z = -.32;
-  world.add(helix);
-  world.add(new HemisphereLight(0xc9e7ff, 0x18304b, 1.8));
-  const key = new DirectionalLight(0xffffff, 3.4);key.position.set(3,4,5);world.add(key);
-  const rim = new DirectionalLight(0x8bcfff, 2.2);rim.position.set(-4,1,-2);world.add(rim);
-  const fill = new DirectionalLight(0x9fb7ff, 1.2);fill.position.set(-2,-3,4);world.add(fill);
-  const ice = new MeshStandardMaterial({color:0xa6f0f1,emissive:0x144449,emissiveIntensity:.3,metalness:.3,roughness:.24});
-  const blue = new MeshStandardMaterial({color:0x487bdc,emissive:0x10264a,emissiveIntensity:.25,metalness:.32,roughness:.25});
-  const pairA = new MeshStandardMaterial({color:0x7ed8d2,metalness:.12,roughness:.38});
-  const pairB = new MeshStandardMaterial({color:0xc3d2ed,metalness:.12,roughness:.38});
-  const sphere = new SphereGeometry(.105, 12, 8);
-  const cylinder = new CylinderGeometry(.04,.04,1,8);
-  const up = new Vector3(0,1,0);
-  const pairMeshes=[];
-  const highlighted = new MeshStandardMaterial({color:0xf2c274,emissive:0x5c3009,emissiveIntensity:.22,metalness:.15,roughness:.34});
-  const position = (fraction, opposite=0) => {
-    const angle = fraction * Math.PI * 5.2 + opposite;
-    return new Vector3(Math.cos(angle)*.69,(fraction-.5)*4.6,Math.sin(angle)*.69);
+  const camera = new PerspectiveCamera(34, 1, .1, 60);
+  camera.position.set(0, 0, 9);
+
+  // A small procedural studio, prefiltered once, gives the clearcoat something to reflect.
+  {
+    const pmrem = new PMREMGenerator(renderer);
+    const studio = new Scene();
+    const disposables = [];
+    const add = (geometry, material, setup) => {const mesh = new Mesh(geometry, material); setup(mesh); studio.add(mesh); disposables.push(geometry, material);};
+    add(new SphereGeometry(20, 32, 16), new MeshBasicMaterial({color: 0x0a1726, side: BackSide}), () => {});
+    add(new PlaneGeometry(10, 6), new MeshBasicMaterial({color: new Color(0xe8fbff).multiplyScalar(3.2)}), m => {m.position.set(4, 7, 8); m.lookAt(0, 0, 0);});
+    add(new PlaneGeometry(4, 12), new MeshBasicMaterial({color: new Color(0x6fb4ff).multiplyScalar(2.4)}), m => {m.position.set(-10, 1, -3); m.lookAt(0, 0, 0);});
+    add(new PlaneGeometry(12, 3), new MeshBasicMaterial({color: new Color(0x86e6eb).multiplyScalar(.9)}), m => {m.position.set(0, -9, 4); m.lookAt(0, 0, 0);});
+    world.environment = pmrem.fromScene(studio, .04).texture;
+    world.environmentIntensity = .75;
+    disposables.forEach(item => item.dispose());
+    pmrem.dispose();
+  }
+  world.add(new HemisphereLight(0xc9e7ff, 0x0f2238, .9));
+  const key = new DirectionalLight(0xffffff, 2.6); key.position.set(3, 4, 5); world.add(key);
+  const rim = new DirectionalLight(0x7fc4ff, 2.4); rim.position.set(-4, 1.5, -3); world.add(rim);
+
+  // Group structure: tilt (pose tilt + scroll inertia) > spin (pose turn + slow axial drift).
+  const tilt = new Group(), spin = new Group();
+  tilt.add(spin); world.add(tilt);
+
+  const position = (fraction, phase = 0) => {
+    const angle = fraction * TURNS * Math.PI * 2 + phase;
+    return new Vector3(Math.cos(angle) * RADIUS, (fraction - .5) * HEIGHT, Math.sin(angle) * RADIUS);
   };
-  for (const [offset,material] of [[0,ice],[Math.PI,blue]]) {
-    const points=Array.from({length:129},(_,index)=>position(index/128,offset));
-    const curve=new CatmullRomCurve3(points);
-    helix.add(new Mesh(new TubeGeometry(curve,160,.072,10,false),material));
-  }
-  function rod(start,end,material) {
-    const mesh=new Mesh(cylinder,material), difference=end.clone().sub(start);
-    mesh.position.copy(start).add(end).multiplyScalar(.5);
-    mesh.scale.y=difference.length();mesh.quaternion.setFromUnitVectors(up,difference.normalize());
-    helix.add(mesh);
-    return mesh;
-  }
-  const pairCount=matchMedia("(max-width:760px)").matches ? 27 : 33;
-  for(let index=0;index<pairCount;index++) {
-    const fraction=index/(pairCount-1), a=position(fraction),b=position(fraction,Math.PI),middle=a.clone().add(b).multiplyScalar(.5);
-    const meshes=[];
-    for(const [point,material] of [[a,ice],[b,blue]]) {const node=new Mesh(sphere,material);node.position.copy(point);helix.add(node);meshes.push({mesh:node,material});}
-    const leftMaterial=index%2 ? pairA : pairB,rightMaterial=index%2 ? pairB : pairA;
-    meshes.push({mesh:rod(a,middle,leftMaterial),material:leftMaterial},{mesh:rod(middle,b,rightMaterial),material:rightMaterial});
-    pairMeshes.push({fraction,meshes});
+  const physical = options => new MeshPhysicalMaterial({clearcoat: 1, clearcoatRoughness: .16, roughness: .3, metalness: .04, ...options});
+
+  const strands = [];
+  for (const [phase, color, emissive] of [[0, COLORS.ice, 0x0c3a40], [GROOVE, COLORS.blue, 0x0b1f4d]]) {
+    const curve = new CatmullRomCurve3(Array.from({length: 513}, (_, i) => position(i / 512, phase)));
+    const radial = compact ? 14 : 20;
+    const geometry = new TubeGeometry(curve, compact ? 900 : 1400, .066, radial, false);
+    const mesh = new Mesh(geometry, physical({color, emissive, emissiveIntensity: .32}));
+    spin.add(mesh);
+    strands.push({mesh, total: geometry.index.count, stride: radial * 6});
   }
 
-  const journey=document.querySelector('#research-journey');
-  const content=journey.querySelector('.journey-content');
-  const pause=host.querySelector('.motion-toggle');
-  const title=host.querySelector('.chapter-title');
-  const summary=host.querySelector('.chapter-summary');
-  const links=[...host.querySelectorAll('.chapter-links a')];
-  const chapters=[
-    {id:'research-intro',title:'Biology meets computation',summary:'One thread through the work. Scroll to follow it.',band:null,pose:[.3,.08,-.18,0,1]},
-    {id:'openvax',title:'Engineering a workflow',summary:'OpenVax · patient-keyed pipelines in Nextflow',band:[0,.24],pose:[1.6,-.15,.12,-.12,1.06]},
-    {id:'spatial',title:'Reading spatial patterns',summary:'Spatial Insights · compare settings, inspect agreement',band:[.25,.49],pose:[3.1,.14,-.2,.08,1.04]},
-    {id:'tinyvariant',title:'Questioning the model',summary:'TinyVariant · a simpler baseline sets the bar',band:[.5,.74],pose:[4.6,-.12,.18,-.08,1.06]},
-    {id:'runrisk',title:'Understanding a run',summary:'Workflow telemetry · retrospective triage',band:[.75,1],pose:[6.1,.15,-.14,.1,1.04]},
-    {id:'experience',title:'From bench to pipeline',summary:'Laboratory experience meets computational practice.',band:null,pose:[6.15,0,-.2,0,1]},
-    {id:'about',title:'The person behind the work',summary:'Biology, software, and care with the evidence.',band:null,pose:[6.9,.08,.12,0,1]},
-    {id:'contact',title:'Start a conversation',summary:'A workflow, a dataset, or a research question.',band:null,pose:[7.65,0,-.25,0,1]}
+  // Nucleotides and base-pair rungs are instanced: four draw calls for the whole ladder.
+  const nucleotides = new InstancedMesh(new SphereGeometry(.112, compact ? 20 : 28, compact ? 14 : 18), physical({color: 0xffffff, clearcoat: .85, roughness: .26}), PAIRS * 2);
+  const rungs = new InstancedMesh(new CylinderGeometry(.04, .04, 1, compact ? 12 : 16, 1, true), physical({color: 0xffffff, clearcoat: .45, roughness: .4}), PAIRS * 2);
+  spin.add(nucleotides, rungs);
+  const up = new Vector3(0, 1, 0), unit = new Vector3(1, 1, 1), matrix = new Matrix4(), scratch = new Vector3();
+  const instances = {nucleotides: [], rungs: []};
+  const pairs = [];
+  const base = {ice: new Color(COLORS.ice), blue: new Color(COLORS.blue), pairA: new Color(COLORS.pairA), pairB: new Color(COLORS.pairB)};
+  const amber = new Color(COLORS.amber), mixed = new Color();
+  for (let i = 0; i < PAIRS; i++) {
+    const fraction = i / (PAIRS - 1), a = position(fraction), b = position(fraction, GROOVE);
+    const middle = a.clone().add(b).multiplyScalar(.5), across = b.clone().sub(a).normalize();
+    const gap = across.clone().multiplyScalar(.032); // a hint of the hydrogen-bond gap between bases
+    for (const point of [a, b]) instances.nucleotides.push({position: point, quaternion: new Quaternion(), scale: unit.clone()});
+    for (const [start, end] of [[a, middle.clone().sub(gap)], [middle.clone().add(gap), b]]) {
+      const length = start.distanceTo(end);
+      instances.rungs.push({position: start.clone().add(end).multiplyScalar(.5), quaternion: new Quaternion().setFromUnitVectors(up, end.clone().sub(start).normalize()), scale: new Vector3(1, length, 1)});
+    }
+    const flip = i % 2;
+    pairs.push({fraction, weight: 0, target: 0, colors: [base.ice, base.blue, flip ? base.pairA : base.pairB, flip ? base.pairB : base.pairA]});
+  }
+  function writeMatrices(progress) {
+    for (const [mesh, list, perPair] of [[nucleotides, instances.nucleotides, 2], [rungs, instances.rungs, 2]]) {
+      list.forEach((item, index) => {
+        const fraction = pairs[Math.floor(index / perPair)].fraction;
+        const grow = progress >= 1 ? 1 : easeOutCubic(smoothstep(fraction - .035, fraction + .01, progress));
+        scratch.copy(item.scale).multiplyScalar(Math.max(grow, .0001));
+        mesh.setMatrixAt(index, matrix.compose(item.position, item.quaternion, scratch));
+      });
+      mesh.instanceMatrix.needsUpdate = true;
+    }
+  }
+  function writeColors() {
+    pairs.forEach((pair, i) => {
+      nucleotides.setColorAt(i * 2, mixed.lerpColors(pair.colors[0], amber, pair.weight));
+      nucleotides.setColorAt(i * 2 + 1, mixed.lerpColors(pair.colors[1], amber, pair.weight));
+      rungs.setColorAt(i * 2, mixed.lerpColors(pair.colors[2], amber, pair.weight));
+      rungs.setColorAt(i * 2 + 1, mixed.lerpColors(pair.colors[3], amber, pair.weight));
+    });
+    nucleotides.instanceColor.needsUpdate = rungs.instanceColor.needsUpdate = true;
+  }
+
+  // Three particle depths. Real z positions make scroll and pointer movement produce true parallax.
+  const particleVertex = /* glsl */ `
+    attribute float aSize; attribute float aPhase; attribute float aSpeed;
+    uniform float uTime; uniform float uScroll; uniform float uDepth; uniform float uPixelRatio; uniform float uSpan; uniform float uReveal;
+    varying float vAlpha;
+    void main() {
+      vec3 p = position;
+      p.y = mod(p.y + uTime * aSpeed + uScroll * uDepth + uSpan * .5, uSpan) - uSpan * .5;
+      p.x += sin(uTime * aSpeed * 3.1 + aPhase) * .16;
+      vec4 mv = modelViewMatrix * vec4(p, 1.);
+      gl_Position = projectionMatrix * mv;
+      gl_PointSize = aSize * uPixelRatio * (7. / max(-mv.z, .5));
+      float edge = 1. - smoothstep(uSpan * .32, uSpan * .5, abs(p.y));
+      vAlpha = edge * (.6 + .4 * sin(uTime * .8 + aPhase)) * uReveal;
+    }`;
+  const particleFragment = /* glsl */ `
+    uniform vec3 uColor; uniform float uOpacity; uniform float uCore;
+    varying float vAlpha;
+    void main() {
+      float d = length(gl_PointCoord - .5) * 2.;
+      float a = (1. - smoothstep(uCore, 1., d)) * vAlpha * uOpacity;
+      if (a < .002) discard;
+      gl_FragColor = vec4(uColor, a);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+    }`;
+  const layers = [];
+  function particleLayer({count, x, z, span, size, speed, color, opacity, core, depth}) {
+    const random = (min, max) => min + Math.random() * (max - min);
+    const data = {position: [], aSize: [], aPhase: [], aSpeed: []};
+    for (let i = 0; i < count; i++) {
+      data.position.push(random(-x, x), random(-span / 2, span / 2), random(z[0], z[1]));
+      data.aSize.push(random(size[0], size[1])); data.aPhase.push(random(0, Math.PI * 2)); data.aSpeed.push(random(speed[0], speed[1]));
+    }
+    const geometry = new BufferGeometry();
+    geometry.setAttribute("position", new Float32BufferAttribute(data.position, 3));
+    for (const name of ["aSize", "aPhase", "aSpeed"]) geometry.setAttribute(name, new Float32BufferAttribute(data[name], 1));
+    const material = new ShaderMaterial({
+      vertexShader: particleVertex, fragmentShader: particleFragment, transparent: true, depthWrite: false, blending: AdditiveBlending,
+      uniforms: {uTime: {value: 0}, uScroll: {value: 0}, uDepth: {value: depth}, uPixelRatio: {value: pixelRatio}, uSpan: {value: span}, uReveal: {value: 0},
+        uColor: {value: new Color(color)}, uOpacity: {value: opacity}, uCore: {value: core}}
+    });
+    const points = new Points(geometry, material);
+    points.frustumCulled = false; // positions wrap in the shader
+    world.add(points); layers.push(material);
+  }
+  particleLayer({count: compact ? 240 : 560, x: 10, z: [-14, -3], span: 13, size: [1.1, 3], speed: [.03, .09], color: 0x8fb4e8, opacity: .55, core: 0, depth: .45});
+  particleLayer({count: compact ? 36 : 70, x: 3.4, z: [-2.4, 1.6], span: 8, size: [2.4, 5], speed: [.05, .14], color: 0xb4eef1, opacity: .8, core: .15, depth: 1.1});
+  particleLayer({count: compact ? 6 : 12, x: 4.6, z: [3, 5.4], span: 10, size: [26, 64], speed: [.04, .1], color: 0xc5e6ff, opacity: .08, core: .55, depth: 2.6});
+
+  // Chapters. Each pose: [axial turn, tilt x, tilt z, vertical offset, scale].
+  const journey = document.querySelector("#research-journey");
+  const content = journey.querySelector(".journey-content");
+  const copy = host.querySelector(".chapter-copy");
+  const title = host.querySelector(".chapter-title");
+  const summary = host.querySelector(".chapter-summary");
+  const links = [...host.querySelectorAll(".chapter-links a")];
+  const chapters = [
+    {id: "research-intro", title: "A question about folding", summary: "Distant variants, chromatin contacts and gene expression.", band: null, pose: [.3, .06, 0, 0, 1]},
+    {id: "hic", title: "Contacts and expression", summary: "Xuan Lab · Hi-C-supported distal variants in brain cortex", band: 0, pose: [1.6, -.08, .04, 0, 1.04]},
+    {id: "spatial", title: "Reading tissue architecture", summary: "Breast cancer Visium · how stable are the domains?", band: 1, pose: [3.1, .08, -.04, 0, 1.02]},
+    {id: "tinyvariant", title: "Questioning the model", summary: "ClinVar · a simpler baseline sets the bar", band: 2, pose: [4.6, -.07, .04, 0, 1.04]},
+    {id: "openvax", title: "From tumor to candidates", summary: "Neoantigen prioritization in Nextflow", band: 3, pose: [6.1, .08, -.03, 0, 1.02]},
+    {id: "experience", title: "From bench to sequence", summary: "Laboratory training behind the computational work.", band: null, pose: [6.6, 0, -.03, 0, 1]},
+    {id: "about", title: "The person behind the work", summary: "Bench training, statistical genetics, open questions.", band: null, pose: [7.3, .05, .03, 0, 1]},
+    {id: "contact", title: "Start a conversation", summary: "A lab, a dataset or a regulatory question.", band: null, pose: [8.1, 0, -.04, 0, .98]}
   ];
-  let anchors=[], frame=0,last=0,visible=true,paused=false,activeId='',pose=[...chapters[0].pose];
-  const render=()=>{helix.rotation.set(pose[1],pose[0],pose[2]);helix.position.y=pose[3];helix.scale.setScalar(pose[4]);renderer.render(world,camera);};
-  const stop=()=>{cancelAnimationFrame(frame);frame=0;last=0;};
-  function requestUpdate(){if(!frame && visible && !document.hidden)frame=requestAnimationFrame(update);}
-  function selectChapter(chapter){
-    if(activeId===chapter.id)return;
-    document.getElementById(activeId)?.classList.remove('chapter-active');
-    activeId=chapter.id;host.dataset.chapter=activeId;
-    document.getElementById(activeId)?.classList.add('chapter-active');
-    title.textContent=chapter.title;summary.textContent=chapter.summary;
-    links.forEach(link=>{if(link.getAttribute('href')==='#'+activeId)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');});
-    pairMeshes.forEach(pair=>{
-      const lit=chapter.band && pair.fraction>=chapter.band[0] && pair.fraction<=chapter.band[1];
-      pair.meshes.forEach(item=>{item.mesh.material=lit?highlighted:item.material;});
+
+  const state = {
+    pose: [...chapters[0].pose], target: [...chapters[0].pose], drift: 0, time: 0, inertia: 0,
+    scroll: scrollY, previousScroll: scrollY, pointer: {x: 0, y: 0}, pointerTarget: {x: 0, y: 0},
+    intro: reduce.matches ? 1 : 0, introStart: 0, colorsDirty: true, activity: 1, lastActive: 0
+  };
+  let visibleBand = [.3, .7]; // fraction of the column on screen, set by fit()
+  let anchors = [], activeId = "", visible = true, frame = 0, lastTime = 0, swapTimer = 0;
+  const frameTimes = [];
+  // Ambient motion (drift, particles) follows the visitor: it runs while they scroll or move the pointer and
+  // settles a few seconds after they stop. That meets WCAG 2.2.2 without an on-screen pause control.
+  const AWAKE_MS = 3500;
+  const moving = () => !reduce.matches;
+  const wake = () => {state.lastActive = performance.now(); requestFrame();};
+
+  function selectChapter(chapter) {
+    if (activeId === chapter.id) return;
+    document.getElementById(activeId)?.classList.remove("chapter-active");
+    activeId = chapter.id; host.dataset.chapter = activeId;
+    document.getElementById(activeId)?.classList.add("chapter-active");
+    links.forEach(link => link.getAttribute("href") === "#" + activeId ? link.setAttribute("aria-current", "location") : link.removeAttribute("aria-current"));
+    const swap = () => {title.textContent = chapter.title; summary.textContent = chapter.summary; copy.classList.remove("is-swapping");};
+    clearTimeout(swapTimer);
+    if (reduce.matches || !title.textContent) swap(); else {copy.classList.add("is-swapping"); swapTimer = setTimeout(swap, 170);}
+    applyBand(chapter);
+  }
+  // Each project lights one quarter of the part of the column that is actually visible.
+  function applyBand(chapter) {
+    const [low, high] = visibleBand, quarter = (high - low) / 4, soft = quarter * .18;
+    const band = chapter.band === null ? null : [high - quarter * (chapter.band + 1), high - quarter * chapter.band];
+    pairs.forEach(pair => {
+      pair.target = band ? smoothstep(band[0] - soft, band[0] + soft, pair.fraction) * (1 - smoothstep(band[1] - soft, band[1] + soft, pair.fraction)) : 0;
     });
   }
-  function readAnchors(){
-    const scroll=scrollY;
-    anchors=chapters.map(chapter=>{
-      const element=document.getElementById(chapter.id),rect=element.getBoundingClientRect();
-      const offset=innerWidth<=900 && chapter.id!=='research-intro' ? innerHeight*.5 : Math.min(rect.height*.1,100);
-      return {...chapter,top:scroll+rect.top+offset};
-    }).sort((a,b)=>a.top-b.top);
-    requestUpdate();
+  function readAnchors() {
+    anchors = chapters.map(chapter => {
+      const rect = document.getElementById(chapter.id).getBoundingClientRect();
+      const offset = innerWidth <= 900 && chapter.id !== "research-intro" ? innerHeight * .5 : Math.min(rect.height * .1, 100);
+      return {...chapter, top: scrollY + rect.top + offset};
+    }).sort((a, b) => a.top - b.top);
+    requestFrame();
   }
-  function update(time){
-    frame=0;if(!visible||document.hidden)return;
-    if(last&&time-last<32){requestUpdate();return;}last=time;
-    const cursor=scrollY+innerHeight*(innerWidth<=900?.65:.42);
-    let before=anchors[0],after=anchors[0],amount=0;
-    if(cursor>=anchors.at(-1).top){before=after=anchors.at(-1);}
-    else for(let index=0;index<anchors.length-1;index++){
-      if(cursor>=anchors[index].top && cursor<anchors[index+1].top){
-        before=anchors[index];after=anchors[index+1];amount=(cursor-before.top)/(after.top-before.top);break;
-      }
+  function readTarget() {
+    if (!anchors.length) return;
+    const cursor = scrollY + innerHeight * (innerWidth <= 900 ? .65 : .42);
+    let before = anchors[0], after = anchors[0], amount = 0;
+    if (cursor >= anchors.at(-1).top) before = after = anchors.at(-1);
+    else for (let i = 0; i < anchors.length - 1; i++) {
+      if (cursor >= anchors[i].top && cursor < anchors[i + 1].top) {before = anchors[i]; after = anchors[i + 1]; amount = (cursor - before.top) / (after.top - before.top); break;}
     }
-    // The middle of a chapter holds its exact pose. Travel happens between chapters.
-    const travel=Math.max(0,Math.min(1,(amount-.65)/.35));
-    const eased=travel*travel*(3-2*travel);
-    const chapter=before;
-    selectChapter(chapter);
-    if(!paused&&!reduce.matches)pose=before.pose.map((value,index)=>value+(after.pose[index]-value)*eased);
-    render();
+    // Hold briefly at each chapter, then travel through most of the interval; damping adds inertia on top.
+    const eased = smoothstep(0, 1, (amount - .3) / .7);
+    state.target = before.pose.map((value, i) => value + (after.pose[i] - value) * eased);
+    selectChapter(before);
   }
-  let fittedAspect=0,fittedDistance=0;
-  function fit(){
-    const rect=viewport.getBoundingClientRect();if(!rect.width||!rect.height)return;
-    renderer.setSize(rect.width,rect.height,false);camera.aspect=rect.width/rect.height;
-    // Frame every chapter pose inside the model stage, including depth and tilt.
-    // Captions occupy a separate CSS region beneath this viewport.
-    if(Math.abs(fittedAspect-camera.aspect)>.001){
-      const tangent=Math.tan(camera.fov*Math.PI/360),point=new Vector3();
-      let distance=0;
-      for(let index=0;index<chapters.length;index++){
-        const start=chapters[index].pose,end=chapters[Math.min(index+1,chapters.length-1)].pose;
-        for(const t of [0,.5,1]){
-          const p=start.map((value,i)=>value+(end[i]-value)*t);
-          helix.rotation.set(p[1],p[0],p[2]);helix.position.y=p[3];helix.scale.setScalar(p[4]);helix.updateMatrixWorld(true);
-          helix.traverse(mesh=>{
-            const vertices=mesh.geometry?.attributes.position;if(!vertices)return;
-            for(let vertex=0;vertex<vertices.count;vertex++){
-              point.fromBufferAttribute(vertices,vertex).applyMatrix4(mesh.matrixWorld);
-              distance=Math.max(distance,point.z+1.06*Math.max(Math.abs(point.y)/tangent,Math.abs(point.x)/(tangent*camera.aspect)));
-            }
-          });
-        }
-      }
-      fittedDistance=distance;fittedAspect=camera.aspect;
+
+  function step(dt, now) {
+    readTarget();
+    const animate = moving();
+    if (state.intro < 1) {
+      if (!state.introStart) state.introStart = now;
+      state.intro = reduce.matches ? 1 : Math.min(1, (now - state.introStart) / 2000);
+      // Zip upward from the bottom of the visible column; the off-screen tail below is already formed.
+      const start = Math.max(0, visibleBand[0] - .08);
+      const drawn = state.intro >= 1 ? 1 : start + (1 - start) * easeOutCubic(state.intro);
+      strands.forEach(strand => strand.mesh.geometry.setDrawRange(0, state.intro >= 1 ? Infinity : Math.floor(strand.total * drawn / strand.stride) * strand.stride));
+      writeMatrices(drawn);
     }
-    camera.position.z=fittedDistance;camera.updateProjectionMatrix();
-    render();readAnchors();
+    if (reduce.matches) state.pose = [...chapters[0].pose];
+    else state.pose = state.pose.map((value, i) => damp(value, state.target[i], 3.6, dt));
+    if (!state.lastActive) state.lastActive = now;
+    const awake = animate && (now - state.lastActive < AWAKE_MS || state.intro < 1);
+    state.activity = damp(state.activity, awake ? 1 : 0, awake ? 3 : 1.1, dt);
+    if (state.activity < .002 && !awake) state.activity = 0;
+    const previous = state.scroll;
+    state.scroll = reduce.matches ? 0 : damp(state.scroll, scrollY, 7, dt);
+    const velocity = dt > 0 ? (state.scroll - previous) / dt / Math.max(innerHeight, 1) : 0;
+    state.inertia = damp(state.inertia, animate ? Math.max(-.05, Math.min(.05, -velocity * .035)) : 0, 4.5, dt);
+    if (animate) {state.drift += dt * .085 * state.activity; state.time += dt * state.activity;}
+    const pointerOn = animate && finePointer.matches;
+    state.pointer.x = damp(state.pointer.x, pointerOn ? state.pointerTarget.x : 0, 2.6, dt);
+    state.pointer.y = damp(state.pointer.y, pointerOn ? state.pointerTarget.y : 0, 2.6, dt);
+    let colorChange = state.colorsDirty;
+    pairs.forEach(pair => {
+      let next = reduce.matches ? pair.target : damp(pair.weight, pair.target, 5.5, dt);
+      if (Math.abs(next - pair.target) <= .0005) next = pair.target; // snap the tail so the loop can sleep
+      if (next !== pair.weight) colorChange = true;
+      pair.weight = next;
+    });
+    if (colorChange) {writeColors(); state.colorsDirty = false;}
+
+    const [turn, tiltX, tiltZ, offset, scale] = state.pose;
+    spin.rotation.y = turn + state.drift;
+    tilt.rotation.set(tiltX, 0, BASE_TILT + tiltZ + state.inertia);
+    tilt.position.y = offset;
+    tilt.scale.setScalar(scale);
+    camera.position.x = state.pointer.x * .42;
+    camera.position.y = state.pointer.y * .26;
+    camera.lookAt(0, 0, 0);
+    const reveal = easeOutCubic(Math.min(1, state.intro * 1.4));
+    for (const material of layers) {
+      material.uniforms.uTime.value = state.time;
+      material.uniforms.uScroll.value = state.scroll / Math.max(innerHeight, 1);
+      material.uniforms.uReveal.value = reveal;
+    }
+    document.documentElement.style.setProperty("--scene-px", state.pointer.x.toFixed(4));
+    document.documentElement.style.setProperty("--scene-py", state.pointer.y.toFixed(4));
+    document.documentElement.style.setProperty("--scene-turn", (state.drift + turn).toFixed(4));
   }
-  function syncPause(){
-    pause.disabled=reduce.matches;
-    pause.textContent=reduce.matches?'Reduced motion':paused?'Resume 3D motion':'Pause 3D motion';
+  const pointerSettled = () => {
+    const on = moving() && finePointer.matches;
+    return Math.abs(state.pointer.x - (on ? state.pointerTarget.x : 0)) + Math.abs(state.pointer.y - (on ? state.pointerTarget.y : 0)) < 1e-4;
+  };
+  const settled = () => state.intro >= 1 && pairs.every(pair => pair.weight === pair.target)
+    && state.activity === 0
+    && state.pose.every((value, i) => reduce.matches || Math.abs(value - state.target[i]) < 1e-4)
+    && Math.abs(state.inertia) < 1e-4 && pointerSettled()
+    && (reduce.matches || Math.abs(state.scroll - scrollY) < .5);
+
+  function requestFrame() {if (!frame && visible && !document.hidden) frame = requestAnimationFrame(tick);}
+  function stop() {cancelAnimationFrame(frame); frame = 0; lastTime = 0;}
+  function tick(now) {
+    frame = 0;
+    const dt = lastTime ? Math.min((now - lastTime) / 1000, .05) : 1 / 60;
+    lastTime = now;
+    step(dt, now);
+    renderer.render(world, camera);
+    adapt(dt);
+    if (!settled()) requestFrame(); else lastTime = 0;
   }
-  pause.hidden=false;
-  pause.addEventListener('click',()=>{paused=!paused;syncPause();requestUpdate();});
-  addEventListener('scroll',requestUpdate,{passive:true});
-  addEventListener('resize',fit);
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else requestUpdate();});
-  reduce.addEventListener('change',()=>{stop();if(reduce.matches)pose=[...chapters[0].pose];syncPause();requestUpdate();});
-  document.querySelectorAll('details').forEach(detail=>detail.addEventListener('toggle',readAnchors));
-  new MutationObserver(readAnchors).observe(document.querySelector('.project-list'),{childList:true});
-  if('ResizeObserver' in window){new ResizeObserver(fit).observe(viewport);new ResizeObserver(readAnchors).observe(content);}
-  if('IntersectionObserver' in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(!visible)stop();else requestUpdate();},{threshold:.01}).observe(viewport);
-  canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();stop();pause.hidden=true;host.classList.remove('dna-ready');host.dataset.dnaUnavailable='true';});
-  host.classList.add('dna-ready','scene-ready');host.dataset.activeScene='dna';
-  document.documentElement.classList.add('has-dna-journey');
-  syncPause();fit();
-} catch {
+  // If a device can't hold ~40fps, step the pixel ratio down once or twice rather than stutter.
+  function adapt(dt) {
+    frameTimes.push(dt);
+    if (frameTimes.length < 90) return;
+    const average = frameTimes.reduce((sum, value) => sum + value, 0) / frameTimes.length;
+    frameTimes.length = 0;
+    if (average > 1 / 40 && pixelRatio > 1) {
+      pixelRatio = Math.max(1, pixelRatio - .5);
+      renderer.setPixelRatio(pixelRatio);
+      layers.forEach(material => {material.uniforms.uPixelRatio.value = pixelRatio;});
+      fit();
+    }
+  }
+
+  // Size the column by width so it fills the centre of the layout; its length runs past the stage edges.
+  let fittedDistance = 9;
+  function fit() {
+    const rect = viewport.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    renderer.setSize(rect.width, rect.height, false);
+    camera.aspect = rect.width / rect.height;
+    const tangent = Math.tan(camera.fov * Math.PI / 360);
+    const wide = innerWidth > 900;
+    const target = wide ? Math.min(470, Math.max(280, rect.width * .24)) : Math.min(rect.width * .56, rect.height * .5);
+    const diameter = (RADIUS + .13) * 2 * 1.06; // widest pose scale
+    fittedDistance = diameter * rect.width / (target * 2 * tangent * camera.aspect);
+    camera.position.z = fittedDistance;
+    camera.updateProjectionMatrix();
+    const halfVisible = fittedDistance * tangent / HEIGHT;      // half the stage height, as a fraction of the column
+    const half = Math.min(.46, halfVisible * (wide ? .74 : .7)); // keep highlights clear of the faded edges
+    visibleBand = [.5 - half, .5 + half];
+    const current = chapters.find(chapter => chapter.id === activeId);
+    if (current) applyBand(current);
+    readAnchors();
+  }
+
+  addEventListener("scroll", wake, {passive: true});
+  addEventListener("resize", fit);
+  addEventListener("pointermove", event => {
+    if (event.pointerType !== "mouse") return;
+    state.pointerTarget.x = event.clientX / innerWidth * 2 - 1;
+    state.pointerTarget.y = -(event.clientY / innerHeight * 2 - 1);
+    wake();
+  }, {passive: true});
+  document.addEventListener("pointerleave", () => {state.pointerTarget.x = state.pointerTarget.y = 0; wake();});
+  addEventListener("touchstart", wake, {passive: true});
+  document.addEventListener("visibilitychange", () => document.hidden ? stop() : requestFrame());
+  reduce.addEventListener("change", () => {
+    if (reduce.matches) {state.intro = 1; strands.forEach(s => s.mesh.geometry.setDrawRange(0, Infinity)); writeMatrices(1);}
+    requestFrame();
+  });
+  document.querySelectorAll("details").forEach(detail => detail.addEventListener("toggle", readAnchors));
+  if ("ResizeObserver" in window) {new ResizeObserver(fit).observe(viewport); new ResizeObserver(readAnchors).observe(content);}
+  if ("IntersectionObserver" in window) new IntersectionObserver(entries => {visible = entries[0].isIntersecting; visible ? requestFrame() : stop();}, {threshold: .01}).observe(viewport);
+  canvas.addEventListener("webglcontextlost", event => {
+    event.preventDefault(); stop();
+    host.classList.remove("dna-ready"); host.dataset.dnaUnavailable = "true";
+  });
+
+  if (["localhost", "127.0.0.1"].includes(location.hostname)) Object.assign(window, {__renderer__: renderer, __scene__: world, __camera__: camera});
+  writeMatrices(state.intro);
+  if (state.intro >= 1) strands.forEach(s => s.mesh.geometry.setDrawRange(0, Infinity));
+  host.classList.add("dna-ready", "scene-ready");
+  host.dataset.activeScene = "dna";
+  document.documentElement.classList.add("has-dna-journey");
+  fit();
+} catch (error) {
+  console.warn("DNA scene unavailable; showing the static illustration.", error);
   renderer?.dispose();
-  host?.classList.remove('dna-ready','scene-ready');
-  if(host)host.dataset.dnaUnavailable='true';
+  host?.classList.remove("dna-ready", "scene-ready");
+  if (host) host.dataset.dnaUnavailable = "true";
 }

@@ -513,3 +513,251 @@ footer a,footer>div {color:var(--night-muted)}
 /* Keep the lit molecule and its chapter label in separate vertical regions. */
 @media(min-width:901px) {.scene-viewport {height:calc(100% - 220px)}}
 @media(max-width:900px) {.scene-viewport {height:44svh}}
+
+/* PhD-first refinement (Dec 2026): the research question leads; Hi-C research is the first chapter. */
+:root {--amber:#f2c274;--rule:#2a4258}
+.journey-content .hero-text h1.question-title {font-size:clamp(34px,3.15vw,52px);line-height:1.08;letter-spacing:-.035em;max-width:16ch}
+.hero-text h1 span:nth-child(3) {animation-delay:220ms}
+.hero-profile .hero-support span {display:block}
+.journey-content .work-heading>p {margin-top:16px;color:var(--night-muted)}
+.interests-title {font:500 var(--text)/1.5 var(--body);letter-spacing:0;margin-top:36px;color:var(--night-ink)}
+.interest-list {list-style:none;padding:0;margin:12px 0 0;border-bottom:1px solid var(--rule)}
+.interest-list li {padding:12px 0;border-top:1px solid var(--rule);font-size:15px;line-height:1.5;color:var(--night-ink)}
+.journey-content .work-heading {padding-bottom:40px}
+.project-context {font-size:13px;line-height:1.5;color:var(--night-muted);margin-bottom:14px}
+.project-credit {font-size:13px;color:var(--night-muted);margin-top:4px}
+.journey-content .project-hic .project-copy {border-left:3px solid var(--amber)}
+.journey-content .detail-body strong {color:var(--night-ink);font-weight:500}
+/* Hi-C coverage evidence */
+.coverage-plot {display:grid;gap:14px}
+.coverage-plot>div {display:grid;grid-template-columns:118px 1fr auto;gap:12px;align-items:center;font-size:13px;line-height:1.3}
+.coverage-plot b {display:block;width:var(--value);height:14px;background:#7191d1;transform-origin:left}
+.coverage-plot b.hic-bar {background:#184bd6}
+.coverage-plot strong {font:500 22px/1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums;min-width:4ch;text-align:right}
+.coverage-gain {font-size:15px!important;margin-top:18px;color:#152c43}
+.overlap-caption {margin-top:26px;font-weight:500}
+.overlap-strip {display:flex;height:16px;margin-top:10px;gap:2px}
+.overlap-strip i,.key {display:block;background:#184bd6}
+.overlap-strip i {flex:0 0 var(--share)}
+.only-proximal {background:#7191d1!important}
+.shared {background:#184bd6!important}
+.only-hic {background:#b7791f!important}
+.key {display:inline-block;width:10px;height:10px;margin-right:8px;vertical-align:0}
+.hic-artifact table {margin-top:12px}
+.hic-artifact tbody th {font-weight:400}
+.mean-row th,.mean-row td {font-weight:500;border-top:1px solid #9fb3c6}
+.model-result small {font-size:13px;color:#3d566e}
+/* Experience: research first, then other work */
+.presentation {background:var(--panel);padding:24px;margin-top:8px;border-left:3px solid var(--amber)}
+.presentation h3 {font:500 var(--text)/1.5 var(--body);letter-spacing:0;margin-bottom:10px}
+.presentation p {font-size:14px;line-height:1.6;color:var(--night-muted)}
+.presentation cite {font-style:italic;color:var(--night-ink)}
+.timeline-heading {font:500 22px/1.2 var(--display);letter-spacing:-.02em;margin:48px 0 20px}
+.journey-content .toolkit>div+div {margin-top:20px}
+.journey-content .toolkit h3 {margin-bottom:4px}
+.journey-content .cv-links a.cv-primary {background:var(--cyan);color:var(--night)}
+.journey-content .cv-links a.cv-primary span {color:#123049}
+.journey-content .cv-links a.cv-primary:hover {background:#b0f4f4}
+@media(prefers-reduced-motion:no-preference) {.artifact.is-entering .coverage-plot b {animation:bar-grow 700ms var(--ease-out) both}}
+@media(max-width:1190px) and (min-width:901px) {.journey-content .hero-text h1.question-title {font-size:36px}.coverage-plot>div {grid-template-columns:96px 1fr auto}}
+@media(max-width:900px) {
+ .journey-content .hero-text h1.question-title {font-size:clamp(32px,7vw,48px);max-width:18ch}
+ .journey-content .work-heading {padding:32px 0 24px}
+ .presentation {padding:24px 28px}
+ .timeline-heading {background:var(--night);padding:24px 0 8px;margin:0}
+}
+@media(max-width:420px) {.coverage-plot>div {grid-template-columns:1fr auto;row-gap:6px}.coverage-plot>div span {grid-column:1/-1}}
+@media print {.interest-list li,.presentation,.presentation p,.project-context,.project-credit {color:#000;background:#fff}}
+.journey-content .project-copy>p.project-context,.journey-content .project-copy>p.project-credit {font-size:13px;line-height:1.5;color:var(--night-muted)}
+.hic-artifact caption {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.journey-content .timeline h3 span {display:block;font-size:16px;color:var(--night-muted);margin-top:2px}
+
+/* Cinematic stage (Dec 2026): particle depth, pointer-parallax orbits, caption crossfade. */
+.scene-viewport {-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 7%,#000 84%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 7%,#000 84%,transparent 100%)}
+.orbital-trace {transform:translate(calc(-50% + var(--scene-px,0) * -14px),calc(-50% + var(--scene-py,0) * 10px)) rotate(calc(var(--scene-turn,0) * 4deg));will-change:transform}
+.orbital-trace span {transform:rotate(calc(var(--scene-turn,0) * -9deg)) translate(calc(var(--scene-px,0) * -8px),calc(var(--scene-py,0) * 6px))}
+.orbital-trace span+span {transform:rotate(calc(var(--scene-turn,0) * 6deg)) translate(calc(var(--scene-px,0) * -22px),calc(var(--scene-py,0) * 15px))}
+.chapter-copy {transition:opacity 170ms ease,transform 170ms var(--ease-out)}
+.chapter-copy.is-swapping {opacity:0;transform:translateY(6px)}
+@media(prefers-reduced-motion:reduce) {.orbital-trace,.orbital-trace span,.orbital-trace span+span {transform:translate(-50%,-50%)}.orbital-trace span,.orbital-trace span+span{transform:none}.chapter-copy.is-swapping{opacity:1;transform:none}}
+
+/* Research interests as a variant-to-disease pathway. */
+.interests-lede {font-size:14px;line-height:1.55;color:var(--night-muted);margin-top:8px;max-width:40ch}
+.interest-path {list-style:none;margin:22px 0 0;padding:0;position:relative}
+.interest-path::before {content:'';position:absolute;left:23px;top:30px;bottom:30px;width:2px;background:linear-gradient(#a6f0f1,#5a8ced 55%,var(--amber));transform-origin:top}
+.path-step {display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;align-items:center;padding:9px 0;position:relative}
+.path-node {width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:#0b1c2e;border:1px solid #2f4d69;color:#a6f0f1;position:relative;z-index:1;transition:border-color 180ms ease,background-color 180ms ease}
+.path-regulation .path-node {color:#86e6eb}
+.path-expression .path-node {color:#9db8f5}
+.path-cell .path-node {color:#b9c8ee}
+.path-disease .path-node {color:#f2d6a4;border-color:#6b5532}
+.path-glyph {width:26px;height:26px;overflow:visible}
+.path-glyph .glyph-accent {stroke:var(--amber)}
+.path-glyph circle.glyph-accent,.path-glyph rect.glyph-accent {fill:var(--amber);stroke:none}
+.path-text {display:grid;gap:2px;min-width:0}
+.path-text strong {font:500 17px/1.25 var(--display);letter-spacing:-.01em;color:var(--night-ink)}
+.path-text>span {font-size:14px;line-height:1.45;color:var(--night-muted)}
+.path-step:hover .path-node {border-color:var(--cyan);background:#102a40}
+@media(prefers-reduced-motion:no-preference) {
+ .js .interest-path::before {transform:scaleY(0);transition:transform 900ms var(--ease-out)}
+ .js .path-step {opacity:.25;transition:opacity 420ms ease}
+ .js .interest-path.is-revealed::before {transform:scaleY(1)}
+ .js .interest-path.is-revealed .path-step {opacity:1}
+ .js .interest-path.is-revealed .path-step:nth-child(2) {transition-delay:150ms}
+ .js .interest-path.is-revealed .path-step:nth-child(3) {transition-delay:300ms}
+ .js .interest-path.is-revealed .path-step:nth-child(4) {transition-delay:450ms}
+ .js .interest-path.is-revealed .path-step:nth-child(5) {transition-delay:600ms}
+}
+
+/* One panel system: dark glass for reading, pale for recorded evidence. Same border, padding and response everywhere. */
+:root {--glass:rgba(12,29,47,.8);--glass-border:#2a4560;--pad:28px;--stack:12px}
+.journey-content .project-copy,.journey-content .timeline article,.journey-content .more-work a,.journey-content .more-work a:nth-child(odd),.journey-content .presentation,.journey-content .toolkit,.journey-content .cv-links a:not(.cv-primary) {
+ background:var(--glass);border:1px solid var(--glass-border);padding:var(--pad);-webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15)}
+.journey-content .timeline article,.journey-content .more-work a {margin:0 0 var(--stack)}
+.journey-content .presentation {margin:0 0 var(--stack)}
+/* Amber marks the Hi-C research thread wherever it appears. */
+.journey-content .project-hic .project-copy,.journey-content .presentation {border-left:3px solid var(--amber)}
+.journey-content .chapter-active .project-copy {border-color:var(--cyan)}
+.journey-content .project-hic.chapter-active .project-copy {border-left-color:var(--amber)}
+.journey-content .more-work a,.journey-content .cv-links a {transition:border-color 160ms ease,background-color 160ms ease}
+.journey-content .more-work a:hover,.journey-content .cv-links a:not(.cv-primary):hover {border-color:var(--cyan);background:rgba(16,42,64,.88)}
+.journey-content .more-work a:hover strong {text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--cyan)}
+.journey-content .more-work a strong,.journey-content .timeline h3 {font:500 18px/1.3 var(--display);letter-spacing:-.01em}
+.journey-content .more-work a span {font-size:14px;line-height:1.55;margin-top:8px}
+.journey-content .timeline article>p.mono {font-size:13px;color:var(--night-muted);margin-bottom:12px;letter-spacing:0}
+.journey-content .timeline article div>p:last-child {font-size:15px;line-height:1.6;color:#d5e2f0}
+.journey-content .artifact {padding:var(--pad);border:1px solid #cddbe8}
+.journey-content .validation-artifact {border-color:#2c56c9}
+@media(max-width:900px) {
+ :root {--pad:24px}
+ /* Solid panels on small screens: blur over a live canvas costs too much battery there. */
+ .journey-content .project-copy,.journey-content .timeline article,.journey-content .more-work a,.journey-content .presentation,.journey-content .toolkit,.journey-content .cv-links a:not(.cv-primary) {background:#0d1f32;-webkit-backdrop-filter:none;backdrop-filter:none}
+ .interest-path {background:var(--night)}
+}
+@media(max-width:360px) {:root {--pad:20px}}
+@media print {.journey-content .project-copy,.journey-content .timeline article,.journey-content .more-work a,.journey-content .presentation,.journey-content .toolkit {background:#fff;border-color:#999;backdrop-filter:none}.path-node{background:#fff}}
+@media(min-width:901px) {
+ .journey-content .work-heading {width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,1.1fr) minmax(0,1fr);gap:32px;align-items:start;padding-top:80px;padding-bottom:60px}
+ .work-intro {grid-column:1}
+ .work-intro p {margin-top:16px;color:var(--night-muted);max-width:34ch}
+ .interests {grid-column:3;background:var(--glass);border:1px solid var(--glass-border);padding:var(--pad);-webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15)}
+ .interests .interests-title {margin-top:0}
+}
+@media(max-width:1190px) and (min-width:901px) {.journey-content .work-heading{grid-template-columns:minmax(0,1fr) minmax(250px,.9fr) minmax(0,1fr);gap:20px}}
+@media(max-width:900px) {.work-intro p{margin-top:16px;color:var(--night-muted)} .interests{margin-top:28px}}
+/* Every side column uses the same track as the 1fr / 1.1fr / 1fr grid, so all panel edges align. */
+@media(min-width:1191px) {
+ .journey-content {--side:calc((100% - 64px) / 3.1)}
+ .journey-content .experience-section {width:var(--side)}
+ .journey-content .supporting,.journey-content .about {width:var(--side);margin-left:calc(100% - var(--side))}
+ .journey-content .cv-section {width:var(--side)}
+}
+@media(max-width:1190px) and (min-width:901px) {
+ .journey-content {--side:calc((100% - 40px) / 2.9)}
+ .journey-content .experience-section {width:var(--side)}
+ .journey-content .supporting,.journey-content .about {width:var(--side);margin-left:calc(100% - var(--side))}
+ .journey-content .cv-section {width:var(--side)}
+}
+
+/* ── Palette "nucleoplasm" (Dec 2026). Nine tokens replace ~45 drifting hex values. ──
+   Surfaces: night, deep, slate, line. Text: ink, mist. Meaning (one job each):
+   ice = action / strand A / primary series · signal = strand B / second series · steel = baseline series · amber = Hi-C thread & active highlight.
+   All text pairs ≥ 7.9:1, data marks ≥ 4.5:1 on their panels. */
+:root {--night:#07111f;--deep:#0c1d30;--slate:#14283d;--line:#2a4560;--ink:#eef4fb;--mist:#a9bfd6;--ice:#8fe3e8;--signal:#6f97f2;--steel:#7d8fb0;--amber:#f0bf6e;
+ --cyan:var(--ice);--night-ink:var(--ink);--night-muted:var(--mist);--panel:var(--deep);--glass:rgba(12,29,48,.8);--glass-border:var(--line)}
+body,.site-header,footer,.research-journey {background:var(--night)}
+.reading-progress {background:var(--ice)}
+.scene-viewport {background:radial-gradient(ellipse at 50% 42%,#12324a 0%,#0b1e31 30%,var(--night) 64%)}
+@media(max-width:900px) {.scene-viewport {background:radial-gradient(ellipse at 50% 45%,#12324a 0%,#0b1e31 42%,var(--night) 74%)}}
+.orbital-trace,.orbital-trace span {border-color:rgba(111,151,242,.16)}
+.orbital-trace span+span {border-color:rgba(111,151,242,.11)}
+.site-header .wordmark span,.site-header .nav-contact,.hero-foot a,.journey-content .project-link,.journey-content .detail-body a,.journey-content .contact-email,.journey-content .timeline .organization {color:var(--ice)}
+.hero-profile .primary,.journey-content .cv-links a.cv-primary {background:var(--ice);color:var(--night)}
+.hero-profile .primary:hover,.journey-content .cv-links a.cv-primary:hover {background:#b4eef1}
+.journey-content .cv-links a.cv-primary span {color:#173246}
+.chapter-links a {border-color:var(--line)}
+.chapter-links a:hover,.chapter-links a[aria-current] {color:var(--ice);border-color:var(--ice)}
+.journey-content :focus-visible,.journey-rail :focus-visible,.site-header :focus-visible {outline-color:var(--ice)}
+/* Reading panels */
+.journey-content .project-copy::after {background:var(--line)}
+.journey-content .chapter-active .project-copy {border-color:var(--ice)}
+.journey-content .chapter-active .project-copy::after {background:var(--ice)}
+.journey-content .project-hic .project-copy,.journey-content .presentation,.journey-content .project-hic.chapter-active .project-copy {border-left-color:var(--amber)}
+.journey-content .detail-body figure {background:var(--slate)}
+.journey-content .more-work a:hover,.journey-content .cv-links a:not(.cv-primary):hover {border-color:var(--ice);background:rgba(20,40,61,.92)}
+@media(max-width:900px) {.journey-content .project-copy,.journey-content .timeline article,.journey-content .more-work a,.journey-content .presentation,.journey-content .toolkit,.journey-content .cv-links a:not(.cv-primary),.interests {background:var(--deep)}}
+/* Evidence panels: dark slate instead of stark white, marked by an ice top rule. */
+.journey-content .artifact,.journey-content .validation-artifact {background:var(--slate);color:var(--ink);border:1px solid var(--line);border-top:2px solid var(--ice)}
+.journey-content .artifact figcaption,.journey-content .validation-artifact figcaption {color:var(--mist)}
+.journey-content .artifact-note,.journey-content .validation-artifact .artifact-note {color:var(--mist);background:none;padding:0}
+.journey-content .artifact a,.journey-content .validation-artifact a {color:var(--ice)}
+.journey-content .artifact table caption {color:var(--mist)}
+.journey-content .artifact th,.journey-content .artifact td {color:var(--ink)}
+.journey-content .artifact tbody tr:nth-child(odd) {background:rgba(238,244,251,.04)}
+.journey-content .mean-row th,.journey-content .mean-row td {border-top-color:var(--line)}
+.journey-content .spatial-artifact.has-comparison tbody tr:not(.comparison-muted) {background:rgba(143,227,232,.1)}
+.journey-content .comparison-controls button {background:var(--deep);color:var(--mist);border:1px solid var(--line)}
+.journey-content .comparison-controls button:hover {background:#173049;color:var(--ink)}
+.journey-content .comparison-controls button[aria-pressed="true"] {background:var(--ice);color:var(--night);border-color:var(--ice)}
+.journey-content .comparison-status {color:var(--mist)}
+.journey-content .agreement-plot b,.journey-content .dot {background:var(--ice)}
+.journey-content .agreement-plot .bc2-bar,.journey-content .dot.bc2 {background:var(--signal)}
+.journey-content .coverage-plot b {background:var(--steel)}
+.journey-content .coverage-plot b.hic-bar {background:var(--ice)}
+.journey-content .coverage-plot strong,.journey-content .coverage-gain {color:var(--ink)}
+.journey-content .only-proximal {background:var(--steel)!important}
+.journey-content .shared {background:var(--signal)!important}
+.journey-content .only-hic {background:var(--amber)!important}
+.journey-content .model-result+.model-result {background:rgba(238,244,251,.04)}
+.journey-content .model-result:first-of-type strong,.journey-content .validation-artifact blockquote strong {color:var(--ice)}
+.journey-content .model-result strong {color:var(--ink)}
+.journey-content .model-result small,.journey-content .model-result span {color:var(--mist)}
+.journey-content .validation-artifact blockquote span,.journey-content .validation-artifact p {color:var(--ink)}
+/* Research-interest pathway */
+.interest-path::before {background:linear-gradient(var(--ice),var(--signal) 55%,var(--amber))}
+.path-node {background:var(--deep);border-color:var(--line);color:var(--ice)}
+.path-expression .path-node {color:var(--signal)}
+.path-cell .path-node {color:var(--mist)}
+.path-disease .path-node {color:var(--amber);border-color:rgba(240,191,110,.45)}
+.path-glyph .glyph-accent {stroke:var(--amber)}
+.path-glyph circle.glyph-accent,.path-glyph rect.glyph-accent {fill:var(--amber)}
+.path-step:hover .path-node {border-color:var(--ice);background:var(--slate)}
+@media print {.journey-content .artifact,.journey-content .validation-artifact{background:#fff;color:#000;border-color:#999}}
+.journey-content .comparison-artifact .model-result,.journey-content .comparison-artifact .model-result+.model-result {padding:20px;margin:0}
+.journey-content .comparison-artifact .model-result+.model-result {margin-top:8px}
+
+/* ── Split sections (Dec 2026): content on both sides of the central column. ── */
+.supporting-group>h3 {font:500 28px/1.15 var(--display);letter-spacing:-.025em;color:var(--ink)}
+.supporting-group>p {font-size:14px;line-height:1.55;color:var(--mist);margin:10px 0 24px;max-width:42ch}
+.journey-content .work-card {display:block;text-decoration:none;color:var(--ink)}
+.journey-content .work-card strong {display:block}
+.journey-content .work-card span {display:block;color:var(--mist)}
+/* Repository figures sit edge to edge at the top of their card, on figure paper. */
+.journey-content .work-card.has-figure img {display:block;width:calc(100% + var(--pad) * 2);max-width:none;height:auto;aspect-ratio:16/10;object-fit:contain;margin:calc(var(--pad) * -1) calc(var(--pad) * -1) 22px;padding:14px;background:#fff;border-bottom:1px solid var(--line)}
+.about-story>p {margin-top:20px;max-width:60ch;font-size:16px;line-height:1.7;color:#d5e2f0}
+.about-story .portrait {max-width:220px;margin-top:28px}
+.about-story .portrait figcaption {color:var(--mist)}
+.facts-title {font:500 22px/1.2 var(--display);letter-spacing:-.02em;color:var(--ink);margin:0 0 4px}
+.facts-title+.toolkit {margin-top:16px}
+.about-facts .education {margin-top:0}
+.about-facts .education+.facts-title {margin-top:40px}
+@media(min-width:901px) {
+ .journey-content .supporting,.journey-content .about {width:100%;margin-left:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,1.1fr) minmax(0,1fr);gap:32px;align-items:start}
+ .journey-content .supporting {padding-block:80px 140px}
+ .supporting-analyses {grid-column:1}
+ .supporting-tools {grid-column:3;margin-top:140px}
+ .journey-content .about {padding-block:110px}
+ .about-story {grid-column:1}
+ .about-facts {grid-column:3;padding-top:84px}
+}
+@media(max-width:1190px) and (min-width:901px) {.journey-content .supporting,.journey-content .about {grid-template-columns:minmax(0,1fr) minmax(250px,.9fr) minmax(0,1fr);gap:20px}}
+@media(max-width:900px) {
+ .journey-content .supporting,.journey-content .about {display:block}
+ .supporting-group>h3,.supporting-group>p,.about-story,.about-facts {background:var(--night)}
+ .supporting-group>h3 {padding-top:24px}
+ .supporting-group>p {margin:0;padding:10px 0 20px}
+ .supporting-tools {margin-top:40px}
+ .about-story,.about-facts {padding:24px}
+ .about-facts {margin-top:0}
+}
+@media print {.supporting-group>p,.about-story>p,.about-story,.about-facts{color:#000;background:#fff}}
