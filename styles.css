@@ -964,3 +964,7 @@ footer {background:var(--background-subtle)}
  .other-experience .timeline-heading {margin-top:0}
 }
 @media(max-width:1190px) and (min-width:901px) {.journey-content .experience-section>.wrap {grid-template-columns:minmax(0,1fr) minmax(250px,.9fr) minmax(0,1fr);column-gap:20px}}
+
+/* Official school marks (Dec 2026): shown on a white disc in both themes, as the marks are designed for white. */
+.edu-badge {background:#fff;border-color:var(--border-default);overflow:hidden;padding:5px}
+.edu-badge img {width:100%;height:100%;object-fit:contain;display:block}
