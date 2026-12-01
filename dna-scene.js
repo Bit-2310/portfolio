@@ -309,12 +309,105 @@ try {
 
   function requestFrame() {if (!frame && visible && !document.hidden) frame = requestAnimationFrame(tick);}
   function stop() {cancelAnimationFrame(frame); frame = 0; lastTime = 0;}
+
+  // Tethers: thin lines that attach each reading panel, and each experience entry, to the nearest front-facing base
+  // on the helix. Brightness follows distance from the middle of the screen, so only one or two read as "lit".
+  const SVG = "http://www.w3.org/2000/svg";
+  const tetherLayer = document.createElementNS(SVG, "svg");
+  tetherLayer.setAttribute("class", "tethers");
+  tetherLayer.setAttribute("aria-hidden", "true");
+  host.appendChild(tetherLayer);
+  const tethers = [...document.querySelectorAll(".journey-content .project-copy, .journey-content .interests, .journey-content .timeline article")].map(element => {
+    const group = document.createElementNS(SVG, "g");
+    const path = document.createElementNS(SVG, "path");
+    const port = document.createElementNS(SVG, "circle");
+    const node = document.createElementNS(SVG, "circle");
+    port.setAttribute("r", "3"); port.setAttribute("class", "tether-port");
+    node.setAttribute("r", "4.5"); node.setAttribute("class", "tether-node");
+    const halo = document.createElementNS(SVG, "circle");
+    halo.setAttribute("r", "10"); halo.setAttribute("class", "tether-halo");
+    path.setAttribute("class", "tether-line");
+    group.append(path, port, halo, node);
+    const isTimeline = element.matches(".timeline article");
+    let label = null;
+    if (isTimeline) {
+      const year = (element.querySelector(".mono")?.textContent.match(/\d{4}/) || [""])[0];
+      label = document.createElementNS(SVG, "text");
+      label.setAttribute("class", "tether-label");
+      label.textContent = year;
+      group.append(label);
+    }
+    group.classList.toggle("is-amber", !!element.closest(".project-hic"));
+    group.style.opacity = "0";
+    tetherLayer.append(group);
+    const isProject = element.matches(".project-copy");
+    return {element, group, path, port, node, halo, label, isProject, anchorOffset: isTimeline ? 30 : isProject ? 150 : 52};
+  });
+  const projected = instances.nucleotides.map(() => ({x: 0, y: 0, front: false}));
+  const basePoint = new Vector3(), view = new Vector3();
+  const tetherOn = () => innerWidth > 900 && state.intro > .85;
+  // Read phase: element geometry only, before anything this frame writes styles.
+  function measureTethers() {
+    if (!tetherOn()) return null;
+    return {host: host.getBoundingClientRect(), stage: viewport.getBoundingClientRect(), rects: tethers.map(t => t.element.getBoundingClientRect())};
+  }
+  // Write phase: project bases with this frame's matrices, then route each tether.
+  function drawTethers(measure) {
+    tetherLayer.style.display = measure ? "" : "none";
+    if (!measure) return;
+    const {host: frameRect, stage, rects} = measure;
+    instances.nucleotides.forEach((item, i) => {
+      basePoint.copy(item.position).applyMatrix4(spin.matrixWorld);
+      view.copy(basePoint).applyMatrix4(camera.matrixWorldInverse);
+      basePoint.project(camera);
+      const point = projected[i];
+      point.x = stage.left - frameRect.left + (basePoint.x + 1) / 2 * stage.width;
+      point.y = stage.top - frameRect.top + (1 - basePoint.y) / 2 * stage.height;
+      point.front = view.z > -camera.position.z; // nearer than the helix axis
+    });
+    const centerX = stage.left - frameRect.left + stage.width / 2;
+    const top = stage.top - frameRect.top + stage.height * .1, bottom = stage.top - frameRect.top + stage.height * .8;
+    tethers.forEach((tether, index) => {
+      const rect = rects[index];
+      const left = rect.left + rect.width / 2 < innerWidth / 2;
+      const edgeX = (left ? rect.right : rect.left) - frameRect.left;
+      const anchorY = rect.top - frameRect.top + Math.min(tether.anchorOffset, rect.height / 2);
+      if (!rect.height || anchorY < top || anchorY > bottom) {tether.group.style.opacity = "0"; return;}
+      // A project panel attaches inside its own highlighted quarter of the helix when that quarter is lit.
+      const ownBand = tether.isProject && tether.element.closest(".chapter-active") && pairs.some(pair => pair.weight > .5);
+      let best = null, bestCost = Infinity;
+      for (let i = 0; i < projected.length; i++) {
+        const point = projected[i];
+        if (left ? point.x > centerX + 4 : point.x < centerX - 4) continue;
+        if (ownBand && pairs[Math.floor(i / 2)].weight < .5) continue;
+        const cost = Math.abs(point.y - anchorY) + Math.abs(point.x - edgeX) * .3 + (point.front ? 0 : 48);
+        if (cost < bestCost) {bestCost = cost; best = point;}
+      }
+      if (!best) {tether.group.style.opacity = "0"; return;}
+      const reach = best.x - edgeX;
+      tether.path.setAttribute("d", `M${edgeX.toFixed(1)},${anchorY.toFixed(1)} C${(edgeX + reach * .55).toFixed(1)},${anchorY.toFixed(1)} ${(best.x - reach * .3).toFixed(1)},${best.y.toFixed(1)} ${best.x.toFixed(1)},${best.y.toFixed(1)}`);
+      tether.port.setAttribute("cx", edgeX.toFixed(1)); tether.port.setAttribute("cy", anchorY.toFixed(1));
+      tether.node.setAttribute("cx", best.x.toFixed(1)); tether.node.setAttribute("cy", best.y.toFixed(1));
+      tether.halo.setAttribute("cx", best.x.toFixed(1)); tether.halo.setAttribute("cy", best.y.toFixed(1));
+      if (tether.label) {
+        tether.label.setAttribute("x", (edgeX + (left ? 12 : -12)).toFixed(1));
+        tether.label.setAttribute("y", (anchorY - 9).toFixed(1));
+        tether.label.setAttribute("text-anchor", left ? "start" : "end");
+      }
+      const distance = Math.min(1, Math.abs(anchorY + frameRect.top - innerHeight * .45) / (innerHeight * .48));
+      const weight = smoothstep(0, 1, 1 - distance);
+      tether.group.style.opacity = (.12 + .88 * weight).toFixed(3);
+    });
+  }
+
   function tick(now) {
     frame = 0;
     const dt = lastTime ? Math.min((now - lastTime) / 1000, .05) : 1 / 60;
     lastTime = now;
+    const measure = measureTethers();
     step(dt, now);
     renderer.render(world, camera);
+    drawTethers(measure);
     adapt(dt);
     if (!settled()) requestFrame(); else lastTime = 0;
   }
