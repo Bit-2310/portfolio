@@ -952,3 +952,15 @@ footer {background:var(--background-subtle)}
 .tool:hover {border-color:var(--action-strong);color:var(--text-default)}
 .tool:hover svg {color:var(--action-strong)}
 .journey-content .toolkit>div+div {margin-top:18px}
+
+/* Experience: research on the left, other experience on the right of the helix (Dec 2026). */
+@media(min-width:901px) {
+ .journey-content .experience-section {width:100%}
+ .journey-content .experience-section>.wrap {display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,1.1fr) minmax(0,1fr);column-gap:32px;align-items:start}
+ .journey-content .experience-section .section-intro {grid-column:1;grid-row:1}
+ .journey-content .experience-section>.wrap>.timeline {grid-column:1;grid-row:2}
+ .journey-content .experience-section .presentation {grid-column:1;grid-row:3}
+ .other-experience {grid-column:3;grid-row:2/span 2;margin-top:120px}
+ .other-experience .timeline-heading {margin-top:0}
+}
+@media(max-width:1190px) and (min-width:901px) {.journey-content .experience-section>.wrap {grid-template-columns:minmax(0,1fr) minmax(250px,.9fr) minmax(0,1fr);column-gap:20px}}
