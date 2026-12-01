@@ -19,7 +19,7 @@ const compact = matchMedia("(max-width: 900px)").matches;
 // The column is deliberately taller than the stage: it runs through the centre and dissolves at the edges.
 const TURNS = 7, PAIRS = 74, RADIUS = .72, HEIGHT = 10.4, GROOVE = 2.4, BASE_TILT = -.05;
 // Matches the CSS palette tokens: ice, signal, amber; base-pair tones are tints between them.
-const COLORS = {ice: 0x8fe3e8, blue: 0x6f97f2, pairA: 0x7fd3d6, pairB: 0xc2d3f2, amber: 0xf0bf6e};
+const COLORS = {ice: 0x97dce0, blue: 0x698fe5, pairA: 0x71bdc1, pairB: 0xb5d1f1, amber: 0xf0c784}; // ice-11, signal-9, ice-10, navy-11, amber-11
 
 const smoothstep = (a, b, x) => {const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t);};
 const damp = (current, target, rate, dt) => current + (target - current) * (1 - Math.exp(-rate * dt));
@@ -29,7 +29,7 @@ let renderer;
 try {
   if (!canvas || !host || !viewport) throw new Error("DNA stage unavailable");
   renderer = new WebGLRenderer({canvas, alpha: true, antialias: true, powerPreference: "high-performance"});
-  renderer.setClearColor(0x07111f, 0);
+  renderer.setClearColor(0x04172b, 0);
   let pixelRatio = Math.min(devicePixelRatio || 1, compact ? 1.75 : 2);
   renderer.setPixelRatio(pixelRatio);
   renderer.outputColorSpace = SRGBColorSpace;

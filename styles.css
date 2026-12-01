@@ -788,3 +788,33 @@ body,.site-header,footer,.research-journey {background:var(--night)}
 .tethers g.is-amber .tether-halo {stroke:var(--amber)}
 .tether-node {stroke:var(--night);stroke-width:1.5}
 @media(max-width:900px) {.interests {background:var(--deep);border:1px solid var(--line);padding:24px} .interest-path {background:none}}
+
+/* ── Color system (Dec 2026): site tokens now resolve to the generated semantic layer in assets/tokens/.
+   Primitives: Nucleoplasm (navy, ice, signal, amber; OKLCH Radix 12-step). Semantics: Role x Level.
+   Change colors in the palette tool and regenerate those files, not here. ── */
+:root {
+ --night:var(--background-default);--deep:var(--surface-default);--slate:var(--surface-strong);
+ --line:var(--border-default);--ink:var(--text-default);--mist:var(--text-subtle);
+ --ice:var(--action-default);--signal:var(--series-strong);--steel:var(--series-subtle);--amber:var(--highlight-default);
+ --glass:rgba(15,37,61,.82);--glass-border:var(--border-default)
+}
+footer {background:var(--background-subtle)}
+.scene-viewport {background:radial-gradient(ellipse at 50% 42%,var(--navy-6) 0%,var(--navy-5) 30%,var(--background-default) 64%)}
+@media(max-width:900px) {.scene-viewport {background:radial-gradient(ellipse at 50% 45%,var(--navy-6) 0%,var(--navy-5) 42%,var(--background-default) 74%)}}
+/* Evidence panels sit on surface-strong, so they take border-strong to keep a visible edge. */
+.journey-content .artifact,.journey-content .validation-artifact {border-color:var(--border-strong);border-top-color:var(--action-default)}
+.journey-content .artifact th,.journey-content .artifact td,.journey-content .mean-row th,.journey-content .mean-row td {border-color:var(--border-subtle)}
+/* Hover and pressed states come from the scale, not ad hoc hex values. */
+.hero-profile .primary:hover,.journey-content .cv-links a.cv-primary:hover {background:var(--action-strong)}
+.hero-profile .primary,.journey-content .cv-links a.cv-primary {color:var(--background-subtle)}
+.journey-content .cv-links a.cv-primary span {color:var(--navy-5)}
+.journey-content .comparison-controls button[aria-pressed="true"] {color:var(--background-subtle)}
+.path-evidence a:hover,.journey-content .more-work a:hover,.journey-content .cv-links a:not(.cv-primary):hover {background:var(--action-subtle);border-color:var(--action-default)}
+.journey-content .more-work a:hover strong {color:var(--action-strong)}
+/* Tertiary text: dates, captions, meta. */
+.journey-content .timeline article>p.mono,.project-context,.journey-content .project-copy>p.project-context,.journey-content .project-copy>p.project-credit,.path-evidence>span,.tether-label {color:var(--text-strong);fill:var(--text-strong)}
+.about-story>p,.journey-content .timeline article div>p:last-child {color:var(--text-subtle)}
+.interest-path::before {background:linear-gradient(var(--series-default),var(--series-strong) 55%,var(--highlight-default))}
+.path-disease .path-node {border-color:var(--amber-8)}
+.tether-node {stroke:var(--background-default)}
+.tether-port {fill:var(--background-default)}

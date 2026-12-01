@@ -185,3 +185,11 @@ Supersedes the Central DNA, Scroll motion and Do/Don't motion notes above where 
 - **Research interests** follow the statement of purpose as four questions: prioritize variants → test regulation → cell and tissue context → disease.
 - **Tethers (desktop only).** Reading panels (projects, research interests) and each Research experience entry attach to the nearest front-facing base on the helix with a thin curved line, port and haloed node. Project panels attach inside their own highlighted quarter when lit. Opacity follows distance from the screen's reading line, so one or two connections read as lit at a time. Experience entries carry their start year, so the timeline runs along the strand. Geometry is read before the frame writes styles, then drawn after render.
 - **Research interests source.** Derived from the Notion "Area & Goals Discovery" page (biological anchor + portable technical identity; "restore or correct biology"; disease kept open), not only the Yale SOP. Each step lists the projects that already support it. Copy follows the Notion "Personal Academic Voice Profile" (v1.1): reflective first person, measured confidence, no em dashes in prose.
+
+## Color system (1 December 2026)
+
+Colors now come from a generated system, not hand-picked hex values.
+- **Primitives** (`assets/tokens/primitives.css`): palette "Nucleoplasm", four sources (navy #3b5878, ice #8fe3e8, signal #6f97f2, amber #f0bf6e), OKLCH, Radix 12-step, one Dark theme with lightness scale 6/10/15/20/26/33/42/52/66/75/85/95. Scoped to `:root[data-theme='dark']`.
+- **Semantics** (`assets/tokens/semantics.css`): Role (background, surface, border, text, action, series, highlight) × Level (default, subtle, strong); 20 bound tokens, `background/strong` excluded. Page navy-4, panels navy-5, evidence navy-6 with border-strong, text navy-12/11/10, action ice-11 (hover ice-12, tint ice-7), series ice-11 / signal-9 / navy-9, highlight amber-11.
+- `styles.css` maps legacy names (--night, --ink, --ice, …) onto the semantic tokens. To change color, regenerate the two token files in the palette tool; do not hand-edit hex in styles.css.
+- All text pairs pass WCAG AA (worst: tertiary text on evidence surface, 5.49:1); data marks ≥ 3.86:1.
