@@ -26,6 +26,14 @@
       applyTheme(next);
     });
   }
+  // Phones: once the hero has scrolled away, the helix becomes a dimmed, centred backdrop behind the reading cards.
+  const hero = document.querySelector("#research-intro .hero-profile");
+  if (hero && "IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      const past = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+      root.classList.toggle("stage-backdrop", past);
+    }, {threshold: 0}).observe(hero);
+  }
   systemDark.addEventListener("change", event => {
     const saved = savedTheme();
     if (saved !== "light" && saved !== "dark") applyTheme(event.matches ? "dark" : "light");

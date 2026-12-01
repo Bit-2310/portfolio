@@ -970,3 +970,99 @@ footer {background:var(--background-subtle)}
 .edu-badge img {width:100%;height:100%;object-fit:contain;display:block}
 /* The toggle needs JavaScript; the pre-paint script adds .js before first paint, so the header never shifts. */
 html:not(.js) .theme-toggle {display:none}
+
+/* ══ Mobile pass (Dec 2026). One consolidated layer for ≤900px; overrides the older stacked mobile rules. ══ */
+@media(max-width:900px) {
+ /* Header: wordmark | theme | menu, with a full-width dropdown underneath. */
+ .site-header {position:relative;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-block:14px}
+ .site-header .wordmark {order:0;flex:1 1 auto;font-size:18px}
+ .site-header .theme-toggle {order:1;margin:0;width:44px;min-height:44px;padding:0;justify-content:center}
+ .site-header .theme-toggle-label {display:none}
+ .js .site-header .menu-toggle {order:2;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;background:var(--surface-default);color:var(--text-default);border:1px solid var(--border-default);font-size:15px}
+ .js .site-header .menu-toggle:hover {border-color:var(--action-strong)}
+ .site-header nav,.js .site-header nav {order:3;flex:0 0 100%;margin:0}
+ .js .site-header nav {display:none}
+ .js .site-header nav.is-open {display:flex;flex-direction:column;gap:0;margin-top:6px;padding:4px 16px;background:var(--surface-default);border:1px solid var(--border-default);box-shadow:var(--card-shadow)}
+ .js .site-header nav.is-open a {display:flex;align-items:center;justify-content:space-between;min-height:50px;font-size:17px;border-bottom:1px solid var(--border-subtle);color:var(--text-default)}
+ .js .site-header nav.is-open a:last-child {border-bottom:0;color:var(--action-default)}
+
+ /* Stage: hero helix at the top; after the hero it glides to the centre and becomes a soft backdrop. */
+ .research-scene figcaption {display:none}
+ .scene-viewport {height:44svh;transition:transform 600ms var(--ease-out),opacity 600ms ease}
+ .journey-rail {transition:opacity 600ms ease}
+ .stage-backdrop .journey-rail {opacity:.14}
+ .stage-backdrop .scene-viewport {transform:translateY(28svh)}
+
+ /* Sections flow with normal spacing instead of half-screen gaps. */
+ .journey-content {padding-inline:20px;padding-bottom:24px}
+ .journey-content .research-hero {min-height:0;padding-top:47svh;padding-bottom:40px}
+ .journey-content .hero-foot {display:none}
+ .journey-content .project,.journey-content .supporting,.journey-content .experience-section,.journey-content .about,.journey-content .contact-section {min-height:0;margin:0;padding-block:56px 0}
+ .journey-content .work-heading {padding:48px 0 0}
+ .journey-content .project-inner {display:block}
+ .journey-content .artifact {margin:16px 0 0}
+
+ /* One alignment rule: text blocks sit on the same edges as cards, with no background strips. */
+ .journey-content .hero-profile,.journey-content .work-heading,.interests-intro,.journey-content .section-intro,.supporting-group>h3,.supporting-group>p,.timeline-heading,.about-story,.about-facts,.journey-content .about-heading,.journey-content .about-copy,.journey-content .contact-top,.journey-content .cv-section {background:none;padding-inline:0;box-shadow:none}
+ .journey-content .section-intro,.journey-content .contact-top,.about-story,.about-facts,.journey-content .cv-section {padding-block:0}
+ .journey-content .contact-top>div {margin-top:20px}
+ .journey-content .cv-section {margin-top:40px}
+ .about-facts {margin-top:40px}
+ .supporting-tools {margin-top:48px}
+ .other-experience {margin-top:40px}
+ .timeline-heading {padding:0;margin:0 0 16px}
+ .journey-content .presentation {margin:0 0 12px}
+ .interest-cards {gap:16px;margin-top:24px}
+ .journey-content .timeline article,.journey-content .more-work a {margin-bottom:12px}
+
+ /* Type scale for small screens. */
+ .journey-content h2 {font-size:clamp(30px,8vw,38px)}
+ .journey-content .project-copy h3 {font-size:clamp(26px,7vw,32px)}
+ .journey-content .hero-text h1.question-title {font-size:clamp(32px,8.6vw,42px);max-width:none}
+ .hero-profile .hero-intro {font-size:18px;line-height:1.55}
+ .journey-content .project-copy .project-purpose {font-size:18px}
+
+ /* Hero shortcuts: one row each, nothing wraps mid-label. */
+ .hero-profile .cv-shortcuts {grid-template-columns:1fr;gap:0;margin-top:12px}
+ .hero-profile .cv-shortcuts a {display:flex;justify-content:space-between;align-items:center;min-height:48px;border-bottom:1px solid var(--border-subtle);font-size:15px}
+ .hero-profile .cv-shortcuts span {font-size:14px;white-space:nowrap}
+
+ /* Touch targets ≥ 40px and text ≥ 13px. */
+ .path-evidence {gap:8px}
+ .path-evidence>span {font-size:13px;width:100%}
+ .path-evidence a {font-size:13px;min-height:40px;padding:8px 12px;display:inline-flex;align-items:center}
+ .journey-content .comparison-controls {display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+ .journey-content .comparison-controls button {font-size:13px;min-height:44px;padding:6px 4px}
+ .tool {font-size:13px}
+ .social-links {gap:8px 24px;flex-wrap:wrap}
+ .social-links a {min-height:44px;display:inline-flex;align-items:center}
+ .journey-content .contact-email {min-height:44px;font-size:19px}
+ footer>div a {display:inline-flex;align-items:center;gap:8px;min-height:44px}
+ .journey-content summary {min-height:44px;display:flex;align-items:center}
+ .journey-content .project-link {min-height:44px}
+ .journey-content .cv-links a {min-height:56px}
+}
+@media(max-width:900px) and (prefers-reduced-motion:reduce) {.scene-viewport,.journey-rail {transition:none}}
+@media(max-width:380px) {
+ .journey-content {padding-inline:16px}
+ .js .site-header .menu-toggle {padding:0 12px}
+ .journey-content .comparison-controls button {font-size:12.5px}
+}
+@media(max-width:900px) {
+ .js .site-header nav.is-open {position:absolute;top:calc(100% - 6px);left:20px;right:20px;align-items:stretch;z-index:30}
+ .js .site-header nav.is-open a {justify-content:space-between;text-align:left;width:100%;padding:0 4px}
+}
+@media(max-width:380px) {.js .site-header nav.is-open {left:16px;right:16px}}
+@media(max-width:900px) {.js .site-header nav.is-open {left:0;right:0}}
+@media(max-width:380px) {.js .site-header nav.is-open {left:0;right:0}}
+
+/* Leftovers from the navy era that still leaked through: give them semantic tokens. */
+.journey-content .cv-section>p,.journey-content .contact-top>div>p {color:var(--text-subtle)}
+.journey-content .cv-links a:not(.cv-primary) span {color:var(--text-strong)}
+footer.wrap {background:transparent;border-top:1px solid var(--border-subtle);margin-top:24px}
+footer .footer-name {color:var(--text-default)}
+footer>div,footer>div a {color:var(--text-strong)}
+footer>div a:hover {color:var(--action-default)}
+@media(max-width:900px) {footer.wrap {width:calc(100% - 40px);padding-block:28px 20px} footer .footer-name {font-size:28px} footer>div {margin-top:16px;align-items:center}}
+@media(max-width:380px) {footer.wrap {width:calc(100% - 32px)}}
+footer.wrap {background:var(--background-default);position:relative;z-index:2}
