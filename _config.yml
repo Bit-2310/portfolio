@@ -1,0 +1,12 @@
+# GitHub Pages: publish only the site. Working notes and tooling stay in the repository but are not served as pages.
+exclude:
+  - README.md
+  - DESIGN.md
+  - PRODUCT.md
+  - PORTFOLIO_STRATEGY.md
+  - OVERHAUL_NOTES.md
+  - REVAMP_NOTES.md
+  - PROJECT_AUDIT_NOTES.md
+  - GOOGLE_ANALYTICS_SETUP.md
+  - plans/
+  - skills-lock.json

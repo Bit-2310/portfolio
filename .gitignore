@@ -9,3 +9,11 @@
 .impeccable/three-source/
 .impeccable/three-*.tgz
 .impeccable/retired/
+
+# Local agent/design tooling: kept on disk, not published.
+.agents/
+.impeccable/
+.codex/
+.taste-skill/
+skills-lock.json
+.playwright-mcp/

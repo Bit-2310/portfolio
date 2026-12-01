@@ -968,3 +968,5 @@ footer {background:var(--background-subtle)}
 /* Official school marks (Dec 2026): shown on a white disc in both themes, as the marks are designed for white. */
 .edu-badge {background:#fff;border-color:var(--border-default);overflow:hidden;padding:5px}
 .edu-badge img {width:100%;height:100%;object-fit:contain;display:block}
+/* The toggle needs JavaScript; the pre-paint script adds .js before first paint, so the header never shifts. */
+html:not(.js) .theme-toggle {display:none}
