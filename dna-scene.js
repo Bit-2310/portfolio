@@ -354,7 +354,7 @@ try {
   tetherLayer.setAttribute("class", "tethers");
   tetherLayer.setAttribute("aria-hidden", "true");
   host.appendChild(tetherLayer);
-  const tethers = [...document.querySelectorAll(".journey-content .project-copy, .journey-content .interests, .journey-content .timeline article")].map(element => {
+  const tethers = [...document.querySelectorAll(".journey-content .project-copy, .journey-content .interest-card, .journey-content .timeline article")].map(element => {
     const group = document.createElementNS(SVG, "g");
     const path = document.createElementNS(SVG, "path");
     const port = document.createElementNS(SVG, "circle");
@@ -375,10 +375,13 @@ try {
       group.append(label);
     }
     group.classList.toggle("is-amber", !!element.closest(".project-hic"));
+    // Interest cards tether in their own base color (A, C, G, T).
+    const tone = ["variant", "regulation", "model", "disease"].find(key => element.classList.contains("path-" + key));
+    if (tone) group.dataset.tone = tone;
     group.style.opacity = "0";
     tetherLayer.append(group);
     const isProject = element.matches(".project-copy");
-    return {element, group, path, port, node, halo, label, isProject, anchorOffset: isTimeline ? 30 : isProject ? 150 : 52};
+    return {element, group, path, port, node, halo, label, isProject, anchorOffset: isTimeline ? 30 : isProject ? 150 : 46};
   });
   const projected = instances.nucleotides.map(() => ({x: 0, y: 0, front: false}));
   const basePoint = new Vector3(), view = new Vector3();
