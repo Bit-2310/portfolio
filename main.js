@@ -1,6 +1,35 @@
 (() => {
   "use strict";
   document.documentElement.classList.add("js");
+  // Theme: system preference until the visitor chooses; a saved choice wins after that.
+  const root = document.documentElement;
+  const themeToggle = document.querySelector(".theme-toggle");
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  const systemDark = matchMedia("(prefers-color-scheme: dark)");
+  function savedTheme() {try {return localStorage.getItem("theme");} catch {return null;}}
+  function applyTheme(theme) {
+    root.setAttribute("data-theme", theme);
+    const dark = theme === "dark";
+    themeMeta?.setAttribute("content", dark ? "#141718" : "#f3f8f9");
+    if (themeToggle) {
+      themeToggle.setAttribute("aria-pressed", String(dark));
+      themeToggle.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+      themeToggle.querySelector(".theme-toggle-label").textContent = dark ? "Light" : "Dark";
+    }
+  }
+  applyTheme(root.getAttribute("data-theme") === "dark" ? "dark" : "light");
+  if (themeToggle) {
+    themeToggle.hidden = false;
+    themeToggle.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      try {localStorage.setItem("theme", next);} catch {}
+      applyTheme(next);
+    });
+  }
+  systemDark.addEventListener("change", event => {
+    const saved = savedTheme();
+    if (saved !== "light" && saved !== "dark") applyTheme(event.matches ? "dark" : "light");
+  });
   const button = document.querySelector(".menu-toggle");
   const nav = document.querySelector("#navigation");
   function closeMenu() {

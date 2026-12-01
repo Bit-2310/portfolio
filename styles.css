@@ -818,3 +818,87 @@ footer {background:var(--background-subtle)}
 .path-disease .path-node {border-color:var(--amber-8)}
 .tether-node {stroke:var(--background-default)}
 .tether-port {fill:var(--background-default)}
+
+/* ── "Chromatogram" color system (Dec 2026): Light + Dark from assets/tokens/. Supersedes the Nucleoplasm mapping above.
+   Roles: A green = action · C blue = primary data · G amber = Hi-C thread · T red = sparing accent · Ink = graphite neutral.
+   Tints are mixed from solid tokens (the generated light -3 tints are too saturated for backgrounds). ── */
+:root {
+ --night:var(--background-default);--deep:var(--surface-default);--slate:var(--surface-strong);
+ --line:var(--border-default);--ink:var(--text-default);--mist:var(--text-subtle);
+ --ice:var(--action-default);--cyan:var(--action-default);--signal:var(--series-default);--steel:var(--series-subtle);--amber:var(--highlight-default);
+ --night-ink:var(--text-default);--night-muted:var(--text-subtle);--panel:var(--surface-default);
+ --glass:color-mix(in oklab,var(--surface-default) 88%,transparent);--glass-border:var(--border-default);
+ --tint-action:color-mix(in oklab,var(--action-strong) 12%,var(--surface-default));
+ --tint-highlight:color-mix(in oklab,var(--highlight-default) 14%,var(--surface-default));
+ --stage-glow:var(--ink-1);
+ --card-shadow:0 1px 0 color-mix(in oklab,var(--ink-12) 4%,transparent),0 12px 32px -18px color-mix(in oklab,var(--ink-12) 22%,transparent);
+ color-scheme:light;
+}
+:root[data-theme="dark"] {--stage-glow:var(--ink-5);--card-shadow:none;color-scheme:dark}
+body,.site-header,.research-journey {background:var(--background-default);color:var(--text-default)}
+footer {background:var(--background-subtle)}
+.reading-progress {background:var(--action-strong)}
+.scene-viewport {background:radial-gradient(ellipse at 50% 42%,var(--stage-glow) 0%,var(--background-default) 62%)}
+@media(max-width:900px) {.scene-viewport {background:radial-gradient(ellipse at 50% 45%,var(--stage-glow) 0%,var(--background-default) 72%)}}
+.orbital-trace,.orbital-trace span,.orbital-trace span+span {border-color:color-mix(in oklab,var(--border-strong) 45%,transparent)}
+/* Panels: light cards carry a hairline shadow; dark relies on the lifted surface. */
+.journey-content .project-copy,.journey-content .timeline article,.journey-content .more-work a,.journey-content .presentation,.journey-content .toolkit,.journey-content .cv-links a:not(.cv-primary),.interests,.journey-content .artifact,.journey-content .validation-artifact {box-shadow:var(--card-shadow)}
+.journey-content .artifact,.journey-content .validation-artifact {background:var(--surface-strong);color:var(--text-default);border-color:var(--border-default);border-top:2px solid var(--series-default)}
+.journey-content .hic-artifact {border-top-color:var(--highlight-default)}
+.journey-content .artifact tbody tr:nth-child(odd) {background:color-mix(in oklab,var(--text-default) 4%,transparent)}
+@media(max-width:900px) {.journey-content .project-copy,.journey-content .timeline article,.journey-content .more-work a,.journey-content .presentation,.journey-content .toolkit,.journey-content .cv-links a:not(.cv-primary),.interests {background:var(--surface-default)}}
+/* Actions */
+.hero-profile .primary,.journey-content .cv-links a.cv-primary,.journey-content .comparison-controls button[aria-pressed="true"] {background:var(--action-strong);color:var(--on-action-default);border-color:var(--action-strong)}
+.hero-profile .primary:hover,.journey-content .cv-links a.cv-primary:hover {background:color-mix(in oklab,var(--action-strong) 82%,var(--text-default))}
+.journey-content .cv-links a.cv-primary span {color:var(--on-action-default)}
+.journey-content .comparison-controls button {background:var(--surface-subtle);color:var(--text-subtle);border-color:var(--border-default)}
+.journey-content .comparison-controls button:hover {background:var(--tint-action);color:var(--text-default)}
+.path-evidence a {background:var(--surface-subtle);border-color:var(--border-default);color:var(--text-default)}
+.path-evidence a:hover,.journey-content .more-work a:hover,.journey-content .cv-links a:not(.cv-primary):hover {background:var(--tint-action);border-color:var(--action-strong)}
+.journey-content .more-work a:hover strong {color:var(--action-default)}
+.chapter-links a:hover,.chapter-links a[aria-current] {color:var(--action-default);border-color:var(--action-strong)}
+.journey-content .chapter-active .project-copy {border-color:var(--action-strong)}
+.journey-content .project-hic .project-copy,.journey-content .presentation,.journey-content .project-hic.chapter-active .project-copy {border-left-color:var(--highlight-default)}
+.journey-content .spatial-artifact.has-comparison tbody tr:not(.comparison-muted) {background:var(--tint-action)}
+/* Data: C blue primary, A green second, ink baseline, G amber = Hi-C. */
+.journey-content .agreement-plot b,.journey-content .dot {background:var(--series-default)}
+.journey-content .agreement-plot .bc2-bar,.journey-content .dot.bc2 {background:var(--series-strong)}
+.journey-content .coverage-plot b {background:var(--series-subtle)}
+.journey-content .coverage-plot b.hic-bar {background:var(--highlight-default)}
+.journey-content .only-proximal {background:var(--series-subtle)!important}
+.journey-content .shared {background:var(--series-default)!important}
+.journey-content .only-hic {background:var(--highlight-default)!important}
+.journey-content .model-result:first-of-type strong,.journey-content .validation-artifact blockquote strong {color:var(--series-default)}
+.journey-content .model-result+.model-result {background:color-mix(in oklab,var(--text-default) 4%,transparent)}
+.journey-content .model-result strong {color:var(--text-default)}
+/* Research-interest pathway: the four steps take the four bases. */
+.interest-path::before {background:linear-gradient(var(--action-strong),var(--series-default) 40%,var(--highlight-default) 70%,var(--accent-default))}
+.path-node {background:var(--surface-default);border-color:var(--border-default)}
+.path-variant .path-node {color:var(--action-strong)}
+.path-regulation .path-node {color:var(--series-default)}
+.path-model .path-node {color:var(--highlight-default)}
+.path-disease .path-node {color:var(--accent-default);border-color:color-mix(in oklab,var(--accent-default) 40%,var(--border-default))}
+.path-glyph .glyph-accent {stroke:var(--accent-default)}
+.path-glyph circle.glyph-accent,.path-glyph rect.glyph-accent {fill:var(--accent-default)}
+.path-step:hover .path-node {border-color:var(--action-strong);background:var(--tint-action)}
+/* Tethers */
+.tether-line,.tether-port,.tether-halo {stroke:var(--action-strong)}
+.tether-node {fill:var(--action-strong);stroke:var(--background-default);filter:drop-shadow(0 0 5px color-mix(in oklab,var(--action-strong) 70%,transparent))}
+.tether-port {fill:var(--background-default)}
+.tethers g.is-amber .tether-line,.tethers g.is-amber .tether-port,.tethers g.is-amber .tether-halo {stroke:var(--highlight-default)}
+.tethers g.is-amber .tether-node {fill:var(--highlight-default);filter:drop-shadow(0 0 5px color-mix(in oklab,var(--highlight-default) 70%,transparent))}
+.tether-label {fill:var(--text-strong)}
+/* Theme toggle */
+.theme-toggle {display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 12px;margin-left:16px;border:1px solid var(--border-default);background:var(--surface-default);color:var(--text-default);font-size:14px;cursor:pointer;transition:border-color 160ms ease,background-color 160ms ease}
+.theme-toggle[hidden] {display:none}
+.theme-toggle:hover {border-color:var(--action-strong);background:var(--tint-action)}
+.theme-toggle .theme-icon-moon {display:none}
+:root[data-theme="light"] .theme-toggle .theme-icon-sun {display:none}
+:root[data-theme="light"] .theme-toggle .theme-icon-moon {display:inline-block}
+.site-header nav {margin-left:auto}
+@media(max-width:760px) {.theme-toggle {margin-left:8px;padding:8px 10px}.theme-toggle-label {display:none}.site-header nav {margin-left:0}}
+/* Scene colors, read by dna-scene.js on load and on theme change. */
+:root {--scene-strand-a:var(--ink-6);--scene-strand-b:var(--ink-8);--scene-neutral:var(--ink-5);--scene-dust:var(--ink-9);--scene-glint:var(--adenine-9);--scene-bokeh:var(--ink-7)}
+:root[data-theme="dark"] {--scene-strand-a:var(--ink-11);--scene-strand-b:var(--ink-9);--scene-neutral:var(--ink-7);--scene-dust:var(--ink-10);--scene-glint:var(--adenine-11);--scene-bokeh:var(--ink-9)}
+:root {--scene-a:var(--adenine-9);--scene-t:var(--thymine-9);--scene-g:var(--guanine-9);--scene-c:var(--cytosine-9)}
+@media(max-width:900px) {.research-scene figcaption {background:color-mix(in oklab,var(--background-default) 94%,transparent)}}

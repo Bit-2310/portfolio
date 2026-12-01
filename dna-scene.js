@@ -4,7 +4,7 @@ import {
   WebGLRenderer, Scene, PerspectiveCamera, Group, Vector3, Quaternion, Matrix4, Color,
   CatmullRomCurve3, TubeGeometry, SphereGeometry, CylinderGeometry, PlaneGeometry, BufferGeometry,
   Float32BufferAttribute, Mesh, InstancedMesh, Points, MeshPhysicalMaterial, MeshBasicMaterial,
-  ShaderMaterial, HemisphereLight, DirectionalLight, PMREMGenerator, BackSide, AdditiveBlending,
+  ShaderMaterial, HemisphereLight, NormalBlending, DirectionalLight, PMREMGenerator, BackSide, AdditiveBlending,
   SRGBColorSpace, ACESFilmicToneMapping
 } from "./assets/vendor/three/three.bundle.min.js";
 
@@ -19,7 +19,20 @@ const compact = matchMedia("(max-width: 900px)").matches;
 // The column is deliberately taller than the stage: it runs through the centre and dissolves at the edges.
 const TURNS = 7, PAIRS = 74, RADIUS = .72, HEIGHT = 10.4, GROOVE = 2.4, BASE_TILT = -.05;
 // Matches the CSS palette tokens: ice, signal, amber; base-pair tones are tints between them.
-const COLORS = {ice: 0x97dce0, blue: 0x698fe5, pairA: 0x71bdc1, pairB: 0xb5d1f1, amber: 0xf0c784}; // ice-11, signal-9, ice-10, navy-11, amber-11
+// Colors are read from CSS custom properties (--scene-*) so the helix follows the light/dark token system.
+const palette = {strandA: new Color(), strandB: new Color(), neutral: new Color(), dust: new Color(), glint: new Color(), bokeh: new Color(),
+  A: new Color(), T: new Color(), G: new Color(), C: new Color()};
+const cssVars = {strandA: "--scene-strand-a", strandB: "--scene-strand-b", neutral: "--scene-neutral", dust: "--scene-dust",
+  glint: "--scene-glint", bokeh: "--scene-bokeh", A: "--scene-a", T: "--scene-t", G: "--scene-g", C: "--scene-c"};
+function readPalette() {
+  const style = getComputedStyle(document.documentElement);
+  for (const [key, name] of Object.entries(cssVars)) {
+    const value = style.getPropertyValue(name).trim();
+    if (value) palette[key].setStyle(value);
+  }
+  return document.documentElement.getAttribute("data-theme") === "dark";
+}
+let darkTheme = readPalette();
 
 const smoothstep = (a, b, x) => {const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t);};
 const damp = (current, target, rate, dt) => current + (target - current) * (1 - Math.exp(-rate * dt));
@@ -70,11 +83,11 @@ try {
   const physical = options => new MeshPhysicalMaterial({clearcoat: 1, clearcoatRoughness: .16, roughness: .3, metalness: .04, ...options});
 
   const strands = [];
-  for (const [phase, color, emissive] of [[0, COLORS.ice, 0x0c3a40], [GROOVE, COLORS.blue, 0x0b1f4d]]) {
+  for (const [phase, color] of [[0, palette.strandA], [GROOVE, palette.strandB]]) {
     const curve = new CatmullRomCurve3(Array.from({length: 513}, (_, i) => position(i / 512, phase)));
     const radial = compact ? 14 : 20;
     const geometry = new TubeGeometry(curve, compact ? 900 : 1400, .066, radial, false);
-    const mesh = new Mesh(geometry, physical({color, emissive, emissiveIntensity: .32}));
+    const mesh = new Mesh(geometry, physical({color: color.clone(), emissive: color.clone(), emissiveIntensity: darkTheme ? .12 : 0}));
     spin.add(mesh);
     strands.push({mesh, total: geometry.index.count, stride: radial * 6});
   }
@@ -86,8 +99,10 @@ try {
   const up = new Vector3(0, 1, 0), unit = new Vector3(1, 1, 1), matrix = new Matrix4(), scratch = new Vector3();
   const instances = {nucleotides: [], rungs: []};
   const pairs = [];
-  const base = {ice: new Color(COLORS.ice), blue: new Color(COLORS.blue), pairA: new Color(COLORS.pairA), pairB: new Color(COLORS.pairB)};
-  const amber = new Color(COLORS.amber), mixed = new Color();
+  const mixed = new Color();
+  // A fixed pseudo-random sequence (conceptual, not a real locus) so the pairing pattern is stable between visits.
+  const SEQUENCE = "GATTACAGCTTGACCGTAAGCTAGGCATCGTACGTTAGCCATGACGTGCAATCGGATCCTAGTCAAGCTTGCA";
+  const COMPLEMENT = {A: "T", T: "A", G: "C", C: "G"};
   for (let i = 0; i < PAIRS; i++) {
     const fraction = i / (PAIRS - 1), a = position(fraction), b = position(fraction, GROOVE);
     const middle = a.clone().add(b).multiplyScalar(.5), across = b.clone().sub(a).normalize();
@@ -97,8 +112,8 @@ try {
       const length = start.distanceTo(end);
       instances.rungs.push({position: start.clone().add(end).multiplyScalar(.5), quaternion: new Quaternion().setFromUnitVectors(up, end.clone().sub(start).normalize()), scale: new Vector3(1, length, 1)});
     }
-    const flip = i % 2;
-    pairs.push({fraction, weight: 0, target: 0, colors: [base.ice, base.blue, flip ? base.pairA : base.pairB, flip ? base.pairB : base.pairA]});
+    const letter = SEQUENCE[i % SEQUENCE.length];
+    pairs.push({fraction, weight: 0, target: 0, left: palette[letter], right: palette[COMPLEMENT[letter]]});
   }
   function writeMatrices(progress) {
     for (const [mesh, list, perPair] of [[nucleotides, instances.nucleotides, 2], [rungs, instances.rungs, 2]]) {
@@ -113,10 +128,11 @@ try {
   }
   function writeColors() {
     pairs.forEach((pair, i) => {
-      nucleotides.setColorAt(i * 2, mixed.lerpColors(pair.colors[0], amber, pair.weight));
-      nucleotides.setColorAt(i * 2 + 1, mixed.lerpColors(pair.colors[1], amber, pair.weight));
-      rungs.setColorAt(i * 2, mixed.lerpColors(pair.colors[2], amber, pair.weight));
-      rungs.setColorAt(i * 2 + 1, mixed.lerpColors(pair.colors[3], amber, pair.weight));
+      // Bases carry color only where the current chapter focuses; elsewhere they fade to the neutral.
+      nucleotides.setColorAt(i * 2, palette.strandA);
+      nucleotides.setColorAt(i * 2 + 1, palette.strandB);
+      rungs.setColorAt(i * 2, mixed.lerpColors(palette.neutral, pair.left, pair.weight));
+      rungs.setColorAt(i * 2 + 1, mixed.lerpColors(palette.neutral, pair.right, pair.weight));
     });
     nucleotides.instanceColor.needsUpdate = rungs.instanceColor.needsUpdate = true;
   }
@@ -148,7 +164,7 @@ try {
       #include <colorspace_fragment>
     }`;
   const layers = [];
-  function particleLayer({count, x, z, span, size, speed, color, opacity, core, depth}) {
+  function particleLayer({count, x, z, span, size, speed, color, opacity, core, depth, kind}) {
     const random = (min, max) => min + Math.random() * (max - min);
     const data = {position: [], aSize: [], aPhase: [], aSpeed: []};
     for (let i = 0; i < count; i++) {
@@ -165,11 +181,32 @@ try {
     });
     const points = new Points(geometry, material);
     points.frustumCulled = false; // positions wrap in the shader
+    material.userData = {kind, opacity};
     world.add(points); layers.push(material);
   }
-  particleLayer({count: compact ? 240 : 560, x: 10, z: [-14, -3], span: 13, size: [1.1, 3], speed: [.03, .09], color: 0x8fb4e8, opacity: .55, core: 0, depth: .45});
-  particleLayer({count: compact ? 36 : 70, x: 3.4, z: [-2.4, 1.6], span: 8, size: [2.4, 5], speed: [.05, .14], color: 0xb4eef1, opacity: .8, core: .15, depth: 1.1});
-  particleLayer({count: compact ? 6 : 12, x: 4.6, z: [3, 5.4], span: 10, size: [26, 64], speed: [.04, .1], color: 0xc5e6ff, opacity: .08, core: .55, depth: 2.6});
+  particleLayer({count: compact ? 240 : 560, x: 10, z: [-14, -3], span: 13, size: [1.1, 3], speed: [.03, .09], color: 0xffffff, opacity: .55, core: 0, depth: .45, kind: "dust"});
+  particleLayer({count: compact ? 36 : 70, x: 3.4, z: [-2.4, 1.6], span: 8, size: [2.4, 5], speed: [.05, .14], color: 0xffffff, opacity: .8, core: .15, depth: 1.1, kind: "glint"});
+  particleLayer({count: compact ? 6 : 12, x: 4.6, z: [3, 5.4], span: 10, size: [26, 64], speed: [.04, .1], color: 0xffffff, opacity: .08, core: .55, depth: 2.6, kind: "bokeh"});
+
+  const LIGHT_OPACITY = {dust: .32, glint: .45, bokeh: .1};
+  function applyTheme() {
+    darkTheme = readPalette();
+    strands.forEach((strand, index) => {
+      const color = index ? palette.strandB : palette.strandA;
+      strand.mesh.material.color.copy(color);
+      strand.mesh.material.emissive.copy(color);
+      strand.mesh.material.emissiveIntensity = darkTheme ? .12 : 0;
+    });
+    renderer.toneMappingExposure = darkTheme ? 1.08 : .98;
+    for (const material of layers) {
+      const {kind, opacity} = material.userData;
+      material.uniforms.uColor.value.copy(palette[kind]);
+      material.uniforms.uOpacity.value = darkTheme ? opacity : LIGHT_OPACITY[kind];
+      material.blending = darkTheme ? AdditiveBlending : NormalBlending;
+      material.needsUpdate = true;
+    }
+  }
+  applyTheme();
 
   // Chapters. Each pose: [axial turn, tilt x, tilt z, vertical offset, scale].
   const journey = document.querySelector("#research-journey");
@@ -219,7 +256,7 @@ try {
     const [low, high] = visibleBand, quarter = (high - low) / 4, soft = quarter * .18;
     const band = chapter.band === null ? null : [high - quarter * (chapter.band + 1), high - quarter * chapter.band];
     pairs.forEach(pair => {
-      pair.target = band ? smoothstep(band[0] - soft, band[0] + soft, pair.fraction) * (1 - smoothstep(band[1] - soft, band[1] + soft, pair.fraction)) : 0;
+      pair.target = band ? smoothstep(band[0] - soft, band[0] + soft, pair.fraction) * (1 - smoothstep(band[1] - soft, band[1] + soft, pair.fraction)) : 1;
     });
   }
   function readAnchors() {
@@ -448,6 +485,8 @@ try {
   }
 
   addEventListener("scroll", wake, {passive: true});
+  // Recolor live when the theme toggle (or the system setting) changes data-theme.
+  new MutationObserver(() => {applyTheme(); state.colorsDirty = true; wake();}).observe(document.documentElement, {attributes: true, attributeFilter: ["data-theme"]});
   addEventListener("resize", fit);
   addEventListener("pointermove", event => {
     if (event.pointerType !== "mouse") return;

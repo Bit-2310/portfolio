@@ -193,3 +193,13 @@ Colors now come from a generated system, not hand-picked hex values.
 - **Semantics** (`assets/tokens/semantics.css`): Role (background, surface, border, text, action, series, highlight) × Level (default, subtle, strong); 20 bound tokens, `background/strong` excluded. Page navy-4, panels navy-5, evidence navy-6 with border-strong, text navy-12/11/10, action ice-11 (hover ice-12, tint ice-7), series ice-11 / signal-9 / navy-9, highlight amber-11.
 - `styles.css` maps legacy names (--night, --ink, --ice, …) onto the semantic tokens. To change color, regenerate the two token files in the palette tool; do not hand-edit hex in styles.css.
 - All text pairs pass WCAG AA (worst: tertiary text on evidence surface, 5.49:1); data marks ≥ 3.86:1.
+
+## Revision — "Chromatogram" light + dark (1 December 2026)
+
+Supersedes the "Nucleoplasm" navy system above. The user found navy tiring and asked for something refreshing, with a dark mode as well.
+- **Palette:** Sanger-trace base colors on a graphite neutral. Sources: Ink #5f6466, Adenine #1fa971 (action), Cytosine #2f6fdb (primary data), Guanine #e0a100 (Hi-C thread), Thymine #e5484d (sparing accent). OKLCH, Radix 12-step, Light scale 100→20 and Dark scale 16→95 so step 1 is always the app background and step 12 always the strongest text.
+- **Semantics:** Role × Level (27 tokens, 24 bound, 3 excluded) incl. `on-action`. Dark overrides only where elevation direction flips: surface default/subtle/strong → ink 3/2/4, on-action → ink 1. Baseline series bound to ink 9 (ink 8 failed 3:1).
+- **Themes:** light is the no-JS default; an inline pre-paint script applies the saved choice or the system setting; `.theme-toggle` in the header saves to localStorage; system changes are followed until the visitor chooses.
+- **Helix:** pearl (light) / silver (dark) strands; each rung is a real A·T or G·C pair from a fixed conceptual sequence. With no chapter band every pair is in color; a project chapter concentrates color in its visible quarter and fades the rest to neutral. Scene colors come from `--scene-*` custom properties and update live on theme change. Particles blend additively on dark and normally on light.
+- **Tints** are mixed in CSS (`color-mix`) from solid tokens; the generated light `-3` accent tints are too saturated for backgrounds and are unused.
+- All text pairs pass WCAG AA in both themes (light tertiary 4.68:1 is the tightest); data marks ≥ 3:1.
